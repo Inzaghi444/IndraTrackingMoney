@@ -38,7 +38,7 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-sm sm:px-6">
       {/* Mobile: brand */}
-      <Link href="/dashboard" className="flex items-center gap-2 lg:hidden">
+      <Link href="/dashboard" className="flex items-center gap-2 py-1 lg:hidden">
         <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
           <Wallet className="size-4" />
         </span>

@@ -263,10 +263,13 @@ export function CategoryFormDialog({
               </span>
             </div>
 
-            <Button type="submit" size="lg" className="w-full" disabled={pending}>
-              {pending && <Loader2 className="size-4 animate-spin" />}
-              {pending ? 'Menyimpan...' : 'Tambah kategori'}
-            </Button>
+            {/* sticky agar tombol simpan tetap terjangkau di layar pendek */}
+            <div className="sticky bottom-0 -mx-1 bg-card/95 px-1 pb-1 pt-1 backdrop-blur-sm">
+              <Button type="submit" size="lg" className="w-full" disabled={pending}>
+                {pending && <Loader2 className="size-4 animate-spin" />}
+                {pending ? 'Menyimpan...' : 'Tambah kategori'}
+              </Button>
+            </div>
           </form>
         </DialogContent>
       </Dialog>
