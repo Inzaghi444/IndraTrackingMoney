@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { Receipt } from 'lucide-react';
+import { Download, Receipt } from 'lucide-react';
 
 import { requireUser } from '@/lib/session';
 import { listTransactions, getFilterOptions, getFilteredTotals } from '@/server/queries/transactions';
@@ -16,6 +16,7 @@ import { EmptyState } from '@/components/shared/empty-state';
 import { TransactionFilters } from '@/components/transactions/transaction-filters';
 import { TransactionList } from '@/components/transactions/transaction-list';
 import { QuickAdd } from '@/components/transactions/quick-add';
+import { ImportTransactionsDialog } from '@/components/transactions/import-transactions-dialog';
 
 export const metadata = { title: 'Transaksi' };
 
@@ -56,21 +57,31 @@ export default async function TransactionsPage({
   ]);
 
   const totalPages = Math.max(Math.ceil(data.total / data.pageSize), 1);
+  const exportHref = buildExportHref(params);
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-lg font-semibold tracking-tight sm:text-xl">Transaksi</h1>
           <p className="text-xs text-muted-foreground sm:text-sm">
             {data.total} transaksi ditemukan
           </p>
         </div>
-        <QuickAdd
-          categories={categories}
-          wallets={options.wallets}
-          defaultWalletId={defaultWallet?.id}
-        />
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <ImportTransactionsDialog />
+          <Button variant="outline" size="sm" asChild>
+            <a href={exportHref} download>
+              <Download className="size-4" />
+              Ekspor
+            </a>
+          </Button>
+          <QuickAdd
+            categories={categories}
+            wallets={options.wallets}
+            defaultWalletId={defaultWallet?.id}
+          />
+        </div>
       </div>
 
       {/* Ringkasan hasil filter */}
@@ -167,4 +178,15 @@ function buildPageHref(
   }
   qs.set('page', String(page));
   return `?${qs.toString()}`;
+}
+
+/** Ekspor memakai filter yang sedang aktif, bukan hanya halaman ini. */
+function buildExportHref(params: Record<string, string | string[] | undefined>): string {
+  const allowed = ['preset', 'q', 'type', 'category', 'wallet'];
+  const qs = new URLSearchParams();
+  for (const key of allowed) {
+    const value = params[key];
+    if (typeof value === 'string' && value) qs.set(key, value);
+  }
+  return `/api/export/transactions?${qs.toString()}`;
 }

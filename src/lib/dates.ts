@@ -28,7 +28,6 @@ import {
   format,
   isToday,
   isYesterday,
-  parseISO,
   differenceInCalendarDays,
   isValid,
 } from 'date-fns';
@@ -54,9 +53,10 @@ export function toDateString(date: Date): string {
   return format(date, 'yyyy-MM-dd');
 }
 
-/** "YYYY-MM-DD" → Date lokal (bukan UTC) */
+/** "YYYY-MM-DD" → Date UTC tengah malam (aman untuk kolom DATE di semua timezone server) */
 export function fromDateString(value: string): Date {
-  return parseISO(value);
+  const [year, month, day] = value.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day));
 }
 
 /** Rentang periode untuk query laporan */

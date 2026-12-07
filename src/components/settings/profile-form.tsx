@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { Loader2 } from 'lucide-react';
@@ -23,14 +23,14 @@ export function ProfileForm({ initialName }: { initialName: string }) {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     formState: { errors, isDirty },
   } = useForm<UpdateProfileInput>({
     resolver: zodResolver(updateProfileSchema),
     defaultValues: { name: initialName },
   });
 
-  const name = watch('name');
+  const name = useWatch({ control, name: 'name' }) ?? '';
 
   async function onSubmit(values: UpdateProfileInput) {
     setPending(true);

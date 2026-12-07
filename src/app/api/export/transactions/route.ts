@@ -1,0 +1,66 @@
+import { headers } from 'next/headers';
+
+import { auth } from '@/lib/auth';
+import { getPresetRange, nowInAppTz, toDateString, type DatePreset } from '@/lib/dates';
+import { toCsv } from '@/lib/csv';
+import { listTransactionsForExport } from '@/server/queries/transactions';
+
+export const dynamic = 'force-dynamic';
+
+const PRESETS: DatePreset[] = ['today', '7d', '30d', 'this-month', 'last-month', 'all'];
+const TYPES = ['income', 'expense', 'transfer'] as const;
+
+const TYPE_LABEL: Record<string, string> = {
+  income: 'pemasukan',
+  expense: 'pengeluaran',
+  transfer: 'transfer',
+};
+
+export async function GET(request: Request) {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session?.user) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+
+  const params = new URL(request.url).searchParams;
+
+  const presetParam = params.get('preset') as DatePreset | null;
+  const preset = presetParam && PRESETS.includes(presetParam) ? presetParam : 'this-month';
+  const range = getPresetRange(preset);
+
+  const typeParam = params.get('type');
+  const type = TYPES.find((t) => t === typeParam);
+
+  const rows = await listTransactionsForExport(session.user.id, {
+    search: params.get('q') ?? undefined,
+    type,
+    categoryId: params.get('category') ?? undefined,
+    walletId: params.get('wallet') ?? undefined,
+    startDate: range.start,
+    endDate: range.end,
+  });
+
+  const csv = toCsv(
+    ['Tanggal', 'Tipe', 'Deskripsi', 'Kategori', 'Dompet', 'Dompet Tujuan', 'Jumlah', 'Catatan'],
+    rows.map((r) => [
+      r.occurredOn,
+      TYPE_LABEL[r.type] ?? r.type,
+      r.description,
+      r.categoryName,
+      r.walletName,
+      r.transferWalletName,
+      r.amount,
+      r.note,
+    ]),
+  );
+
+  const filename = `indratrackingmoney-transaksi-${toDateString(nowInAppTz())}.csv`;
+
+  return new Response(`\uFEFF${csv}`, {
+    headers: {
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Content-Disposition': `attachment; filename="${filename}"`,
+      'Cache-Control': 'no-store',
+    },
+  });
+}

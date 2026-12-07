@@ -31,18 +31,11 @@ export type TransactionFilters = {
 };
 
 /**
- * Daftar transaksi dengan filter + pagination.
- * Pencarian memakai ILIKE pada deskripsi & catatan (cukup untuk skala personal,
- * dan tetap memanfaatkan index trigram bila nanti ditambahkan).
+ * Susun klausa `where` yang sama untuk daftar, total, dan ekspor.
+ * Pencarian memakai ILIKE pada deskripsi & catatan (cukup untuk skala personal).
  */
-export async function listTransactions(
-  userId: string,
-  filters: TransactionFilters = {},
-): Promise<{ items: TransactionListItem[]; total: number; page: number; pageSize: number }> {
-  const page = Math.max(filters.page ?? 1, 1);
-  const pageSize = filters.pageSize ?? 30;
-
-  const where = {
+function buildWhere(userId: string, filters: TransactionFilters) {
+  return {
     userId,
     deletedAt: null,
     ...(filters.type ? { type: filters.type } : {}),
@@ -65,6 +58,19 @@ export async function listTransactions(
         }
       : {}),
   };
+}
+
+/**
+ * Daftar transaksi dengan filter + pagination.
+ */
+export async function listTransactions(
+  userId: string,
+  filters: TransactionFilters = {},
+): Promise<{ items: TransactionListItem[]; total: number; page: number; pageSize: number }> {
+  const page = Math.max(filters.page ?? 1, 1);
+  const pageSize = filters.pageSize ?? 30;
+
+  const where = buildWhere(userId, filters);
 
   const [rows, total] = await Promise.all([
     db.transaction.findMany({
@@ -145,29 +151,7 @@ export async function getFilterOptions(userId: string) {
 
 /** Total nominal untuk hasil filter aktif (bukan hanya halaman ini) */
 export async function getFilteredTotals(userId: string, filters: TransactionFilters) {
-  const base = {
-    userId,
-    deletedAt: null,
-    ...(filters.type ? { type: filters.type } : {}),
-    ...(filters.categoryId ? { categoryId: filters.categoryId } : {}),
-    ...(filters.walletId ? { walletId: filters.walletId } : {}),
-    ...(filters.startDate || filters.endDate
-      ? {
-          occurredOn: {
-            ...(filters.startDate ? { gte: filters.startDate } : {}),
-            ...(filters.endDate ? { lte: filters.endDate } : {}),
-          },
-        }
-      : {}),
-    ...(filters.search
-      ? {
-          OR: [
-            { description: { contains: filters.search, mode: 'insensitive' as const } },
-            { note: { contains: filters.search, mode: 'insensitive' as const } },
-          ],
-        }
-      : {}),
-  };
+  const base = buildWhere(userId, filters);
 
   // Satu query untuk kedua tipe, bukan dua aggregate terpisah.
   const grouped = await db.transaction.groupBy({
@@ -180,4 +164,45 @@ export async function getFilteredTotals(userId: string, filters: TransactionFilt
     Number(grouped.find((row) => row.type === type)?._sum.amount ?? 0);
 
   return { income: sumOf('income'), expense: sumOf('expense') };
+}
+
+export type TransactionExportRow = {
+  occurredOn: string;
+  type: 'income' | 'expense' | 'transfer';
+  description: string;
+  categoryName: string;
+  walletName: string;
+  transferWalletName: string;
+  amount: number;
+  note: string;
+};
+
+/**
+ * Semua transaksi yang cocok filter, tanpa pagination, untuk ekspor CSV.
+ * Urut kronologis agar mudah dibaca seperti mutasi rekening.
+ */
+export async function listTransactionsForExport(
+  userId: string,
+  filters: TransactionFilters = {},
+): Promise<TransactionExportRow[]> {
+  const rows = await db.transaction.findMany({
+    where: buildWhere(userId, filters),
+    orderBy: [{ occurredOn: 'asc' }, { createdAt: 'asc' }],
+    include: {
+      category: { select: { name: true } },
+      wallet: { select: { name: true } },
+      transferWallet: { select: { name: true } },
+    },
+  });
+
+  return rows.map((t) => ({
+    occurredOn: toDateString(t.occurredOn),
+    type: t.type,
+    description: t.description,
+    categoryName: t.category?.name ?? '',
+    walletName: t.wallet.name,
+    transferWalletName: t.transferWallet?.name ?? '',
+    amount: Number(t.amount),
+    note: t.note ?? '',
+  }));
 }
