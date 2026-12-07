@@ -43,34 +43,33 @@ export async function getReport(
   const prevStartStr = toDateString(prevStart);
   const prevEndStr = toDateString(prevEnd);
 
-  const rows = await db.$queryRaw<
-    { bucket: string; income: bigint; expense: bigint }[]
-  >`
-    SELECT
-      to_char(date_trunc(${trunc}, occurred_on), ${fmt}) AS bucket,
-      COALESCE(SUM(amount) FILTER (WHERE type = 'income'), 0)  AS income,
-      COALESCE(SUM(amount) FILTER (WHERE type = 'expense'), 0) AS expense
-    FROM transactions
-    WHERE user_id = ${userId}
-      AND deleted_at IS NULL
-      AND occurred_on BETWEEN ${startStr}::date AND ${endStr}::date
-      AND type IN ('income', 'expense')
-    GROUP BY 1
-    ORDER BY 1
-  `;
-
-  const prevRows = await db.$queryRaw<
-    { income: bigint | null; expense: bigint | null }[]
-  >`
-    SELECT
-      COALESCE(SUM(amount) FILTER (WHERE type = 'income'), 0)  AS income,
-      COALESCE(SUM(amount) FILTER (WHERE type = 'expense'), 0) AS expense
-    FROM transactions
-    WHERE user_id = ${userId}
-      AND deleted_at IS NULL
-      AND occurred_on BETWEEN ${prevStartStr}::date AND ${prevEndStr}::date
-      AND type IN ('income', 'expense')
-  `;
+  // Tiga query independen — paralel untuk menghemat 2 round-trip.
+  const [rows, prevRows, topCategories] = await Promise.all([
+    db.$queryRaw<{ bucket: string; income: bigint; expense: bigint }[]>`
+      SELECT
+        to_char(date_trunc(${trunc}, occurred_on), ${fmt}) AS bucket,
+        COALESCE(SUM(amount) FILTER (WHERE type = 'income'), 0)  AS income,
+        COALESCE(SUM(amount) FILTER (WHERE type = 'expense'), 0) AS expense
+      FROM transactions
+      WHERE user_id = ${userId}
+        AND deleted_at IS NULL
+        AND occurred_on BETWEEN ${startStr}::date AND ${endStr}::date
+        AND type IN ('income', 'expense')
+      GROUP BY 1
+      ORDER BY 1
+    `,
+    db.$queryRaw<{ income: bigint | null; expense: bigint | null }[]>`
+      SELECT
+        COALESCE(SUM(amount) FILTER (WHERE type = 'income'), 0)  AS income,
+        COALESCE(SUM(amount) FILTER (WHERE type = 'expense'), 0) AS expense
+      FROM transactions
+      WHERE user_id = ${userId}
+        AND deleted_at IS NULL
+        AND occurred_on BETWEEN ${prevStartStr}::date AND ${prevEndStr}::date
+        AND type IN ('income', 'expense')
+    `,
+    getCategoryBreakdown(userId, start, end, 'expense', 5),
+  ]);
 
   const buckets: ReportBucket[] = rows.map((r) => ({
     key: r.bucket,
@@ -81,8 +80,6 @@ export async function getReport(
 
   const totalIncome = buckets.reduce((s, b) => s + b.income, 0);
   const totalExpense = buckets.reduce((s, b) => s + b.expense, 0);
-
-  const topCategories = await getCategoryBreakdown(userId, start, end, 'expense', 5);
 
   return {
     buckets,

@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { Prisma } from '@/generated/prisma/client';
 import { db } from '@/lib/db';
 import { getPeriodRange, daysInPeriod, daysElapsedInPeriod, toDateString, type Period } from '@/lib/dates';
 
@@ -38,53 +39,63 @@ export async function getBudgetStatuses(userId: string): Promise<BudgetStatus[]>
 
   if (budgets.length === 0) return [];
 
-  // Hitung agregasi per budget di satu query menggunakan lateral join
-  const results = await Promise.all(
-    budgets.map(async (budget) => {
-      const { start, end } = getPeriodRange(budget.period as Period);
-      const startStr = toDateString(start);
-      const endStr = toDateString(end);
+  // Satu query untuk semua budget (bukan N+1): rentang tiap budget dikirim
+  // sebagai tabel VALUES lalu di-LEFT JOIN ke transaksi.
+  const ranges = budgets.map((budget) => {
+    const { start, end } = getPeriodRange(budget.period as Period);
+    return Prisma.sql`(
+      ${budget.id}::uuid,
+      ${toDateString(start)}::date,
+      ${toDateString(end)}::date,
+      ${budget.categoryId}::text
+    )`;
+  });
 
-      const rows = await db.$queryRaw<{ spent: bigint | null }[]>`
-        SELECT COALESCE(SUM(amount), 0) AS spent
-        FROM transactions
-        WHERE user_id = ${userId}
-          AND type = 'expense'
-          AND deleted_at IS NULL
-          AND occurred_on BETWEEN ${startStr}::date AND ${endStr}::date
-          AND (${budget.categoryId}::text IS NULL OR category_id = ${budget.categoryId})
-      `;
+  const spentRows = await db.$queryRaw<{ id: string; spent: bigint | null }[]>`
+    SELECT v.id, COALESCE(SUM(t.amount), 0) AS spent
+    FROM (VALUES ${Prisma.join(ranges)}) AS v(id, start_date, end_date, category_id)
+    LEFT JOIN transactions t
+      ON t.user_id = ${userId}
+     AND t.type = 'expense'
+     AND t.deleted_at IS NULL
+     AND t.occurred_on BETWEEN v.start_date AND v.end_date
+     AND (v.category_id IS NULL OR t.category_id::text = v.category_id)
+    GROUP BY v.id
+  `;
 
-      const spent = Number(rows[0]?.spent ?? 0);
-      const amount = Number(budget.amount);
-      const percent = amount > 0 ? (spent / amount) * 100 : 0;
-
-      const totalDays = daysInPeriod(budget.period as Period);
-      const elapsed = Math.max(daysElapsedInPeriod(budget.period as Period), 1);
-      const projectedTotal = (spent / elapsed) * totalDays;
-
-      return {
-        id: budget.id,
-        categoryId: budget.categoryId,
-        categoryName: budget.category?.name ?? 'Total pengeluaran',
-        categoryColor: budget.category?.color ?? '#0F766E',
-        period: budget.period as Period,
-        amount,
-        spent,
-        remaining: amount - spent,
-        percent,
-        state:
-          percent >= 100 ? 'over' : percent >= budget.alertThreshold ? 'warning' : 'safe',
-        alertThreshold: budget.alertThreshold,
-        projectedTotal: Math.round(projectedTotal),
-        daysLeft: Math.max(totalDays - elapsed, 0),
-        periodStart: start.toISOString(),
-        periodEnd: end.toISOString(),
-      } satisfies BudgetStatus;
-    }),
+  const spentById = new Map(
+    spentRows.map((row) => [row.id, Number(row.spent ?? 0)]),
   );
 
-  return results;
+  return budgets.map((budget) => {
+    const spent = spentById.get(budget.id) ?? 0;
+    const amount = Number(budget.amount);
+    const percent = amount > 0 ? (spent / amount) * 100 : 0;
+
+    const { start, end } = getPeriodRange(budget.period as Period);
+    const totalDays = daysInPeriod(budget.period as Period);
+    const elapsed = Math.max(daysElapsedInPeriod(budget.period as Period), 1);
+    const projectedTotal = (spent / elapsed) * totalDays;
+
+    return {
+      id: budget.id,
+      categoryId: budget.categoryId,
+      categoryName: budget.category?.name ?? 'Total pengeluaran',
+      categoryColor: budget.category?.color ?? '#0F766E',
+      period: budget.period as Period,
+      amount,
+      spent,
+      remaining: amount - spent,
+      percent,
+      state:
+        percent >= 100 ? 'over' : percent >= budget.alertThreshold ? 'warning' : 'safe',
+      alertThreshold: budget.alertThreshold,
+      projectedTotal: Math.round(projectedTotal),
+      daysLeft: Math.max(totalDays - elapsed, 0),
+      periodStart: start.toISOString(),
+      periodEnd: end.toISOString(),
+    } satisfies BudgetStatus;
+  });
 }
 
 /** Ringkas: budget paling kritis untuk widget dashboard */

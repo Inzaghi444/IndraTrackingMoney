@@ -169,19 +169,15 @@ export async function getFilteredTotals(userId: string, filters: TransactionFilt
       : {}),
   };
 
-  const [income, expense] = await Promise.all([
-    db.transaction.aggregate({
-      where: { ...base, type: 'income' },
-      _sum: { amount: true },
-    }),
-    db.transaction.aggregate({
-      where: { ...base, type: 'expense' },
-      _sum: { amount: true },
-    }),
-  ]);
+  // Satu query untuk kedua tipe, bukan dua aggregate terpisah.
+  const grouped = await db.transaction.groupBy({
+    by: ['type'],
+    where: base,
+    _sum: { amount: true },
+  });
 
-  return {
-    income: Number(income._sum.amount ?? 0),
-    expense: Number(expense._sum.amount ?? 0),
-  };
+  const sumOf = (type: 'income' | 'expense') =>
+    Number(grouped.find((row) => row.type === type)?._sum.amount ?? 0);
+
+  return { income: sumOf('income'), expense: sumOf('expense') };
 }

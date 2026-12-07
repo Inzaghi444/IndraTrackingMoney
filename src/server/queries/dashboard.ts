@@ -36,38 +36,40 @@ export async function getDashboardSummary(
   const prevStart = toDateString(previous.start);
   const prevEnd = toDateString(previous.end);
 
-  const rows = await db.$queryRaw<
-    {
-      cur_income: bigint | null;
-      cur_expense: bigint | null;
-      prev_income: bigint | null;
-      prev_expense: bigint | null;
-    }[]
-  >`
-    SELECT
-      COALESCE(SUM(amount) FILTER (
-        WHERE type = 'income' AND occurred_on BETWEEN ${curStart}::date AND ${curEnd}::date
-      ), 0) AS cur_income,
-      COALESCE(SUM(amount) FILTER (
-        WHERE type = 'expense' AND occurred_on BETWEEN ${curStart}::date AND ${curEnd}::date
-      ), 0) AS cur_expense,
-      COALESCE(SUM(amount) FILTER (
-        WHERE type = 'income' AND occurred_on BETWEEN ${prevStart}::date AND ${prevEnd}::date
-      ), 0) AS prev_income,
-      COALESCE(SUM(amount) FILTER (
-        WHERE type = 'expense' AND occurred_on BETWEEN ${prevStart}::date AND ${prevEnd}::date
-      ), 0) AS prev_expense
-    FROM transactions
-    WHERE user_id = ${userId} AND deleted_at IS NULL
-  `;
+  // Dua query independen — jalankan paralel agar tidak ada round-trip berurutan.
+  const [rows, balance] = await Promise.all([
+    db.$queryRaw<
+      {
+        cur_income: bigint | null;
+        cur_expense: bigint | null;
+        prev_income: bigint | null;
+        prev_expense: bigint | null;
+      }[]
+    >`
+      SELECT
+        COALESCE(SUM(amount) FILTER (
+          WHERE type = 'income' AND occurred_on BETWEEN ${curStart}::date AND ${curEnd}::date
+        ), 0) AS cur_income,
+        COALESCE(SUM(amount) FILTER (
+          WHERE type = 'expense' AND occurred_on BETWEEN ${curStart}::date AND ${curEnd}::date
+        ), 0) AS cur_expense,
+        COALESCE(SUM(amount) FILTER (
+          WHERE type = 'income' AND occurred_on BETWEEN ${prevStart}::date AND ${prevEnd}::date
+        ), 0) AS prev_income,
+        COALESCE(SUM(amount) FILTER (
+          WHERE type = 'expense' AND occurred_on BETWEEN ${prevStart}::date AND ${prevEnd}::date
+        ), 0) AS prev_expense
+      FROM transactions
+      WHERE user_id = ${userId} AND deleted_at IS NULL
+    `,
+    getTotalBalance(userId),
+  ]);
 
   const r = rows[0];
   const totalIncome = Number(r?.cur_income ?? 0);
   const totalExpense = Number(r?.cur_expense ?? 0);
   const prevIncome = Number(r?.prev_income ?? 0);
   const prevExpense = Number(r?.prev_expense ?? 0);
-
-  const balance = await getTotalBalance(userId);
 
   return {
     totalIncome,
