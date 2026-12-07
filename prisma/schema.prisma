@@ -1,4 +1,4 @@
-// Duitrack — skema database
+// IndraTrackingMoney — skema database
 // Konvensi:
 //  - nominal disimpan sebagai BIGINT rupiah penuh (bukan float, bukan sen)
 //  - `occurredOn` bertipe DATE (tanggal lokal), bukan timestamp

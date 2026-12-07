@@ -1,4 +1,4 @@
-# Menjalankan Duitrack di Windows
+# Menjalankan IndraTrackingMoney di Windows
 
 Proyek ini sudah dipindahkan ke Windows dan siap dijalankan. Ikuti urutan berikut.
 
