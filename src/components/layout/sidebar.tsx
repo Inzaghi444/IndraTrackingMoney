@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 export const NAV_ITEMS = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/transactions', label: 'Transaksi', icon: ArrowLeftRight },
+  { href: '/wallets', label: 'Dompet', icon: Wallet },
   { href: '/reports', label: 'Laporan', icon: PieChart },
   { href: '/budgets', label: 'Anggaran', icon: Target },
   { href: '/categories', label: 'Kategori', icon: Tags },

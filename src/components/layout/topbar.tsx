@@ -89,9 +89,17 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                 </div>
                 <Link
-                  href="/settings"
+                  href="/wallets"
                   onClick={() => setMenuOpen(false)}
                   className="mt-1 flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted-foreground transition hover:bg-accent hover:text-accent-foreground"
+                >
+                  <Wallet className="size-4" />
+                  Dompet
+                </Link>
+                <Link
+                  href="/settings"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted-foreground transition hover:bg-accent hover:text-accent-foreground"
                 >
                   <User className="size-4" />
                   Pengaturan akun

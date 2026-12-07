@@ -22,6 +22,7 @@ function revalidateFinance() {
   revalidatePath('/transactions');
   revalidatePath('/reports');
   revalidatePath('/budgets');
+  revalidatePath('/wallets');
 }
 
 /**

@@ -47,6 +47,8 @@ export type TransactionFormProps = {
   categories: CategoryOption[];
   wallets: { id: string; name: string }[];
   defaultWalletId?: string;
+  /** Tipe awal saat form dibuka dari tautan, mis. transfer antar dompet. */
+  initialType?: FormValues['type'];
   initial?: Partial<FormValues> & { id?: string };
   onSuccess?: () => void;
 };
@@ -56,6 +58,7 @@ export function TransactionForm({
   categories,
   wallets,
   defaultWalletId,
+  initialType,
   initial,
   onSuccess,
 }: TransactionFormProps) {
@@ -74,7 +77,7 @@ export function TransactionForm({
     // skema punya transformasi input→output, jadi tipe input & output dibedakan
     resolver: zodResolver(formSchema) as never,
     defaultValues: {
-      type: initial?.type ?? 'expense',
+      type: initial?.type ?? initialType ?? 'expense',
       amount: initial?.amount ?? '',
       walletId: initial?.walletId ?? defaultWalletId ?? wallets[0]?.id ?? '',
       categoryId: initial?.categoryId ?? null,

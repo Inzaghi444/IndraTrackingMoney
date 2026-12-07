@@ -3,7 +3,9 @@ import { listWalletsWithBalance } from '@/server/queries/wallets';
 import { formatRupiah } from '@/lib/money';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Wallet } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { ArrowRight, Wallet } from 'lucide-react';
 
 export const metadata = { title: 'Pengaturan' };
 
@@ -33,8 +35,14 @@ export default async function SettingsPage() {
       </Card>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="flex-row items-center justify-between gap-2">
           <CardTitle>Dompet</CardTitle>
+          <Button variant="ghost" size="sm" asChild>
+            <Link href="/wallets">
+              Kelola
+              <ArrowRight className="size-4" />
+            </Link>
+          </Button>
         </CardHeader>
         <CardContent>
           <ul className="divide-y divide-border">
@@ -62,8 +70,7 @@ export default async function SettingsPage() {
           </ul>
 
           <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
-            Multi-dompet penuh (tambah, ubah, transfer antar dompet) tersedia di fase berikutnya.
-            Saat ini setiap akun memiliki satu dompet default agar pencatatan bisa langsung dipakai.
+            Tambah dompet baru, atur saldo awal, atau transfer antar dompet di halaman Dompet.
           </p>
         </CardContent>
       </Card>

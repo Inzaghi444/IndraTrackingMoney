@@ -35,11 +35,17 @@ export function QuickAdd({
   const searchParams = useSearchParams();
   const [manualOpen, setManualOpen] = useState(false);
 
-  const open = manualOpen || searchParams.get('new') === '1';
+  // `?new=1` membuka form biasa; `?new=transfer` langsung membuka tab transfer.
+  const newParam = searchParams.get('new');
+  const open = manualOpen || Boolean(newParam);
+  const initialType =
+    newParam === 'income' || newParam === 'expense' || newParam === 'transfer'
+      ? newParam
+      : undefined;
 
   function handleOpenChange(next: boolean) {
     setManualOpen(next);
-    if (!next && searchParams.get('new') === '1') {
+    if (!next && newParam) {
       // bersihkan parameter agar tidak membuka ulang saat refresh
       const params = new URLSearchParams(searchParams.toString());
       params.delete('new');
@@ -69,6 +75,7 @@ export function QuickAdd({
             categories={categories}
             wallets={wallets}
             defaultWalletId={defaultWalletId}
+            initialType={initialType}
             onSuccess={() => handleOpenChange(false)}
           />
         </DialogContent>
