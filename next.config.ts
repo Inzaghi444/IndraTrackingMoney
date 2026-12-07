@@ -9,6 +9,17 @@ const nextConfig: NextConfig = {
   // Suspense boundary di setiap route. Dimatikan secara eksplisit.
   cacheComponents: false,
 
+  experimental: {
+    // Simpan hasil render halaman di cache client (router cache) selama
+    // 5 menit. Tanpa ini, halaman dinamis selalu di-fetch ulang setiap
+    // navigasi sehingga skeleton muncul terus. Server action / revalidatePath
+    // tetap otomatis membuang cache ini setelah data berubah.
+    staleTimes: {
+      dynamic: 300,
+      static: 300,
+    },
+  },
+
   async headers() {
     return [
       {

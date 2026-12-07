@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LayoutDashboard, ArrowLeftRight, PieChart, Target, Tags, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { PrefetchLink } from '@/components/layout/prefetch-link';
 
 const ITEMS = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -50,7 +51,7 @@ function NavLink({
   active: boolean;
 }) {
   return (
-    <Link
+    <PrefetchLink
       href={href}
       className={cn(
         'flex min-w-0 flex-1 flex-col items-center gap-0.5 px-0.5 py-2.5 text-[10px] font-medium whitespace-nowrap transition-colors',
@@ -59,6 +60,6 @@ function NavLink({
     >
       <Icon className="size-5" strokeWidth={active ? 2.4 : 1.9} />
       {label}
-    </Link>
+    </PrefetchLink>
   );
 }

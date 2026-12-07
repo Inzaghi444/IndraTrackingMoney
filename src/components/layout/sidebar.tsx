@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
@@ -12,6 +11,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { PrefetchLink } from '@/components/layout/prefetch-link';
 
 export const NAV_ITEMS = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -38,7 +38,7 @@ export function Sidebar() {
         {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
-            <Link
+            <PrefetchLink
               key={href}
               href={href}
               className={cn(
@@ -50,13 +50,13 @@ export function Sidebar() {
             >
               <Icon className={cn('size-4.5 shrink-0', active && 'text-primary')} />
               {label}
-            </Link>
+            </PrefetchLink>
           );
         })}
       </nav>
 
       <div className="border-t border-border p-3">
-        <Link
+        <PrefetchLink
           href="/settings"
           className={cn(
             'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
@@ -67,7 +67,7 @@ export function Sidebar() {
         >
           <Settings className="size-4.5 shrink-0" />
           Pengaturan
-        </Link>
+        </PrefetchLink>
       </div>
     </aside>
   );

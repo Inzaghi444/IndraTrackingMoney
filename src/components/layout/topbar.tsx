@@ -2,12 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
-import Link from 'next/link';
 import { LogOut, Moon, Sun, User, Wallet } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
+import { PrefetchLink } from '@/components/layout/prefetch-link';
 import { signOut } from '@/lib/auth-client';
 
 export function Topbar({ user }: { user: { name: string; email: string } }) {
@@ -38,12 +38,12 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-sm sm:px-6">
       {/* Mobile: brand */}
-      <Link href="/dashboard" className="flex items-center gap-2 py-1 lg:hidden">
+      <PrefetchLink href="/dashboard" className="flex items-center gap-2 py-1 lg:hidden">
         <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
           <Wallet className="size-4" />
         </span>
         <span className="text-sm font-semibold tracking-tight">IndraTrackingMoney</span>
-      </Link>
+      </PrefetchLink>
 
       {/* Desktop: sapaan */}
       <div className="hidden min-w-0 lg:block">
@@ -88,22 +88,24 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
                   <p className="truncate text-sm font-medium">{user.name}</p>
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                 </div>
-                <Link
+                <PrefetchLink
                   href="/wallets"
+                  eager={false}
                   onClick={() => setMenuOpen(false)}
                   className="mt-1 flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted-foreground transition hover:bg-accent hover:text-accent-foreground"
                 >
                   <Wallet className="size-4" />
                   Dompet
-                </Link>
-                <Link
+                </PrefetchLink>
+                <PrefetchLink
                   href="/settings"
+                  eager={false}
                   onClick={() => setMenuOpen(false)}
                   className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted-foreground transition hover:bg-accent hover:text-accent-foreground"
                 >
                   <User className="size-4" />
                   Pengaturan akun
-                </Link>
+                </PrefetchLink>
                 <button
                   onClick={handleLogout}
                   disabled={isPending}
