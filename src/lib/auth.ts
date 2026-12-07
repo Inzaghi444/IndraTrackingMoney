@@ -2,6 +2,7 @@ import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { nextCookies } from 'better-auth/next-js';
 import { db } from '@/lib/db';
+import { resolveAppOrigin, sendPasswordResetEmail } from '@/lib/email';
 
 export const auth = betterAuth({
   database: prismaAdapter(db, {
@@ -12,6 +13,13 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 8,
     autoSignIn: true,
+    // Tautan reset berlaku 30 menit.
+    resetPasswordTokenExpiresIn: 60 * 30,
+    sendResetPassword: async ({ user, token }, request) => {
+      const origin = resolveAppOrigin(request);
+      const url = `${origin}/reset-password?token=${encodeURIComponent(token)}`;
+      await sendPasswordResetEmail({ to: user.email, name: user.name, url });
+    },
   },
 
   session: {

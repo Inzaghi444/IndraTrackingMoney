@@ -1,11 +1,14 @@
+import Link from 'next/link';
+import { ArrowRight, Globe2, Wallet } from 'lucide-react';
+
 import { requireUser } from '@/lib/session';
 import { listWalletsWithBalance } from '@/server/queries/wallets';
 import { formatRupiah } from '@/lib/money';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { ArrowRight, Wallet } from 'lucide-react';
+import { ProfileForm } from '@/components/settings/profile-form';
+import { ChangePasswordDialog } from '@/components/settings/change-password-dialog';
 
 export const metadata = { title: 'Pengaturan' };
 
@@ -18,7 +21,7 @@ export default async function SettingsPage() {
       <div>
         <h1 className="text-lg font-semibold tracking-tight sm:text-xl">Pengaturan</h1>
         <p className="text-xs text-muted-foreground sm:text-sm">
-          Profil, dompet, dan preferensi aplikasi.
+          Profil, keamanan akun, dan preferensi aplikasi.
         </p>
       </div>
 
@@ -26,11 +29,33 @@ export default async function SettingsPage() {
         <CardHeader>
           <CardTitle>Profil</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm">
-          <Row label="Nama" value={user.name} />
-          <Row label="Email" value={user.email} />
-          <Row label="Mata uang" value={user.currency ?? 'IDR'} />
-          <Row label="Zona waktu" value={user.timezone ?? 'Asia/Jakarta'} />
+        <CardContent className="space-y-4">
+          <ProfileForm initialName={user.name} />
+
+          <div className="space-y-1 border-t border-border pt-3">
+            <Row label="Email" value={user.email} />
+            <p className="pt-1 text-[11px] leading-relaxed text-muted-foreground">
+              Email dipakai untuk masuk dan menerima tautan reset password. Perubahan email belum
+              didukung.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Keamanan</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-sm font-medium">Password</p>
+              <p className="text-xs text-muted-foreground">
+                Minimal 8 karakter. Perangkat lain akan keluar setelah password diubah.
+              </p>
+            </div>
+            <ChangePasswordDialog />
+          </div>
         </CardContent>
       </Card>
 
@@ -60,7 +85,9 @@ export default async function SettingsPage() {
                     <span className="truncate text-sm font-medium">{w.name}</span>
                     {w.isDefault && <Badge tone="primary">utama</Badge>}
                   </div>
-                  <p className="text-[11px] capitalize text-muted-foreground">{w.type}</p>
+                  <p className="truncate text-[11px] capitalize text-muted-foreground">
+                    {w.type} · {w.transactionCount} transaksi
+                  </p>
                 </div>
                 <span className="tabular shrink-0 text-sm font-medium">
                   {formatRupiah(w.balance)}
@@ -72,6 +99,24 @@ export default async function SettingsPage() {
           <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
             Tambah dompet baru, atur saldo awal, atau transfer antar dompet di halaman Dompet.
           </p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Preferensi</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-1 text-sm">
+          <Row label="Mata uang" value={user.currency ?? 'IDR'} />
+          <Row label="Zona waktu" value={user.timezone ?? 'Asia/Jakarta'} />
+          <Row label="Bahasa" value={user.locale ?? 'id-ID'} />
+          <div className="mt-2 flex gap-2 rounded-lg bg-secondary/60 p-2.5 text-[11px] leading-relaxed text-muted-foreground">
+            <Globe2 className="mt-0.5 size-3.5 shrink-0" />
+            <p>
+              Saat ini semua perhitungan memakai Rupiah dan zona waktu Asia/Jakarta agar tanggal
+              transaksi konsisten. Pengaturan per akun akan tersedia bersama fitur multi-mata uang.
+            </p>
+          </div>
         </CardContent>
       </Card>
     </div>
