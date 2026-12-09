@@ -45,18 +45,18 @@ const ICON_CHOICES = [
   'ellipsis',
 ];
 
+/** Palet pigmen redup — dipakai sebagai titik kecil, bukan isian besar. */
 const COLOR_CHOICES = [
-  '#F97316',
-  '#EF4444',
-  '#EC4899',
-  '#8B5CF6',
-  '#3B82F6',
-  '#0EA5E9',
-  '#14B8A6',
-  '#10B981',
-  '#84CC16',
-  '#F59E0B',
-  '#64748B',
+  '#145c54',
+  '#33556b',
+  '#4a4458',
+  '#7a3b45',
+  '#9d3b2c',
+  '#a35b2a',
+  '#8a5f1c',
+  '#4f6b3a',
+  '#6d675a',
+  '#8a8375',
 ];
 
 type FormValues = {
@@ -92,7 +92,7 @@ export function CategoryFormDialog({
       name: '',
       type: defaultType,
       icon: 'circle',
-      color: '#64748B',
+      color: '#6d675a',
       parentId: null,
     },
   });
@@ -100,6 +100,7 @@ export function CategoryFormDialog({
   const type = watch('type');
   const selectedIcon = watch('icon');
   const selectedColor = watch('color');
+  const categoryName = watch('name');
 
   function onSubmit(values: FormValues) {
     startTransition(async () => {
@@ -210,10 +211,10 @@ export function CategoryFormDialog({
                           type="button"
                           onClick={() => field.onChange(iconName)}
                           className={cn(
-                            'flex size-9 items-center justify-center rounded-lg border transition',
+                            'flex size-9 items-center justify-center rounded-md border transition-colors duration-150',
                             field.value === iconName
-                              ? 'border-primary bg-accent text-primary'
-                              : 'border-border text-muted-foreground hover:text-foreground',
+                              ? 'border-border bg-secondary text-foreground'
+                              : 'border-border text-muted-foreground hover:bg-secondary/50 hover:text-foreground',
                           )}
                           aria-label={iconName}
                           aria-pressed={field.value === iconName}
@@ -240,10 +241,10 @@ export function CategoryFormDialog({
                         type="button"
                         onClick={() => field.onChange(color)}
                         className={cn(
-                          'size-7 rounded-full border-2 transition',
+                          'size-7 rounded-full ring-offset-2 ring-offset-card transition-[box-shadow] duration-150',
                           field.value === color
-                            ? 'scale-110 border-foreground'
-                            : 'border-transparent',
+                            ? 'ring-2 ring-foreground'
+                            : 'ring-1 ring-border hover:ring-muted-foreground',
                         )}
                         style={{ backgroundColor: color }}
                         aria-label={`Warna ${color}`}
@@ -256,11 +257,16 @@ export function CategoryFormDialog({
             </div>
 
             {/* pratinjau */}
-            <div className="flex items-center gap-2.5 rounded-lg bg-muted px-3 py-2">
-              <CategoryIcon icon={selectedIcon} color={selectedColor} size="sm" />
-              <span className="truncate text-xs text-muted-foreground">
-                Pratinjau kategori
+            <div className="flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2">
+              <CategoryIcon icon={selectedIcon} size="sm" />
+              <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
+                {categoryName.trim() || 'Nama kategori baru'}
               </span>
+              <span
+                className="size-2 shrink-0 rounded-full"
+                style={{ backgroundColor: selectedColor }}
+                aria-hidden
+              />
             </div>
 
             {/* sticky agar tombol simpan tetap terjangkau di layar pendek */}
@@ -318,7 +324,7 @@ export function DeleteCategoryButton({
     <button
       onClick={handleDelete}
       disabled={pending}
-      className="rounded-md p-1.5 text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
+      className="rounded-md p-1.5 text-muted-foreground transition-colors duration-150 hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
       aria-label={`Hapus kategori ${name}`}
       title={usageCount > 0 ? `Dipakai ${usageCount} transaksi` : 'Hapus kategori'}
     >

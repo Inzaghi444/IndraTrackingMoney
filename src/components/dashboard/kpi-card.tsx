@@ -1,52 +1,35 @@
-import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatRupiah } from '@/lib/money';
-import { Card } from '@/components/ui/card';
 
+/**
+ * Satu sel ringkasan, bukan kartu sendiri.
+ * Semua sel duduk dalam satu blok bergaris seperti kepala buku kas.
+ */
 export function KpiCard({
   label,
   value,
-  icon: Icon,
   tone = 'neutral',
   footer,
+  emphasis = false,
   className,
 }: {
   label: string;
   value: number;
-  icon: LucideIcon;
-  tone?: 'neutral' | 'income' | 'expense' | 'primary';
+  tone?: 'neutral' | 'income' | 'expense';
   footer?: React.ReactNode;
+  emphasis?: boolean;
   className?: string;
 }) {
-  const toneStyles = {
-    neutral: 'bg-muted text-muted-foreground',
-    income: 'bg-income-soft text-income',
-    expense: 'bg-expense-soft text-expense',
-    primary: 'bg-accent text-primary',
-  }[tone];
-
   return (
-    <Card className={cn('min-w-0 gap-0 overflow-hidden p-3.5 sm:p-5', className)}>
-      <div className="flex items-start justify-between gap-2">
-        <p className="min-w-0 text-[11px] font-medium leading-snug text-muted-foreground sm:text-xs">
-          {label}
-        </p>
-        <span
-          className={cn(
-            'flex size-7 shrink-0 items-center justify-center rounded-lg sm:size-8',
-            toneStyles,
-          )}
-          aria-hidden
-        >
-          <Icon className="size-3.5 sm:size-4" />
-        </span>
-      </div>
+    <div className={cn('min-w-0 bg-card px-4 py-4 sm:px-5 sm:py-5', className)}>
+      <p className="text-[11px] text-muted-foreground sm:text-xs">{label}</p>
 
-      {/* clamp: nominal panjang turun ukuran di layar sempit, tidak meluber */}
       <p
         className={cn(
-          'tabular mt-2 text-base font-semibold tracking-tight sm:text-2xl',
-          'break-words [overflow-wrap:anywhere]',
+          'tabular mt-2 break-words font-medium [overflow-wrap:anywhere]',
+          emphasis
+            ? 'text-[clamp(1rem,4.4vw,1.75rem)]'
+            : 'text-[clamp(0.95rem,3.6vw,1.25rem)]',
           tone === 'income' && 'text-income',
           tone === 'expense' && 'text-expense',
         )}
@@ -55,6 +38,6 @@ export function KpiCard({
       </p>
 
       {footer && <div className="mt-1.5 min-w-0">{footer}</div>}
-    </Card>
+    </div>
   );
 }

@@ -61,18 +61,18 @@ export default async function TransactionsPage({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold tracking-tight sm:text-xl">Transaksi</h1>
-          <p className="text-xs text-muted-foreground sm:text-sm">
-            {data.total} transaksi ditemukan
+          <h1 className="text-xl font-medium">Transaksi</h1>
+          <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+            {data.total} transaksi
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
           <ImportTransactionsDialog />
           <Button variant="outline" size="sm" asChild>
             <a href={exportHref} download>
-              <Download className="size-4" />
+              <Download className="size-4" strokeWidth={1.75} />
               Ekspor
             </a>
           </Button>
@@ -84,21 +84,21 @@ export default async function TransactionsPage({
         </div>
       </div>
 
-      {/* Ringkasan hasil filter */}
-      <div className="grid grid-cols-2 gap-3">
-        <Card className="px-4 py-3">
-          <p className="text-[11px] text-muted-foreground">Pemasukan (terfilter)</p>
-          <p className="tabular mt-0.5 text-sm font-semibold text-income">
+      {/* Ringkasan hasil filter — satu blok bergaris, bukan dua kartu besar */}
+      <Card className="grid grid-cols-2 gap-px overflow-hidden bg-border">
+        <div className="bg-card px-4 py-3 sm:px-5">
+          <p className="text-[11px] text-muted-foreground">Pemasukan</p>
+          <p className="tabular mt-1 text-sm font-medium text-income">
             {formatRupiah(totals.income)}
           </p>
-        </Card>
-        <Card className="px-4 py-3">
-          <p className="text-[11px] text-muted-foreground">Pengeluaran (terfilter)</p>
-          <p className="tabular mt-0.5 text-sm font-semibold text-expense">
+        </div>
+        <div className="bg-card px-4 py-3 sm:px-5">
+          <p className="text-[11px] text-muted-foreground">Pengeluaran</p>
+          <p className="tabular mt-1 text-sm font-medium text-expense">
             {formatRupiah(totals.expense)}
           </p>
-        </Card>
-      </div>
+        </div>
+      </Card>
 
       <Suspense fallback={<Skeleton className="h-24 w-full" />}>
         <TransactionFilters categories={categories} wallets={options.wallets} />

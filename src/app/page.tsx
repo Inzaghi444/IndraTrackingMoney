@@ -1,8 +1,15 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ArrowRight, Wallet, PieChart, Target, Zap } from 'lucide-react';
+import { ArrowRight, Wallet } from 'lucide-react';
 import { getSession } from '@/lib/session';
 import { Button } from '@/components/ui/button';
+
+const PREVIEW_ROWS = [
+  { date: '1 Des', label: 'Gaji', amount: '+Rp 12.000.000', tone: 'income' },
+  { date: '2 Des', label: 'Belanja bulanan', amount: '−Rp 850.000', tone: 'expense' },
+  { date: '4 Des', label: 'Kopi & roti', amount: '−Rp 28.000', tone: 'expense' },
+  { date: '6 Des', label: 'Konser', amount: '−Rp 275.000', tone: 'expense' },
+] as const;
 
 export default async function LandingPage() {
   const session = await getSession();
@@ -12,77 +19,104 @@ export default async function LandingPage() {
     <div className="min-h-dvh">
       <header className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Wallet className="size-4" />
+          <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
+            <Wallet className="size-4" strokeWidth={1.75} />
           </span>
-          <span className="text-[15px] font-semibold tracking-tight">IndraTrackingMoney</span>
+          <span className="text-sm font-medium">IndraTrackingMoney</span>
         </div>
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/login">Masuk</Link>
-          </Button>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/login"
+            className="text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+          >
+            Masuk
+          </Link>
           <Button size="sm" asChild>
             <Link href="/register">Daftar</Link>
           </Button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-5 pb-20 pt-12 sm:pt-20">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-foreground">
-            <Zap className="size-3" />
-            Catat dalam hitungan detik
-          </span>
+      <main className="mx-auto max-w-5xl px-5 pb-20 pt-10 sm:pt-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          <div>
+            <h1 className="text-3xl font-medium leading-tight sm:text-4xl">
+              Tahu ke mana uangmu pergi, tanpa ribet mencatat
+            </h1>
 
-          <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-            Tahu ke mana uangmu pergi, tanpa ribet mencatat.
-          </h1>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Catat pengeluaran harian, pantau saldo, dan tinjau bulanmu di satu buku kas.
+            </p>
 
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            IndraTrackingMoney membantu kamu mencatat pengeluaran harian, memantau saldo, dan mengevaluasi
-            kondisi keuangan lewat dashboard yang sederhana.
-          </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Button size="lg" asChild>
+                <Link href="/register">
+                  Mulai
+                  <ArrowRight className="size-4" strokeWidth={1.75} />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <Link href="/login">Sudah punya akun</Link>
+              </Button>
+            </div>
+          </div>
 
-          <div className="mt-7 flex flex-wrap gap-2.5">
-            <Button size="lg" asChild>
-              <Link href="/register">
-                Mulai gratis
-                <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <Link href="/login">Sudah punya akun</Link>
-            </Button>
+          {/* Pratinjau buku kas: angka nyata, bukan tangkapan layar palsu */}
+          <div className="rounded-xl border border-border bg-card p-5 shadow-[0_16px_40px_-32px_rgba(29,27,22,0.5)]">
+            <div className="flex items-baseline justify-between border-b border-border pb-2.5">
+              <span className="text-sm font-medium">Buku kas</span>
+              <span className="tabular text-[11px] text-muted-foreground">Desember 2026</span>
+            </div>
+
+            <ul className="divide-y divide-border">
+              {PREVIEW_ROWS.map((row) => (
+                <li key={row.label} className="flex items-baseline gap-3 py-2.5 text-sm">
+                  <span className="tabular w-11 shrink-0 text-[11px] text-muted-foreground">
+                    {row.date}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate">{row.label}</span>
+                  <span
+                    className={`tabular shrink-0 text-xs ${
+                      row.tone === 'income' ? 'text-income' : 'text-expense'
+                    }`}
+                  >
+                    {row.amount}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-2 flex items-baseline justify-between border-t border-border pt-2.5">
+              <span className="text-sm">Sisa bulan ini</span>
+              <span className="tabular text-sm font-medium">Rp 10.847.000</span>
+            </div>
           </div>
         </div>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-3">
+        <section className="mt-16 grid gap-6 border-t border-border pt-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
           {[
             {
-              icon: Zap,
               title: 'Pencatatan cepat',
               body: 'Hanya nominal dan kategori. Tanggal terisi otomatis, deskripsi opsional.',
             },
             {
-              icon: PieChart,
               title: 'Laporan otomatis',
               body: 'Grafik arus kas, kategori terbesar, dan perbandingan bulanan tanpa hitung manual.',
             },
             {
-              icon: Target,
-              title: 'Anggaran & peringatan',
-              body: 'Tetapkan batas pengeluaran dan dapat peringatan sebelum anggaranmu jebol.',
+              title: 'Anggaran dan peringatan',
+              body: 'Tetapkan batas pengeluaran dan dapat peringatan sebelum anggaran jebol.',
             },
-          ].map(({ icon: Icon, title, body }) => (
-            <div key={title} className="rounded-xl border border-border bg-card p-5">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-accent text-primary">
-                <Icon className="size-4.5" />
+          ].map(({ title, body }, i) => (
+            <div key={title} className="sm:px-6 sm:first:pl-0 sm:last:pr-0">
+              <span className="tabular text-[11px] text-muted-foreground">
+                {String(i + 1).padStart(2, '0')}
               </span>
-              <p className="mt-3 text-sm font-semibold">{title}</p>
+              <p className="mt-1.5 text-sm font-medium">{title}</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{body}</p>
             </div>
           ))}
-        </div>
+        </section>
       </main>
     </div>
   );

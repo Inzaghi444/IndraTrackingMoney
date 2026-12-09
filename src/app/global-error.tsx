@@ -27,54 +27,38 @@ export default function GlobalError({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#f8fafc',
-          color: '#0f172a',
+          background: '#f4f1ea',
+          color: '#1d1b16',
           fontFamily:
             "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
           padding: '24px',
         }}
       >
         <main style={{ maxWidth: '420px', textAlign: 'center' }}>
-          <div
-            style={{
-              width: 48,
-              height: 48,
-              margin: '0 auto 16px',
-              borderRadius: '9999px',
-              background: '#fee2e2',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 22,
-            }}
-            aria-hidden
-          >
-            !
-          </div>
-          <h1 style={{ fontSize: 18, fontWeight: 600, margin: '0 0 8px' }}>
+          <h1 style={{ fontSize: 18, fontWeight: 500, margin: '0 0 8px' }}>
             Aplikasi gagal dimuat
           </h1>
-          <p style={{ fontSize: 14, lineHeight: 1.6, color: '#475569', margin: '0 0 20px' }}>
+          <p style={{ fontSize: 14, lineHeight: 1.6, color: '#6d675a', margin: '0 0 20px' }}>
             Terjadi kesalahan tak terduga. Coba muat ulang halaman. Kalau masalah berlanjut,
             periksa konfigurasi database dan environment.
           </p>
           <button
             onClick={reset}
             style={{
-              background: '#0F766E',
-              color: '#fff',
+              background: '#145c54',
+              color: '#f7f4ed',
               border: 0,
-              borderRadius: 10,
-              padding: '11px 18px',
+              borderRadius: 8,
+              padding: '12px 18px',
               fontSize: 14,
-              fontWeight: 600,
+              fontWeight: 500,
               cursor: 'pointer',
             }}
           >
             Coba lagi
           </button>
           {error.digest && (
-            <p style={{ marginTop: 16, fontSize: 11, color: '#94a3b8' }}>
+            <p style={{ marginTop: 16, fontSize: 11, color: '#6d675a' }}>
               Kode kesalahan: {error.digest}
             </p>
           )}

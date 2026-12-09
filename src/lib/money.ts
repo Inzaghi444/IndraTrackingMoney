@@ -12,9 +12,18 @@ const idr = new Intl.NumberFormat('id-ID', {
   maximumFractionDigits: 0,
 });
 
-/** Rp1.250.000 */
+/** Rp1.250.000 — satu spasi setelah Rp, satu format di seluruh aplikasi */
 export function formatRupiah(value: number | bigint): string {
-  return idr.format(typeof value === 'bigint' ? Number(value) : value);
+  const raw = idr.format(typeof value === 'bigint' ? Number(value) : value);
+  return raw.replace(/Rp\s*/, 'Rp ');
+}
+
+/** 12.5 → "12,5%" (satu format persen, koma desimal) */
+export function formatPercent(value: number, digits = 0): string {
+  return `${new Intl.NumberFormat('id-ID', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(value)}%`;
 }
 
 /** Rp1.250.000 → dipakai di sumbu grafik: "1,2 jt" */

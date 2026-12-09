@@ -152,7 +152,7 @@ export function TransactionForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       {/* Tipe transaksi */}
-      <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1">
+      <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-muted p-0.5">
         {(
           [
             { value: 'expense', label: 'Pengeluaran' },
@@ -165,9 +165,9 @@ export function TransactionForm({
             type="button"
             onClick={() => setValue('type', opt.value)}
             className={cn(
-              'rounded-md py-1.5 text-[13px] font-medium transition',
+              'rounded-md py-1.5 text-[13px] font-medium transition-colors duration-150',
               type === opt.value
-                ? 'bg-card text-foreground shadow-sm'
+                ? 'bg-card text-foreground shadow-[inset_0_0_0_1px_var(--border)]'
                 : 'text-muted-foreground hover:text-foreground',
             )}
           >

@@ -6,6 +6,7 @@
    Animasi transisi (pengganti tw-animate-css)
    Hanya mendefinisikan utilitas yang benar-benar dipakai,
    dengan atribut data-state dari Radix.
+   Satu kurva, dua durasi: 120ms untuk umpan balik, 160ms untuk masuk.
    ───────────────────────────────────────────────────────────── */
 
 @layer utilities {
@@ -18,123 +19,124 @@
     to { opacity: 0; }
   }
   @keyframes dt-zoom-in {
-    from { opacity: 0; transform: translate(-50%, -50%) scale(0.97); }
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.985); }
     to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   }
   @keyframes dt-zoom-out {
     from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    to { opacity: 0; transform: translate(-50%, -50%) scale(0.97); }
+    to { opacity: 0; transform: translate(-50%, -50%) scale(0.985); }
   }
   @keyframes dt-pop-in {
-    from { opacity: 0; transform: scale(0.96); }
-    to { opacity: 1; transform: scale(1); }
+    from { opacity: 0; transform: translateY(-2px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
   @keyframes dt-slide-up {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .animate-fade-in { animation: dt-fade-in 0.15s ease-out; }
-  .animate-fade-out { animation: dt-fade-out 0.12s ease-in; }
+  .animate-fade-in { animation: dt-fade-in 0.12s cubic-bezier(0.2, 0, 0, 1); }
+  .animate-fade-out { animation: dt-fade-out 0.12s cubic-bezier(0.2, 0, 0, 1); }
 
-  [data-slot='dialog-overlay'][data-state='open'] { animation: dt-fade-in 0.15s ease-out; }
-  [data-slot='dialog-overlay'][data-state='closed'] { animation: dt-fade-out 0.12s ease-in; }
-  [data-slot='dialog-content'][data-state='open'] { animation: dt-zoom-in 0.16s ease-out; }
-  [data-slot='dialog-content'][data-state='closed'] { animation: dt-zoom-out 0.12s ease-in; }
+  [data-slot='dialog-overlay'][data-state='open'] { animation: dt-fade-in 0.12s cubic-bezier(0.2, 0, 0, 1); }
+  [data-slot='dialog-overlay'][data-state='closed'] { animation: dt-fade-out 0.12s cubic-bezier(0.2, 0, 0, 1); }
+  [data-slot='dialog-content'][data-state='open'] { animation: dt-zoom-in 0.16s cubic-bezier(0.2, 0, 0, 1); }
+  [data-slot='dialog-content'][data-state='closed'] { animation: dt-zoom-out 0.12s cubic-bezier(0.2, 0, 0, 1); }
 
-  [data-radix-popper-content-wrapper] [data-state='open'] { animation: dt-pop-in 0.12s ease-out; }
+  [data-radix-popper-content-wrapper] [data-state='open'] { animation: dt-pop-in 0.12s cubic-bezier(0.2, 0, 0, 1); }
 
-  .animate-slide-up { animation: dt-slide-up 0.18s ease-out; }
+  .animate-slide-up { animation: dt-slide-up 0.16s cubic-bezier(0.2, 0, 0, 1); }
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Design token IndraTrackingMoney
-   Aturan warna:
-   - teal  → brand & aksi utama
-   - green → HANYA pemasukan
-   - rose  → HANYA pengeluaran
-   - amber → peringatan budget (>= 80%)
-   - red   → budget terlampaui / aksi destruktif
+   Design token IndraTrackingMoney — buku kas
+   Ramp netral hangat (kertas), satu tinta hijau sebagai aksen.
+   - primary   → tinta hijau, aksi utama & pilihan
+   - income    → hijau tinta, HANYA pemasukan
+   - expense   → merah tinta, HANYA pengeluaran
+   - warning   → amber tinta, peringatan anggaran
+   - chart     → satu aksen + anak tangga grafit
    ───────────────────────────────────────────────────────────── */
 
 :root {
   --radius: 0.75rem;
 
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --background: #f4f1ea;
+  --foreground: #1d1b16;
+  --card: #fbf9f4;
+  --card-foreground: #1d1b16;
+  --popover: #fbf9f4;
+  --popover-foreground: #1d1b16;
 
-  --primary: #0f766e;
-  --primary-foreground: #f0fdfa;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #1e293b;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #ccfbf1;
-  --accent-foreground: #134e4a;
+  --primary: #145c54;
+  --primary-foreground: #f7f4ed;
+  --secondary: #ece7dc;
+  --secondary-foreground: #26241e;
+  --muted: #efeae0;
+  --muted-foreground: #6d675a;
+  --accent: #e7e2d6;
+  --accent-foreground: #1d1b16;
 
-  --destructive: #dc2626;
-  --destructive-foreground: #fef2f2;
+  --destructive: #9d3b2c;
+  --destructive-foreground: #fbf4f1;
 
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #14b8a6;
+  --border: #e0dacd;
+  --input: #d7d1c3;
+  --ring: #145c54;
 
   /* semantik finansial */
-  --income: #10b981;
-  --income-soft: #d1fae5;
-  --expense: #f43f5e;
-  --expense-soft: #ffe4e6;
-  --warning: #f59e0b;
-  --warning-soft: #fef3c7;
+  --income: #1f6a4c;
+  --income-soft: #e3ebe2;
+  --expense: #9d3b2c;
+  --expense-soft: #f2e2dd;
+  --warning: #8a5f1c;
+  --warning-soft: #f1e7d3;
 
-  /* chart */
-  --chart-1: #0f766e;
-  --chart-2: #14b8a6;
-  --chart-3: #f59e0b;
-  --chart-4: #8b5cf6;
-  --chart-5: #ec4899;
+  /* chart: satu aksen, sisanya anak tangga grafit */
+  --chart-1: #145c54;
+  --chart-2: #6d675a;
+  --chart-3: #a49d8c;
+  --chart-4: #c3bcab;
+  --chart-5: #d9d3c5;
 }
 
 .dark {
-  --background: #0b1220;
-  --foreground: #e2e8f0;
-  --card: #111827;
-  --card-foreground: #e2e8f0;
-  --popover: #111827;
-  --popover-foreground: #e2e8f0;
+  --background: #16150f;
+  --foreground: #eae5da;
+  --card: #1d1b15;
+  --card-foreground: #eae5da;
+  --popover: #201e18;
+  --popover-foreground: #eae5da;
 
-  --primary: #14b8a6;
-  --primary-foreground: #042f2e;
-  --secondary: #1e293b;
-  --secondary-foreground: #e2e8f0;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #134e4a;
-  --accent-foreground: #ccfbf1;
+  /* di tema gelap tombol utama memakai off-white dari ramp */
+  --primary: #e8e2d5;
+  --primary-foreground: #1a1914;
+  --secondary: #26241d;
+  --secondary-foreground: #eae5da;
+  --muted: #24221b;
+  --muted-foreground: #9c9586;
+  --accent: #2a2820;
+  --accent-foreground: #eae5da;
 
-  --destructive: #ef4444;
-  --destructive-foreground: #450a0a;
+  --destructive: #d98b78;
+  --destructive-foreground: #2a0f0a;
 
-  --border: #1f2937;
-  --input: #1f2937;
-  --ring: #14b8a6;
+  --border: #302d25;
+  --input: #3a362c;
+  --ring: #a9a294;
 
-  --income: #34d399;
-  --income-soft: #064e3b;
-  --expense: #fb7185;
-  --expense-soft: #4c0519;
-  --warning: #fbbf24;
-  --warning-soft: #451a03;
+  --income: #7fc0a3;
+  --income-soft: #1c2a23;
+  --expense: #d98b78;
+  --expense-soft: #2f1c18;
+  --warning: #cfae72;
+  --warning-soft: #2b2419;
 
-  --chart-1: #2dd4bf;
-  --chart-2: #14b8a6;
-  --chart-3: #fbbf24;
-  --chart-4: #a78bfa;
-  --chart-5: #f472b6;
+  --chart-1: #8fc4b7;
+  --chart-2: #b3ab9c;
+  --chart-3: #8a8375;
+  --chart-4: #5f594d;
+  --chart-5: #3c382e;
 }
 
 @theme inline {
@@ -177,6 +179,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -186,16 +189,33 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: 'cv11', 'ss01';
   }
 
-  /* Nominal uang harus rata kolom */
+  /* Satu ketebalan garis untuk semua ikon; kelas stroke-* tetap bisa menimpa. */
+  .lucide {
+    stroke-width: 1.75;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* Semua angka uang memakai mono agar rata kolom seperti buku kas. */
   .tabular {
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
   }
 
-  /* Scrollbar halus untuk area chart & list */
+  /* Garis buku kas: hairline tipis di atas kertas. */
+  .ruled-paper {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 31px,
+      rgb(255 255 255 / 0.07) 31px 32px
+    );
+  }
+
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
@@ -213,23 +233,5 @@
 
   .scrollbar-thin::-webkit-scrollbar-track {
     background: transparent;
-  }
-}
-
-@layer utilities {
-  /* animasi masuk untuk sheet & toast */
-  @keyframes slide-up {
-    from {
-      transform: translateY(8px);
-      opacity: 0;
-    }
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
-  .animate-slide-up {
-    animation: slide-up 0.18s ease-out;
   }
 }

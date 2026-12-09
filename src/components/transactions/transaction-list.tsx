@@ -9,6 +9,7 @@ import { Trash2, Loader2 } from 'lucide-react';
 import { CategoryIcon } from '@/components/shared/category-icon';
 import { MoneyAmount } from '@/components/shared/money-amount';
 import { formatFriendlyDate } from '@/lib/dates';
+import { formatRupiah } from '@/lib/money';
 import { deleteTransaction, restoreTransaction } from '@/server/actions/transactions';
 import type { TransactionListItem } from '@/server/queries/transactions';
 
@@ -58,7 +59,7 @@ export function TransactionList({ items }: { items: TransactionListItem[] }) {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {groups.map((group) => {
         const dayTotal = group.items.reduce(
           (sum, t) =>
@@ -68,35 +69,27 @@ export function TransactionList({ items }: { items: TransactionListItem[] }) {
 
         return (
           <section key={group.date}>
-            <div className="mb-1.5 flex items-baseline justify-between px-1">
-              <h3 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <div className="mb-1.5 flex items-baseline justify-between gap-2 px-1">
+              <h3 className="text-xs font-medium text-muted-foreground">
                 {formatFriendlyDate(new Date(`${group.date}T00:00:00`))}
               </h3>
               <span className="tabular text-[11px] text-muted-foreground">
                 {dayTotal >= 0 ? '+' : '−'}
-                {new Intl.NumberFormat('id-ID', {
-                  style: 'currency',
-                  currency: 'IDR',
-                  minimumFractionDigits: 0,
-                  maximumFractionDigits: 0,
-                }).format(Math.abs(dayTotal))}
+                {formatRupiah(Math.abs(dayTotal))}
               </span>
             </div>
 
-            <ul className="overflow-hidden rounded-xl border border-border bg-card">
+            <ul className="overflow-hidden rounded-lg border border-border bg-card">
               {group.items.map((t, idx) => (
-                <li
-                  key={t.id}
-                  className={idx > 0 ? 'border-t border-border' : undefined}
-                >
-                  <div className="group flex items-center gap-3 px-3.5 py-3 transition hover:bg-secondary/40">
+                <li key={t.id} className={idx > 0 ? 'border-t border-border' : undefined}>
+                  <div className="group flex h-14 items-center gap-3 px-3.5 transition-colors hover:bg-secondary/50">
                     <Link
                       href={`/transactions/${t.id}/edit`}
                       className="flex min-w-0 flex-1 items-center gap-3"
                     >
-                      <CategoryIcon icon={t.categoryIcon} color={t.categoryColor} />
+                      <CategoryIcon icon={t.categoryIcon} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium">{t.description}</p>
+                        <p className="truncate text-sm">{t.description}</p>
                         <p className="truncate text-[11px] text-muted-foreground">
                           {t.type === 'transfer'
                             ? `${t.walletName} → ${t.transferWalletName ?? '—'}`
@@ -113,13 +106,13 @@ export function TransactionList({ items }: { items: TransactionListItem[] }) {
                     <button
                       onClick={() => handleDelete(t)}
                       disabled={deletingId === t.id}
-                      className="rounded-md p-1.5 text-muted-foreground opacity-0 transition hover:bg-destructive/10 hover:text-destructive focus:opacity-100 group-hover:opacity-100 disabled:opacity-50"
+                      className="rounded-md p-1.5 text-muted-foreground opacity-0 transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100 disabled:opacity-50"
                       aria-label={`Hapus ${t.description}`}
                     >
                       {deletingId === t.id ? (
                         <Loader2 className="size-3.5 animate-spin" />
                       ) : (
-                        <Trash2 className="size-3.5" />
+                        <Trash2 className="size-3.5" strokeWidth={1.75} />
                       )}
                     </button>
                   </div>

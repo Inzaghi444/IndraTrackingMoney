@@ -3,8 +3,8 @@ import { formatRupiah } from '@/lib/money';
 
 /**
  * Menampilkan nominal dengan arah yang jelas:
- * income → +hijau, expense → -rose, transfer → netral.
- * Warna TIDAK pernah dipakai untuk hal lain di aplikasi ini.
+ * income → +hijau, expense → −tinta, transfer → netral.
+ * Di daftar, angka tetap tinta seperti buku kas; tanda minus sudah cukup.
  */
 export function MoneyAmount({
   value,
@@ -24,7 +24,6 @@ export function MoneyAmount({
       className={cn(
         'tabular font-medium',
         type === 'income' && 'text-income',
-        type === 'expense' && 'text-expense',
         className,
       )}
     >

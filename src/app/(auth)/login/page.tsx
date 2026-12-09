@@ -44,7 +44,7 @@ export default function LoginPage() {
         return;
       }
 
-      toast.success('Berhasil masuk. Selamat datang kembali!');
+      toast.success('Berhasil masuk');
       router.push('/dashboard');
       router.refresh();
     });
@@ -53,11 +53,14 @@ export default function LoginPage() {
   return (
     <div>
       <div className="mb-7">
-        <h2 className="text-2xl font-semibold tracking-tight">Masuk ke IndraTrackingMoney</h2>
+        <h2 className="text-2xl font-medium">Masuk ke IndraTrackingMoney</h2>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Belum punya akun?{' '}
-          <Link href="/register" className="font-medium text-primary hover:underline">
-            Daftar gratis
+          <Link
+            href="/register"
+            className="ml-1 text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+          >
+            Daftar
           </Link>
         </p>
       </div>
@@ -84,7 +87,7 @@ export default function LoginPage() {
             <Label htmlFor="password">Password</Label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-primary hover:underline"
+              className="text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
             >
               Lupa password?
             </Link>
@@ -102,7 +105,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground hover:bg-accent"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
             >
               {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}

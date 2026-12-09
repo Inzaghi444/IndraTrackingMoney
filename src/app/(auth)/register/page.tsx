@@ -47,7 +47,7 @@ export default function RegisterPage() {
         return;
       }
 
-      toast.success('Akun berhasil dibuat. Yuk catat pengeluaran pertamamu!');
+      toast.success('Akun berhasil dibuat');
       router.push('/dashboard');
       router.refresh();
     });
@@ -56,10 +56,13 @@ export default function RegisterPage() {
   return (
     <div>
       <div className="mb-7">
-        <h2 className="text-2xl font-semibold tracking-tight">Buat akun IndraTrackingMoney</h2>
+        <h2 className="text-2xl font-medium">Buat akun</h2>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Sudah punya akun?{' '}
-          <Link href="/login" className="font-medium text-primary hover:underline">
+          <Link
+            href="/login"
+            className="ml-1 text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+          >
             Masuk
           </Link>
         </p>
@@ -107,7 +110,7 @@ export default function RegisterPage() {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground hover:bg-accent"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
             >
               {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -139,7 +142,7 @@ export default function RegisterPage() {
         </Button>
 
         <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
-          Dengan mendaftar, kamu setuju data keuangan disimpan untuk keperluan aplikasi ini saja.
+          Data keuangan disimpan hanya untuk keperluan aplikasi ini
         </p>
       </form>
     </div>

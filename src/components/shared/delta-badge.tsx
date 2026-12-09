@@ -1,9 +1,9 @@
-import { TrendingDown, TrendingUp, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { formatPercent } from '@/lib/money';
 
 /**
  * Delta vs periode sebelumnya.
- * `invert` dipakai untuk pengeluaran: naik = buruk (rose), turun = baik (income).
+ * `invert` dipakai untuk pengeluaran: naik = buruk, turun = baik.
  */
 export function DeltaBadge({
   value,
@@ -29,19 +29,18 @@ export function DeltaBadge({
   // arah "baik" tergantung konteks
   const good = invert ? !isUp : isUp;
 
-  const Icon = isFlat ? Minus : isUp ? TrendingUp : TrendingDown;
-
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 text-[11px] font-medium',
+        'inline-flex items-baseline gap-1 text-[11px]',
         isFlat ? 'text-muted-foreground' : good ? 'text-income' : 'text-expense',
         className,
       )}
     >
-      <Icon className="size-3" />
-      {isFlat ? 'sama' : `${isUp ? '+' : ''}${rounded.toLocaleString('id-ID')}%`}
-      <span className="font-normal text-muted-foreground">vs periode lalu</span>
+      <span className="tabular">
+        {isFlat ? 'sama' : `${isUp ? '+' : '−'}${formatPercent(Math.abs(rounded), 1)}`}
+      </span>
+      <span className="text-muted-foreground">vs periode lalu</span>
     </span>
   );
 }

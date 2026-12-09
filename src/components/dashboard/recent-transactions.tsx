@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Receipt } from 'lucide-react';
+import { Receipt } from 'lucide-react';
 import { CategoryIcon } from '@/components/shared/category-icon';
 import { MoneyAmount } from '@/components/shared/money-amount';
 import { EmptyState } from '@/components/shared/empty-state';
@@ -21,7 +21,7 @@ export function RecentTransactions({ items }: { items: RecentItem[] }) {
   if (items.length === 0) {
     return (
       <EmptyState
-        icon={<Receipt className="size-5" />}
+        icon={<Receipt className="size-5" strokeWidth={1.75} />}
         title="Belum ada transaksi"
         description="Catat pengeluaran pertamamu supaya ringkasan di halaman ini mulai terisi."
         className="border-0 py-8"
@@ -36,13 +36,16 @@ export function RecentTransactions({ items }: { items: RecentItem[] }) {
           <li key={t.id}>
             <Link
               href={`/transactions/${t.id}/edit`}
-              className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 transition hover:bg-secondary/60"
+              className="-mx-2 flex h-14 items-center gap-3 rounded-md px-2 transition-colors hover:bg-secondary/60"
             >
-              <CategoryIcon icon={t.categoryIcon} color={t.categoryColor} />
+              <CategoryIcon icon={t.categoryIcon} />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">{t.description}</p>
+                <p className="truncate text-sm">{t.description}</p>
                 <p className="truncate text-[11px] text-muted-foreground">
-                  {t.categoryName} · {t.walletName} · {formatFriendlyDate(new Date(`${t.occurredOn}T00:00:00`))}
+                  {t.categoryName} · {t.walletName} ·{' '}
+                  <span className="tabular">
+                    {formatFriendlyDate(new Date(`${t.occurredOn}T00:00:00`))}
+                  </span>
                 </p>
               </div>
               <MoneyAmount value={t.amount} type={t.type} className="shrink-0 text-sm" />
@@ -53,10 +56,9 @@ export function RecentTransactions({ items }: { items: RecentItem[] }) {
 
       <Link
         href="/transactions"
-        className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
+        className="mt-3 inline-block text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
       >
         Lihat semua transaksi
-        <ArrowRight className="size-3" />
       </Link>
     </div>
   );

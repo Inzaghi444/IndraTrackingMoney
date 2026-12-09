@@ -31,12 +31,10 @@ const ICONS: Record<string, typeof Wallet> = {
 
 export function WalletIcon({
   icon,
-  color,
   size = 'md',
   className,
 }: {
   icon: string;
-  color: string;
   size?: 'sm' | 'md';
   className?: string;
 }) {
@@ -44,14 +42,13 @@ export function WalletIcon({
   return (
     <span
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-full',
-        size === 'sm' ? 'size-8' : 'size-10',
+        'flex shrink-0 items-center justify-center rounded-md border border-border bg-card text-muted-foreground',
+        size === 'sm' ? 'size-7' : 'size-9',
         className,
       )}
-      style={{ backgroundColor: `${color}1F`, color }}
       aria-hidden
     >
-      <Icon className={size === 'sm' ? 'size-4' : 'size-5'} />
+      <Icon className={size === 'sm' ? 'size-3.5' : 'size-4'} strokeWidth={1.75} />
     </span>
   );
 }

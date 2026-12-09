@@ -17,7 +17,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         position="top-center"
         toastOptions={{
           classNames: {
-            toast: 'rounded-xl border border-border shadow-lg !max-w-[calc(100vw-2rem)]',
+            toast: 'rounded-lg border border-border shadow-[0_16px_40px_-24px_rgba(20,19,15,0.4)] !max-w-[calc(100vw-2rem)]',
           },
         }}
         mobileOffset={{ top: 16, left: 12, right: 12 }}

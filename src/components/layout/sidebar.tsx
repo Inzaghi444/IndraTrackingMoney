@@ -27,14 +27,14 @@ export function Sidebar() {
 
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-border bg-card lg:flex">
-      <div className="flex h-16 items-center gap-2.5 px-5">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <Wallet className="size-4.5" />
+      <div className="flex h-14 items-center gap-2.5 px-4">
+        <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
+          <Wallet className="size-4" />
         </span>
-        <span className="text-[15px] font-semibold tracking-tight">IndraTrackingMoney</span>
+        <span className="text-sm font-medium">IndraTrackingMoney</span>
       </div>
 
-      <nav className="flex-1 space-y-1 px-3 py-2">
+      <nav className="flex-1 space-y-0.5 px-2 py-3">
         {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
@@ -42,30 +42,44 @@ export function Sidebar() {
               key={href}
               href={href}
               className={cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                'relative flex h-9 items-center gap-2.5 rounded-md px-3 text-sm',
+                'transition-colors duration-150',
                 active
-                  ? 'bg-accent text-accent-foreground'
-                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                  ? 'bg-secondary font-medium text-foreground'
+                  : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
               )}
             >
-              <Icon className={cn('size-4.5 shrink-0', active && 'text-primary')} />
+              {active && (
+                <span
+                  className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-primary"
+                  aria-hidden
+                />
+              )}
+              <Icon className="size-4 shrink-0" strokeWidth={1.75} />
               {label}
             </PrefetchLink>
           );
         })}
       </nav>
 
-      <div className="border-t border-border p-3">
+      <div className="border-t border-border p-2">
         <PrefetchLink
           href="/settings"
           className={cn(
-            'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+            'relative flex h-9 items-center gap-2.5 rounded-md px-3 text-sm',
+            'transition-colors duration-150',
             pathname.startsWith('/settings')
-              ? 'bg-accent text-accent-foreground'
-              : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+              ? 'bg-secondary font-medium text-foreground'
+              : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
           )}
         >
-          <Settings className="size-4.5 shrink-0" />
+          {pathname.startsWith('/settings') && (
+            <span
+              className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-primary"
+              aria-hidden
+            />
+          )}
+          <Settings className="size-4 shrink-0" strokeWidth={1.75} />
           Pengaturan
         </PrefetchLink>
       </div>

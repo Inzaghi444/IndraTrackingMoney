@@ -85,23 +85,23 @@ export function TransactionFilters({
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari deskripsi atau catatan..."
+            placeholder="Cari deskripsi"
             className="pl-9"
             aria-label="Cari transaksi"
           />
           {search && (
             <button
               onClick={() => setSearch('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-accent"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               aria-label="Hapus pencarian"
             >
-              <X className="size-3.5" />
+              <X className="size-3.5" strokeWidth={1.75} />
             </button>
           )}
         </div>
         {hasFilters && (
           <Button variant="outline" size="icon" onClick={resetAll} aria-label="Reset filter">
-            <X className="size-4" />
+            <X className="size-4" strokeWidth={1.75} />
           </Button>
         )}
       </div>
@@ -113,10 +113,10 @@ export function TransactionFilters({
             key={p.value}
             onClick={() => setParam('preset', p.value === 'this-month' ? null : p.value)}
             className={cn(
-              'shrink-0 rounded-full border px-3 py-2 text-xs font-medium transition',
+              'shrink-0 rounded-md border px-2.5 py-1.5 text-xs transition-colors duration-150',
               activePreset === p.value
-                ? 'border-primary bg-accent text-accent-foreground'
-                : 'border-border text-muted-foreground hover:text-foreground',
+                ? 'border-border bg-secondary font-medium text-foreground'
+                : 'border-transparent text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
             )}
           >
             {p.label}
@@ -181,7 +181,7 @@ export function TransactionFilters({
 
       {isPending && (
         <div className="h-0.5 w-full overflow-hidden rounded-full bg-muted">
-          <div className="h-full w-1/3 animate-pulse rounded-full bg-primary" />
+          <div className="h-full w-1/3 rounded-full bg-primary/60 transition-transform duration-300" />
         </div>
       )}
     </div>

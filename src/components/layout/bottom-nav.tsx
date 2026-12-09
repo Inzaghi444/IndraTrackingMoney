@@ -31,9 +31,9 @@ export function BottomNav() {
       <Link
         href="/transactions?new=1"
         aria-label="Catat transaksi baru"
-        className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-40 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/25 transition active:scale-95 lg:hidden"
+        className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-40 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_20px_-8px_rgba(20,19,15,0.5)] transition-[transform,background-color] duration-150 active:scale-95 lg:hidden"
       >
-        <Plus className="size-6" strokeWidth={2.5} />
+        <Plus className="size-5" strokeWidth={2} />
       </Link>
     </>
   );
@@ -54,11 +54,15 @@ function NavLink({
     <PrefetchLink
       href={href}
       className={cn(
-        'flex min-w-0 flex-1 flex-col items-center gap-0.5 px-0.5 py-2.5 text-[10px] font-medium whitespace-nowrap transition-colors',
-        active ? 'text-primary' : 'text-muted-foreground',
+        'relative flex min-w-0 flex-1 flex-col items-center gap-1 px-0.5 py-2 text-[10px] leading-none whitespace-nowrap',
+        'transition-colors duration-150',
+        active ? 'font-medium text-foreground' : 'text-muted-foreground',
       )}
     >
-      <Icon className="size-5" strokeWidth={active ? 2.4 : 1.9} />
+      {active && (
+        <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-primary" aria-hidden />
+      )}
+      <Icon className="size-5" strokeWidth={1.75} />
       {label}
     </PrefetchLink>
   );

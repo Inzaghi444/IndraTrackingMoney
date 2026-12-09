@@ -213,7 +213,7 @@ export function DeleteBudgetButton({ id }: { id: string }) {
     <button
       onClick={handleDelete}
       disabled={pending}
-      className="rounded-md p-1.5 text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
+      className="rounded-md p-1.5 text-muted-foreground transition-colors duration-150 hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
       aria-label="Hapus anggaran"
     >
       {pending ? (

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useMemo, useState, useTransition } from 'react';
 import { LogOut, Moon, Sun, User, Wallet } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { toast } from 'sonner';
@@ -16,15 +16,19 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
   const [isPending, startTransition] = useTransition();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const greeting = (() => {
-    const hour = new Date().getHours();
-    if (hour < 11) return 'Selamat pagi';
-    if (hour < 15) return 'Selamat siang';
-    if (hour < 19) return 'Selamat sore';
-    return 'Selamat malam';
-  })();
-
   const firstName = user.name.split(' ')[0];
+
+  // Header buku kas: tanggal hari ini, bukan sapaan.
+  const today = useMemo(
+    () =>
+      new Intl.DateTimeFormat('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(new Date()),
+    [],
+  );
 
   function handleLogout() {
     startTransition(async () => {
@@ -36,44 +40,37 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
   }
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-sm sm:px-6">
+    <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-border bg-background/90 px-4 backdrop-blur-sm sm:px-6">
       {/* Mobile: brand */}
-      <PrefetchLink href="/dashboard" className="flex items-center gap-2 py-1 lg:hidden">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+      <PrefetchLink href="/dashboard" className="flex items-center gap-2 lg:hidden">
+        <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
           <Wallet className="size-4" />
         </span>
-        <span className="text-sm font-semibold tracking-tight">IndraTrackingMoney</span>
+        <span className="text-sm font-medium">IndraTrackingMoney</span>
       </PrefetchLink>
 
-      {/* Desktop: sapaan */}
-      <div className="hidden min-w-0 lg:block">
-        <p className="truncate text-sm font-medium">
-          {greeting}, {firstName} 👋
-        </p>
-        <p className="truncate text-xs text-muted-foreground">
-          Ini ringkasan keuanganmu hari ini.
-        </p>
-      </div>
+      {/* Desktop: tanggal buku kas */}
+      <p className="tabular hidden truncate text-xs text-muted-foreground lg:block">{today}</p>
 
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1">
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-sm"
           onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
           aria-label="Ganti tema"
         >
-          <Sun className="size-4.5 dark:hidden" />
-          <Moon className="hidden size-4.5 dark:block" />
+          <Sun className="size-4 dark:hidden" strokeWidth={1.75} />
+          <Moon className="hidden size-4 dark:block" strokeWidth={1.75} />
         </Button>
 
         <div className="relative">
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex size-10 items-center justify-center rounded-full bg-secondary text-sm font-semibold uppercase text-secondary-foreground transition hover:ring-2 hover:ring-ring/30"
+            className="flex size-8 items-center justify-center rounded-full border border-border bg-card text-xs font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label="Menu akun"
             aria-expanded={menuOpen}
           >
-            {firstName.slice(0, 1) || <User className="size-4" />}
+            {firstName.slice(0, 1).toUpperCase() || <User className="size-4" />}
           </button>
 
           {menuOpen && (
@@ -83,7 +80,7 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
                 onClick={() => setMenuOpen(false)}
                 aria-hidden
               />
-              <div className="absolute right-0 top-12 z-40 w-56 animate-slide-up rounded-xl border border-border bg-popover p-1.5 shadow-lg">
+              <div className="absolute right-0 top-11 z-40 w-56 animate-slide-up rounded-lg border border-border bg-popover p-1.5 shadow-[0_16px_40px_-24px_rgba(20,19,15,0.5)]">
                 <div className="border-b border-border px-2.5 py-2">
                   <p className="truncate text-sm font-medium">{user.name}</p>
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>
@@ -92,26 +89,26 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
                   href="/wallets"
                   eager={false}
                   onClick={() => setMenuOpen(false)}
-                  className="mt-1 flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted-foreground transition hover:bg-accent hover:text-accent-foreground"
+                  className="mt-1 flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                 >
-                  <Wallet className="size-4" />
+                  <Wallet className="size-4" strokeWidth={1.75} />
                   Dompet
                 </PrefetchLink>
                 <PrefetchLink
                   href="/settings"
                   eager={false}
                   onClick={() => setMenuOpen(false)}
-                  className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted-foreground transition hover:bg-accent hover:text-accent-foreground"
+                  className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                 >
-                  <User className="size-4" />
+                  <User className="size-4" strokeWidth={1.75} />
                   Pengaturan akun
                 </PrefetchLink>
                 <button
                   onClick={handleLogout}
                   disabled={isPending}
-                  className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-destructive transition hover:bg-destructive/10 disabled:opacity-50"
+                  className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-50"
                 >
-                  <LogOut className="size-4" />
+                  <LogOut className="size-4" strokeWidth={1.75} />
                   {isPending ? 'Keluar...' : 'Keluar'}
                 </button>
               </div>

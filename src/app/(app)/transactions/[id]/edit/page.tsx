@@ -46,9 +46,9 @@ export default async function EditTransactionPage({
       </div>
 
       <div>
-        <h1 className="text-lg font-semibold tracking-tight">Edit transaksi</h1>
+        <h1 className="text-xl font-medium">Edit transaksi</h1>
         <p className="text-xs text-muted-foreground">
-          Perubahan langsung memengaruhi saldo dan laporan.
+          Perubahan langsung memengaruhi saldo dan laporan
         </p>
       </div>
 

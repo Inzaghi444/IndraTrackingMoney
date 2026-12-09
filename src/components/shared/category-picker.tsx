@@ -1,5 +1,6 @@
 'use client';
 
+import { Check } from 'lucide-react';
 import { CategoryIcon } from '@/components/shared/category-icon';
 import { cn } from '@/lib/utils';
 
@@ -14,9 +15,8 @@ export type CategoryOption = {
 };
 
 /**
- * Pemilih kategori berbentuk chips.
- * Hanya kategori level-atas yang ditampilkan sebagai chip; sub-kategori
- * muncul di bawahnya agar tidak memenuhi layar.
+ * Pemilih kategori: daftar sel dua kolom, bukan kumpulan pill.
+ * Sub-kategori muncul sebagai baris menjorok di bawah induknya.
  */
 export function CategoryPicker({
   options,
@@ -40,49 +40,61 @@ export function CategoryPicker({
   }
 
   return (
-    <div
-      className={cn(
-        'flex flex-wrap gap-2 rounded-xl',
-        invalid && 'rounded-lg ring-2 ring-destructive/40',
-      )}
-    >
-      {parents.map((parent) => {
-        const children = options.filter((o) => o.parentName === parent.name);
-        const active = value === parent.id;
-        const childActive = children.some((c) => c.id === value);
+    <div className={cn('space-y-1.5', invalid && 'rounded-lg ring-2 ring-destructive/30')}>
+      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+        {parents.map((parent) => {
+          const children = options.filter((o) => o.parentName === parent.name);
+          const childActive = children.some((c) => c.id === value);
+          const active = value === parent.id;
 
-        return (
-          <div key={parent.id} className="contents">
+          return (
             <button
+              key={parent.id}
               type="button"
               onClick={() => onChange(parent.id)}
+              aria-pressed={active || childActive}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[13px] font-medium transition',
+                'flex h-11 min-w-0 items-center gap-2 rounded-md border px-2.5 text-left',
+                'transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
                 active || childActive
-                  ? 'border-primary bg-accent text-accent-foreground'
-                  : 'border-border bg-card text-muted-foreground hover:border-muted-foreground/40 hover:text-foreground',
+                  ? 'border-border bg-secondary'
+                  : 'border-border bg-card hover:bg-secondary/50',
               )}
             >
-              <CategoryIcon icon={parent.icon} color={parent.color} size="sm" />
-              {parent.name}
+              <CategoryIcon icon={parent.icon} size="sm" />
+              <span className="min-w-0 flex-1 truncate text-[13px]">{parent.name}</span>
+              {active && <Check className="size-3.5 shrink-0" strokeWidth={1.75} />}
             </button>
+          );
+        })}
+      </div>
 
-            {childActive &&
-              children.map((child) => (
+      {/* Sub-kategori hanya muncul setelah induknya dipilih */}
+      {parents.map((parent) => {
+        const children = options.filter((o) => o.parentName === parent.name);
+        const childActive = children.some((c) => c.id === value);
+        if (!childActive || children.length === 0) return null;
+
+        return (
+          <div key={parent.id} className="ml-3 border-l border-border pl-2.5">
+            <div className="flex flex-wrap gap-1.5 py-1">
+              {children.map((child) => (
                 <button
                   key={child.id}
                   type="button"
                   onClick={() => onChange(child.id)}
+                  aria-pressed={value === child.id}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-medium transition',
+                    'inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs transition-colors duration-150',
                     value === child.id
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-dashed border-border text-muted-foreground hover:text-foreground',
+                      ? 'border-border bg-secondary font-medium text-foreground'
+                      : 'border-transparent text-muted-foreground hover:bg-secondary/50 hover:text-foreground',
                   )}
                 >
                   {child.name}
                 </button>
               ))}
+            </div>
           </div>
         );
       })}

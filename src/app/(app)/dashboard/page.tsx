@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { Wallet, ArrowDownLeft, ArrowUpRight, PiggyBank, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
 import { requireUser } from '@/lib/session';
 import {
@@ -11,13 +11,14 @@ import {
 } from '@/server/queries/dashboard';
 import { getCriticalBudgets } from '@/server/queries/budgets';
 import { getPeriodRange, getLastNMonthsRange, formatPeriodLabel, buildDateSeries } from '@/lib/dates';
+import { formatPercent } from '@/lib/money';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { KpiCard } from '@/components/dashboard/kpi-card';
 import { DeltaBadge } from '@/components/shared/delta-badge';
 import { CashflowChart } from '@/components/dashboard/cashflow-chart';
-import { CategoryDonut } from '@/components/dashboard/category-donut';
+import { CategoryBreakdown } from '@/components/dashboard/category-breakdown';
 import { BudgetMiniList } from '@/components/dashboard/budget-mini-list';
 import { RecentTransactions } from '@/components/dashboard/recent-transactions';
 import { DashboardSkeleton } from '@/components/dashboard/dashboard-skeleton';
@@ -28,17 +29,17 @@ export default async function DashboardPage() {
   const user = await requireUser();
 
   return (
-    <div className="space-y-5">
-      <div className="flex items-center justify-between gap-3">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold tracking-tight sm:text-xl">Dashboard</h1>
-          <p className="text-xs text-muted-foreground sm:text-sm">
-            Ringkasan keuanganmu · {formatPeriodLabel('monthly')}
+          <h1 className="text-xl font-medium">Dashboard</h1>
+          <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+            Buku kas {formatPeriodLabel('monthly')}
           </p>
         </div>
         <Button asChild size="sm" className="hidden sm:inline-flex">
           <Link href="/transactions?new=1">
-            <Plus className="size-4" />
+            <Plus className="size-4" strokeWidth={1.75} />
             Catat
           </Link>
         </Button>
@@ -77,47 +78,41 @@ async function DashboardContent({ userId }: { userId: string }) {
 
   return (
     <>
-      {/* KPI */}
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+      {/* Satu blok ringkasan bergaris, seperti kepala buku kas */}
+      <Card className="grid grid-cols-2 gap-px overflow-hidden bg-border lg:grid-cols-4">
         <KpiCard
           label="Sisa saldo"
           value={summary.balance}
-          icon={Wallet}
-          tone="primary"
-          footer={
-            <span className="text-[11px] text-muted-foreground">dari semua dompet</span>
-          }
+          emphasis
+          footer={<span className="text-[11px] text-muted-foreground">dari semua dompet</span>}
         />
         <KpiCard
           label="Pemasukan bulan ini"
           value={summary.totalIncome}
-          icon={ArrowDownLeft}
           tone="income"
           footer={<DeltaBadge value={summary.incomeDelta} />}
         />
         <KpiCard
           label="Pengeluaran bulan ini"
           value={summary.totalExpense}
-          icon={ArrowUpRight}
           tone="expense"
           footer={<DeltaBadge value={summary.expenseDelta} invert />}
         />
         <KpiCard
-          label="Rasio tabungan"
+          label="Sisa bulan ini"
           value={Math.max(summary.totalIncome - summary.totalExpense, 0)}
-          icon={PiggyBank}
           footer={
             <span className="text-[11px] text-muted-foreground">
               {savingRate === null
                 ? 'belum ada pemasukan'
-                : `${savingRate.toFixed(0)}% dari pemasukan`}
+                : `${formatPercent(savingRate)} dari pemasukan`}
             </span>
           }
         />
-      </div>
+      </Card>
 
-      {/* Grafik + donut */}
-      <div className="grid min-w-0 gap-4 lg:grid-cols-3">
+      {/* Grafik + daftar kategori */}
+      <div className="grid min-w-0 gap-3 lg:grid-cols-3">
         <Card className="min-w-0 overflow-hidden lg:col-span-2">
           <CardContent className="min-w-0 pt-5">
             <CashflowChart data={series} />
@@ -129,13 +124,13 @@ async function DashboardContent({ userId }: { userId: string }) {
             <CardTitle>Pengeluaran per kategori</CardTitle>
           </CardHeader>
           <CardContent className="min-w-0">
-            <CategoryDonut slices={categories} />
+            <CategoryBreakdown slices={categories} />
           </CardContent>
         </Card>
       </div>
 
-      {/* Budget + transaksi terbaru */}
-      <div className="grid min-w-0 gap-4 lg:grid-cols-2">
+      {/* Anggaran + transaksi terbaru */}
+      <div className="grid min-w-0 items-start gap-3 lg:grid-cols-2">
         <Card className="min-w-0 overflow-hidden">
           <CardHeader>
             <CardTitle>Anggaran bulan ini</CardTitle>

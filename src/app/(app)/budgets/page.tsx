@@ -21,11 +21,11 @@ export default async function BudgetsPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold tracking-tight sm:text-xl">Anggaran</h1>
-          <p className="text-xs text-muted-foreground sm:text-sm">
-            Batasi pengeluaran dan dapatkan peringatan sebelum jebol.
+          <h1 className="text-xl font-medium">Anggaran</h1>
+          <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+            Batas pengeluaran per periode
           </p>
         </div>
         <BudgetFormDialog categories={categories} />
@@ -33,7 +33,7 @@ export default async function BudgetsPage() {
 
       {budgets.length === 0 ? (
         <EmptyState
-          icon={<Target className="size-5" />}
+          icon={<Target className="size-5" strokeWidth={1.75} />}
           title="Belum ada anggaran"
           description="Mulai dengan anggaran bulanan total, lalu tambahkan per kategori seperti Makanan atau Transportasi."
           action={<BudgetFormDialog categories={categories} />}
@@ -42,8 +42,9 @@ export default async function BudgetsPage() {
         <div className="space-y-5">
           {critical.length > 0 && (
             <section>
-              <h2 className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Perlu perhatian ({critical.length})
+              <h2 className="mb-2 flex items-baseline gap-1.5 px-1 text-xs text-muted-foreground">
+                Perlu perhatian
+                <span className="tabular">({critical.length})</span>
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {critical.map((b) => (
@@ -55,8 +56,9 @@ export default async function BudgetsPage() {
 
           {safe.length > 0 && (
             <section>
-              <h2 className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Dalam batas ({safe.length})
+              <h2 className="mb-2 flex items-baseline gap-1.5 px-1 text-xs text-muted-foreground">
+                Dalam batas
+                <span className="tabular">({safe.length})</span>
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {safe.map((b) => (

@@ -6,7 +6,6 @@ import { toast } from 'sonner';
 import { Archive, Loader2, Pencil, RotateCcw, Star } from 'lucide-react';
 
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { WalletIcon } from '@/components/wallets/wallet-icon';
 import { WalletFormDialog } from '@/components/wallets/wallet-form-dialog';
 import { archiveWallet, restoreWallet, setDefaultWallet } from '@/server/actions/wallets';
@@ -89,16 +88,25 @@ export function WalletCard({ wallet }: { wallet: WalletCardData }) {
   }
 
   return (
-    <Card className="gap-0 p-4">
+    <Card className="relative gap-0 overflow-hidden p-4 pl-5">
+      {/* Tab warna dompet: satu-satunya tempat warna pilihan pengguna muncul */}
+      <span
+        className="absolute inset-y-0 left-0 w-1"
+        style={{ backgroundColor: wallet.color }}
+        aria-hidden
+      />
+
       <div className="flex min-w-0 items-start gap-3">
-        <WalletIcon icon={wallet.icon} color={wallet.color} />
+        <WalletIcon icon={wallet.icon} />
         <div className="min-w-0 flex-1">
-          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            <span className="truncate text-sm font-semibold">{wallet.name}</span>
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="truncate text-sm font-medium">{wallet.name}</span>
             {wallet.isDefault && !wallet.isArchived && (
-              <Badge tone="primary">utama</Badge>
+              <span className="text-[11px] text-muted-foreground">utama</span>
             )}
-            {wallet.isArchived && <Badge tone="neutral">diarsipkan</Badge>}
+            {wallet.isArchived && (
+              <span className="text-[11px] text-muted-foreground">diarsipkan</span>
+            )}
           </div>
           <p className="mt-0.5 text-[11px] text-muted-foreground">
             {TYPE_LABELS[wallet.type] ?? wallet.type}
@@ -106,7 +114,7 @@ export function WalletCard({ wallet }: { wallet: WalletCardData }) {
         </div>
         <p
           className={cn(
-            'tabular shrink-0 text-right text-sm font-semibold',
+            'tabular shrink-0 text-right text-sm font-medium',
             wallet.balance < 0 && 'text-expense',
           )}
         >
@@ -115,7 +123,7 @@ export function WalletCard({ wallet }: { wallet: WalletCardData }) {
       </div>
 
       <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-2">
-        <span className="text-[11px] text-muted-foreground">
+        <span className="tabular text-[11px] text-muted-foreground">
           {wallet.transactionCount} transaksi
         </span>
 
@@ -124,9 +132,9 @@ export function WalletCard({ wallet }: { wallet: WalletCardData }) {
             label="Pulihkan dompet"
             onClick={handleRestore}
             disabled={pending}
-            className="w-auto gap-1 px-2 text-[11px] font-medium text-primary"
+            className="w-auto gap-1 px-2 text-[11px] font-medium"
           >
-            <RotateCcw className="size-3.5" />
+            <RotateCcw className="size-3.5" strokeWidth={1.75} />
             Pulihkan
           </IconButton>
         ) : (
@@ -137,7 +145,7 @@ export function WalletCard({ wallet }: { wallet: WalletCardData }) {
                 onClick={handleSetDefault}
                 disabled={pending}
               >
-                <Star className="size-4" />
+                <Star className="size-4" strokeWidth={1.75} />
               </IconButton>
             )}
 
@@ -152,7 +160,7 @@ export function WalletCard({ wallet }: { wallet: WalletCardData }) {
               }}
               trigger={
                 <IconButton label="Ubah dompet" disabled={pending}>
-                  <Pencil className="size-4" />
+                  <Pencil className="size-4" strokeWidth={1.75} />
                 </IconButton>
               }
             />
@@ -165,7 +173,7 @@ export function WalletCard({ wallet }: { wallet: WalletCardData }) {
               {pending ? (
                 <Loader2 className="size-4 animate-spin" />
               ) : (
-                <Archive className="size-4" />
+                <Archive className="size-4" strokeWidth={1.75} />
               )}
             </IconButton>
           </div>
@@ -187,7 +195,7 @@ function IconButton({
       aria-label={label}
       title={label}
       className={cn(
-        'flex size-8 items-center justify-center rounded-md text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-50',
+        'flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:opacity-50',
         className,
       )}
       {...props}

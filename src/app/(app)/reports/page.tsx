@@ -1,5 +1,4 @@
 import { Suspense } from 'react';
-import { TrendingUp, TrendingDown, Scale, Lightbulb } from 'lucide-react';
 
 import { requireUser } from '@/lib/session';
 import { getReport } from '@/server/queries/reports';
@@ -11,7 +10,7 @@ import {
   startOfMonth,
   type Period,
 } from '@/lib/dates';
-import { formatRupiah } from '@/lib/money';
+import { formatPercent, formatRupiah } from '@/lib/money';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -36,13 +35,13 @@ export default async function ReportsPage({ searchParams }: { searchParams: Sear
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-lg font-semibold tracking-tight sm:text-xl">Laporan</h1>
-        <p className="text-xs text-muted-foreground sm:text-sm">
-          Bandingkan pemasukan dan pengeluaran per periode.
+        <h1 className="text-xl font-medium">Laporan</h1>
+        <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+          Pemasukan dan pengeluaran per periode
         </p>
       </div>
 
-      <Suspense fallback={<Skeleton className="h-10 w-64" />}>
+      <Suspense fallback={<Skeleton className="h-9 w-64" />}>
         <PeriodTabs />
       </Suspense>
 
@@ -91,83 +90,72 @@ async function ReportContent({ userId, period }: { userId: string; period: Perio
 
   return (
     <>
-      <p className="-mt-1 text-xs text-muted-foreground">
-        Periode: <span className="font-medium text-foreground">{formatPeriodLabel(period)}</span>
-      </p>
+      <p className="tabular -mt-1 text-xs text-muted-foreground">{formatPeriodLabel(period)}</p>
 
       {/* Ringkasan */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <Card className="grid grid-cols-1 gap-px overflow-hidden bg-border sm:grid-cols-3">
         <SummaryCard
-          label="Total pemasukan"
+          label="Pemasukan"
           value={summary.totalIncome}
           delta={incomeDelta}
-          icon={TrendingUp}
           tone="income"
         />
         <SummaryCard
-          label="Total pengeluaran"
+          label="Pengeluaran"
           value={summary.totalExpense}
           delta={expenseDelta}
-          icon={TrendingDown}
           tone="expense"
           invertDelta
         />
-        <SummaryCard
-          label="Selisih (net)"
-          value={summary.net}
-          icon={Scale}
-          tone={summary.net >= 0 ? 'income' : 'expense'}
-        />
-      </div>
+        <SummaryCard label="Selisih" value={summary.net} tone="neutral" />
+      </Card>
 
-      {/* Insight otomatis */}
-      {summary.prevTotalExpense > 0 && (
-        <Card className="border-primary/20 bg-accent/40">
-          <CardContent className="flex gap-2.5 py-3.5">
-            <Lightbulb className="mt-0.5 size-4 shrink-0 text-primary" />
-            <p className="text-xs leading-relaxed">
-              {expenseDelta !== null && expenseDelta > 0 ? (
+      {/* Insight otomatis — satu kalimat, tanpa seruan */}
+      {summary.prevTotalExpense > 0 && expenseDelta !== null && (
+        <p className="border-l-2 border-border pl-3 text-xs leading-relaxed text-muted-foreground">
+          {expenseDelta > 0 ? (
+            <>
+              Pengeluaran naik{' '}
+              <span className="tabular font-medium text-foreground">
+                {formatPercent(expenseDelta)}
+              </span>{' '}
+              ({formatRupiah(summary.totalExpense - summary.prevTotalExpense)}) dibanding periode
+              sebelumnya
+              {summary.topCategories[0] && (
                 <>
-                  Pengeluaran periode ini <strong>naik {expenseDelta.toFixed(0)}%</strong> (
-                  {formatRupiah(summary.totalExpense - summary.prevTotalExpense)}) dibanding
-                  periode sebelumnya
-                  {summary.topCategories[0] && (
-                    <>
-                      , terbesar di kategori{' '}
-                      <strong>{summary.topCategories[0].name}</strong>
-                    </>
-                  )}
-                  .
+                  , terbesar di <span className="font-medium text-foreground">
+                    {summary.topCategories[0].name}
+                  </span>
                 </>
-              ) : expenseDelta !== null && expenseDelta < 0 ? (
-                <>
-                  Bagus! Pengeluaran periode ini{' '}
-                  <strong>turun {Math.abs(expenseDelta).toFixed(0)}%</strong> (
-                  {formatRupiah(summary.prevTotalExpense - summary.totalExpense)}) dibanding
-                  periode sebelumnya.
-                </>
-              ) : (
-                <>Pengeluaran periode ini sama dengan periode sebelumnya.</>
               )}
-            </p>
-          </CardContent>
-        </Card>
+            </>
+          ) : expenseDelta < 0 ? (
+            <>
+              Pengeluaran turun{' '}
+              <span className="tabular font-medium text-foreground">
+                {formatPercent(Math.abs(expenseDelta))}
+              </span>{' '}
+              ({formatRupiah(summary.prevTotalExpense - summary.totalExpense)}) dibanding periode
+              sebelumnya
+            </>
+          ) : (
+            <>Pengeluaran sama dengan periode sebelumnya</>
+          )}
+        </p>
       )}
 
       {/* Grafik perbandingan */}
       <Card>
         <CardHeader>
-          <CardTitle>Perbandingan pemasukan & pengeluaran</CardTitle>
+          <CardTitle>Perbandingan pemasukan dan pengeluaran</CardTitle>
           <CardDescription>
-            {period === 'monthly'
-              ? '6 bulan terakhir'
-              : formatPeriodLabel(period)}
+            {period === 'monthly' ? '6 bulan terakhir' : formatPeriodLabel(period)}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {buckets.length === 0 ? (
             <p className="py-12 text-center text-xs text-muted-foreground">
-              Belum ada transaksi pada periode ini.
+              Belum ada transaksi pada periode ini
             </p>
           ) : (
             <ComparisonChart data={buckets} />
@@ -193,44 +181,44 @@ function SummaryCard({
   label,
   value,
   delta,
-  icon: Icon,
   tone,
   invertDelta,
 }: {
   label: string;
   value: number;
   delta?: number | null;
-  icon: typeof TrendingUp;
-  tone: 'income' | 'expense';
+  tone: 'income' | 'expense' | 'neutral';
   invertDelta?: boolean;
 }) {
   const positive = delta !== null && delta !== undefined ? delta > 0 : null;
   const good = positive === null ? null : invertDelta ? !positive : positive;
 
   return (
-    <Card className="p-4">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs text-muted-foreground">{label}</p>
-        <Icon
-          className={tone === 'income' ? 'size-4 text-income' : 'size-4 text-expense'}
-        />
+    <div className="bg-card px-4 py-3 sm:px-5 sm:py-3.5">
+      <div className="flex items-baseline justify-between gap-3 sm:block">
+        <p className="text-[11px] text-muted-foreground">{label}</p>
+        <p
+          className={`tabular text-[clamp(0.95rem,3.6vw,1.125rem)] font-medium sm:mt-1.5 sm:text-lg ${
+            tone === 'income' ? 'text-income' : tone === 'expense' ? 'text-expense' : ''
+          }`}
+        >
+          {formatRupiah(value)}
+        </p>
       </div>
-      <p
-        className={`tabular mt-1.5 text-lg font-semibold ${tone === 'income' ? 'text-income' : 'text-expense'}`}
-      >
-        {formatRupiah(value)}
-      </p>
       {delta !== undefined && delta !== null && (
         <p
-          className={`mt-0.5 text-[11px] ${
+          className={`mt-1 text-right text-[11px] sm:text-left ${
             good === null ? 'text-muted-foreground' : good ? 'text-income' : 'text-expense'
           }`}
         >
-          {delta > 0 ? '+' : ''}
-          {delta.toFixed(1)}% vs periode lalu
+          <span className="tabular">
+            {delta > 0 ? '+' : delta < 0 ? '−' : ''}
+            {formatPercent(Math.abs(delta), 1)}
+          </span>{' '}
+          <span className="text-muted-foreground">vs periode lalu</span>
         </p>
       )}
-    </Card>
+    </div>
   );
 }
 
@@ -242,12 +230,12 @@ function delta(current: number, previous: number): number | null {
 function ReportSkeleton() {
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
-          <Card key={i} className="p-4">
+          <div key={i} className="bg-card px-4 py-3.5 sm:px-5">
             <Skeleton className="h-3 w-24" />
             <Skeleton className="mt-2 h-5 w-32" />
-          </Card>
+          </div>
         ))}
       </div>
       <Card className="p-5">

@@ -18,7 +18,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        'fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-[2px]',
+        'fixed inset-0 z-50 bg-[#14130f]/45 dark:bg-black/60',
         className,
       )}
       {...props}
@@ -38,7 +38,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'bg-card fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border p-5 shadow-xl',
+          'bg-card fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border p-5 shadow-[0_16px_48px_-24px_rgba(20,19,15,0.45)]',
           'max-h-[90vh] overflow-y-auto scrollbar-thin',
           className,
         )}
@@ -46,7 +46,7 @@ function DialogContent({
       >
         {children}
         {showCloseButton && (
-          <DialogPrimitive.Close className="absolute right-4 top-4 rounded-md p-1 text-muted-foreground opacity-70 transition hover:bg-accent hover:opacity-100 focus:outline-none">
+          <DialogPrimitive.Close className="absolute right-4 top-4 rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
             <X className="size-4" />
             <span className="sr-only">Tutup</span>
           </DialogPrimitive.Close>
@@ -75,7 +75,7 @@ function DialogTitle({
 }: React.ComponentProps<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn('text-base font-semibold tracking-tight', className)}
+      className={cn('text-base font-medium', className)}
       {...props}
     />
   );

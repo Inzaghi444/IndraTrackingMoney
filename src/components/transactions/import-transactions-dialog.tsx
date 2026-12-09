@@ -224,10 +224,10 @@ export function ImportTransactionsDialog() {
 
         {result ? (
           <div className="space-y-4">
-            <div className="flex items-start gap-3 rounded-xl border border-income/30 bg-income-soft/40 p-3.5">
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-income" />
+            <div className="flex items-start gap-3 rounded-lg border border-border bg-card p-3.5">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-income" strokeWidth={1.75} />
               <div>
-                <p className="text-sm font-semibold">{result.imported} transaksi diimpor</p>
+                <p className="text-sm font-medium">{result.imported} transaksi diimpor</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {result.skipped > 0 && `${result.skipped} dilewati karena duplikat/tidak valid. `}
                   {result.noCategory > 0 &&
@@ -241,8 +241,8 @@ export function ImportTransactionsDialog() {
           </div>
         ) : headers.length === 0 ? (
           <div className="space-y-3">
-            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border px-6 py-10 text-center transition hover:bg-secondary/40">
-              <FileUp className="size-6 text-muted-foreground" />
+            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border px-6 py-10 text-center transition-colors duration-150 hover:bg-secondary/40">
+              <FileUp className="size-5 text-muted-foreground" strokeWidth={1.75} />
               <span className="text-sm font-medium">Pilih file CSV</span>
               <span className="text-[11px] text-muted-foreground">
                 Maksimal 5 MB / 5000 baris. Pemisah koma atau titik koma didukung.
@@ -343,11 +343,11 @@ export function ImportTransactionsDialog() {
               </div>
 
               <div className="flex items-center gap-3 text-[11px]">
-                <span className="rounded-full bg-income-soft px-2 py-0.5 font-medium text-income">
+                <span className="tabular font-medium text-income">
                   {built.valid.length} valid
                 </span>
                 {built.invalid.length > 0 && (
-                  <span className="rounded-full bg-expense-soft px-2 py-0.5 font-medium text-expense">
+                  <span className="tabular font-medium text-expense">
                     {built.invalid.length} dilewati
                   </span>
                 )}

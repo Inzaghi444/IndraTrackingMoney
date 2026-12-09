@@ -48,15 +48,18 @@ type FormValues = {
   icon: string;
 };
 
+/** Palet pigmen redup — tetap terbedakan, tidak menyaingi tinta utama. */
 const COLORS = [
-  '#0F766E',
-  '#2563EB',
-  '#7C3AED',
-  '#DB2777',
-  '#EA580C',
-  '#CA8A04',
-  '#16A34A',
-  '#64748B',
+  '#145c54',
+  '#33556b',
+  '#4a4458',
+  '#7a3b45',
+  '#9d3b2c',
+  '#a35b2a',
+  '#8a5f1c',
+  '#4f6b3a',
+  '#6d675a',
+  '#8a8375',
 ];
 
 const TYPES = [
@@ -90,7 +93,7 @@ export function WalletFormDialog({
       name: initial?.name ?? '',
       type: (initial?.type as FormValues['type']) ?? 'cash',
       initialBalance: initial ? String(initial.initialBalance) : '',
-      color: initial?.color ?? '#0F766E',
+      color: initial?.color ?? '#145c54',
       icon: initial?.icon ?? 'wallet',
     },
   });
@@ -205,10 +208,10 @@ export function WalletFormDialog({
                       aria-label={`Warna ${color}`}
                       aria-pressed={field.value === color}
                       className={cn(
-                        'size-8 rounded-full transition',
+                        'size-7 rounded-full transition-[box-shadow] duration-150',
                         field.value === color
                           ? 'ring-2 ring-foreground ring-offset-2 ring-offset-card'
-                          : 'hover:scale-105',
+                          : 'ring-1 ring-border hover:ring-muted-foreground',
                       )}
                       style={{ backgroundColor: color }}
                     />
@@ -224,7 +227,7 @@ export function WalletFormDialog({
               control={control}
               name="icon"
               render={({ field }) => (
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {WALLET_ICON_OPTIONS.map((opt) => (
                     <button
                       key={opt.value}
@@ -233,13 +236,13 @@ export function WalletFormDialog({
                       aria-label={opt.label}
                       aria-pressed={field.value === opt.value}
                       className={cn(
-                        'rounded-full p-0.5 transition',
+                        'rounded-md p-1 transition-colors duration-150',
                         field.value === opt.value
-                          ? 'ring-2 ring-foreground ring-offset-2 ring-offset-card'
-                          : 'hover:scale-105',
+                          ? 'bg-secondary'
+                          : 'hover:bg-secondary/50',
                       )}
                     >
-                      <WalletIcon icon={opt.value} color="#0F766E" size="sm" />
+                      <WalletIcon icon={opt.value} size="sm" className="border-0 bg-transparent" />
                     </button>
                   ))}
                 </div>

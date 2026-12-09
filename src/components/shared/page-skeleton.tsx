@@ -50,7 +50,7 @@ export function PageSkeleton({
         <div className="mt-4 space-y-3">
           {Array.from({ length: rows }).map((_, i) => (
             <div key={i} className="flex items-center gap-3">
-              <Skeleton className="size-9 shrink-0 rounded-full" />
+              <Skeleton className="size-8 shrink-0 rounded-md" />
               <div className="min-w-0 flex-1 space-y-1.5">
                 <Skeleton className="h-3 w-2/3" />
                 <Skeleton className="h-2.5 w-1/3" />

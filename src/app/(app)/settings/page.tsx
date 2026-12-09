@@ -1,16 +1,24 @@
 import Link from 'next/link';
-import { ArrowRight, Globe2, Wallet } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 import { requireUser } from '@/lib/session';
 import { listWalletsWithBalance } from '@/server/queries/wallets';
 import { formatRupiah } from '@/lib/money';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { WalletIcon } from '@/components/wallets/wallet-icon';
 import { ProfileForm } from '@/components/settings/profile-form';
 import { ChangePasswordDialog } from '@/components/settings/change-password-dialog';
 
 export const metadata = { title: 'Pengaturan' };
+
+const WALLET_TYPE: Record<string, string> = {
+  cash: 'Tunai',
+  bank: 'Bank',
+  ewallet: 'E-wallet',
+  credit: 'Kartu kredit',
+  investment: 'Investasi',
+};
 
 export default async function SettingsPage() {
   const user = await requireUser();
@@ -19,9 +27,9 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-lg font-semibold tracking-tight sm:text-xl">Pengaturan</h1>
-        <p className="text-xs text-muted-foreground sm:text-sm">
-          Profil, keamanan akun, dan preferensi aplikasi.
+        <h1 className="text-xl font-medium">Pengaturan</h1>
+        <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+          Profil, keamanan, dan preferensi
         </p>
       </div>
 
@@ -32,11 +40,10 @@ export default async function SettingsPage() {
         <CardContent className="space-y-4">
           <ProfileForm initialName={user.name} />
 
-          <div className="space-y-1 border-t border-border pt-3">
+          <div className="space-y-2 border-t border-border pt-3">
             <Row label="Email" value={user.email} />
-            <p className="pt-1 text-[11px] leading-relaxed text-muted-foreground">
-              Email dipakai untuk masuk dan menerima tautan reset password. Perubahan email belum
-              didukung.
+            <p className="text-[11px] leading-relaxed text-muted-foreground">
+              Email dipakai untuk masuk dan menerima tautan reset password
             </p>
           </div>
         </CardContent>
@@ -49,9 +56,9 @@ export default async function SettingsPage() {
         <CardContent>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-sm font-medium">Password</p>
+              <p className="text-sm">Password</p>
               <p className="text-xs text-muted-foreground">
-                Minimal 8 karakter. Perangkat lain akan keluar setelah password diubah.
+                Minimal 8 karakter. Perangkat lain keluar setelah password diubah
               </p>
             </div>
             <ChangePasswordDialog />
@@ -65,7 +72,7 @@ export default async function SettingsPage() {
           <Button variant="ghost" size="sm" asChild>
             <Link href="/wallets">
               Kelola
-              <ArrowRight className="size-4" />
+              <ChevronRight className="size-4" strokeWidth={1.75} />
             </Link>
           </Button>
         </CardHeader>
@@ -73,31 +80,25 @@ export default async function SettingsPage() {
           <ul className="divide-y divide-border">
             {wallets.map((w) => (
               <li key={w.id} className="flex items-center gap-3 py-2.5">
-                <span
-                  className="flex size-9 items-center justify-center rounded-full"
-                  style={{ backgroundColor: `${w.color}1F`, color: w.color }}
-                  aria-hidden
-                >
-                  <Wallet className="size-4" />
-                </span>
+                <WalletIcon icon={w.icon} size="sm" />
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="truncate text-sm font-medium">{w.name}</span>
-                    {w.isDefault && <Badge tone="primary">utama</Badge>}
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="truncate text-sm">{w.name}</span>
+                    {w.isDefault && (
+                      <span className="text-[11px] text-muted-foreground">utama</span>
+                    )}
                   </div>
-                  <p className="truncate text-[11px] capitalize text-muted-foreground">
-                    {w.type} · {w.transactionCount} transaksi
+                  <p className="truncate text-[11px] text-muted-foreground">
+                    {WALLET_TYPE[w.type] ?? w.type} · {w.transactionCount} transaksi
                   </p>
                 </div>
-                <span className="tabular shrink-0 text-sm font-medium">
-                  {formatRupiah(w.balance)}
-                </span>
+                <span className="tabular shrink-0 text-sm">{formatRupiah(w.balance)}</span>
               </li>
             ))}
           </ul>
 
           <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
-            Tambah dompet baru, atur saldo awal, atau transfer antar dompet di halaman Dompet.
+            Tambah dompet, atur saldo awal, atau transfer antar dompet di halaman Dompet
           </p>
         </CardContent>
       </Card>
@@ -106,28 +107,25 @@ export default async function SettingsPage() {
         <CardHeader>
           <CardTitle>Preferensi</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-1 text-sm">
-          <Row label="Mata uang" value={user.currency ?? 'IDR'} />
-          <Row label="Zona waktu" value={user.timezone ?? 'Asia/Jakarta'} />
-          <Row label="Bahasa" value={user.locale ?? 'id-ID'} />
-          <div className="mt-2 flex gap-2 rounded-lg bg-secondary/60 p-2.5 text-[11px] leading-relaxed text-muted-foreground">
-            <Globe2 className="mt-0.5 size-3.5 shrink-0" />
-            <p>
-              Saat ini semua perhitungan memakai Rupiah dan zona waktu Asia/Jakarta agar tanggal
-              transaksi konsisten. Pengaturan per akun akan tersedia bersama fitur multi-mata uang.
-            </p>
-          </div>
+        <CardContent className="space-y-1.5 text-sm">
+          <Row label="Mata uang" value={user.currency ?? 'IDR'} mono />
+          <Row label="Zona waktu" value={user.timezone ?? 'Asia/Jakarta'} mono />
+          <Row label="Bahasa" value={user.locale ?? 'id-ID'} mono />
+          <p className="pt-2 text-[11px] leading-relaxed text-muted-foreground">
+            Semua perhitungan memakai Rupiah dan zona waktu Asia/Jakarta agar tanggal transaksi
+            konsisten
+          </p>
         </CardContent>
       </Card>
     </div>
   );
 }
 
-function Row({ label, value }: { label: string; value: string }) {
+function Row({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-1">
+    <div className="flex items-center justify-between gap-3">
       <span className="text-muted-foreground">{label}</span>
-      <span className="truncate font-medium">{value}</span>
+      <span className={mono ? 'tabular truncate' : 'truncate'}>{value}</span>
     </div>
   );
 }

@@ -35,13 +35,14 @@ export function MoneyInput({
   return (
     <div
       className={cn(
-        'flex items-center gap-2 rounded-xl border border-input bg-card px-3.5 transition',
-        'focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/25',
+        'flex items-center gap-2 rounded-md border border-input bg-card px-3',
+        'transition-[border-color,box-shadow] duration-150',
+        'focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30',
         invalid && 'border-destructive',
         className,
       )}
     >
-      <span className="text-base font-medium text-muted-foreground">Rp</span>
+      <span className="tabular text-sm text-muted-foreground">Rp</span>
       <input
         id={id}
         type="text"
@@ -51,7 +52,7 @@ export function MoneyInput({
         value={display}
         placeholder={placeholder}
         onChange={(e) => onChange(String(parseRupiah(e.target.value)))}
-        className="tabular h-14 w-full bg-transparent text-2xl font-semibold tracking-tight outline-none placeholder:text-muted-foreground/50"
+        className="tabular h-14 w-full bg-transparent text-2xl font-medium outline-none placeholder:text-muted-foreground/50"
       />
     </div>
   );

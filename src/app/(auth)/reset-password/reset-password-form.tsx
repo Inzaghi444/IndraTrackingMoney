@@ -69,10 +69,10 @@ export function ResetPasswordForm({
   if (linkError) {
     return (
       <div>
-        <div className="mb-6 flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-          <ShieldAlert className="size-6" />
+        <div className="mb-4 text-destructive">
+          <ShieldAlert className="size-5" strokeWidth={1.75} />
         </div>
-        <h2 className="text-2xl font-semibold tracking-tight">Tautan tidak valid</h2>
+        <h2 className="text-2xl font-medium">Tautan tidak valid</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
           Tautan reset sudah kedaluwarsa atau pernah dipakai. Minta tautan baru untuk melanjutkan.
         </p>
@@ -89,7 +89,7 @@ export function ResetPasswordForm({
   return (
     <div>
       <div className="mb-7">
-        <h2 className="text-2xl font-semibold tracking-tight">Buat password baru</h2>
+        <h2 className="text-2xl font-medium">Buat password baru</h2>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Gunakan minimal 8 karakter. Setelah tersimpan, kamu bisa langsung masuk.
         </p>
@@ -113,7 +113,7 @@ export function ResetPasswordForm({
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground hover:bg-accent"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
             >
               {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -146,7 +146,10 @@ export function ResetPasswordForm({
       </form>
 
       <p className="mt-5 text-center text-sm text-muted-foreground">
-        <Link href="/login" className="font-medium text-primary hover:underline">
+        <Link
+          href="/login"
+          className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+        >
           Kembali ke halaman masuk
         </Link>
       </p>

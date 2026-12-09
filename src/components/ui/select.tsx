@@ -19,9 +19,9 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-size={size}
       className={cn(
-        'flex w-full items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 py-2 text-sm shadow-xs outline-none transition',
-        'data-[size=default]:h-10 data-[size=sm]:h-8',
-        'focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30',
+        'flex w-full items-center justify-between gap-2 rounded-md border border-input bg-card px-3 py-2 text-sm outline-none transition-[border-color,box-shadow] duration-150',
+        'data-[size=default]:h-10 data-[size=sm]:h-9',
+        'focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30',
         'disabled:cursor-not-allowed disabled:opacity-50',
         'data-[placeholder]:text-muted-foreground',
         '[&>span]:truncate',
@@ -48,7 +48,7 @@ function SelectContent({
       <SelectPrimitive.Content
         position={position}
         className={cn(
-          'bg-popover text-popover-foreground relative z-50 max-h-72 min-w-[8rem] overflow-y-auto scrollbar-thin rounded-lg border border-border shadow-lg',
+          'bg-popover text-popover-foreground relative z-50 max-h-72 min-w-[8rem] overflow-y-auto scrollbar-thin rounded-lg border border-border shadow-[0_12px_32px_-20px_rgba(20,19,15,0.5)]',
           position === 'popper' &&
             'data-[side=bottom]:translate-y-1 data-[side=top]:-translate-y-1',
           className,
@@ -78,7 +78,7 @@ function SelectItem({
     <SelectPrimitive.Item
       className={cn(
         'relative flex w-full cursor-pointer select-none items-center gap-2 rounded-md py-1.5 pr-8 pl-2 text-sm outline-none',
-        'focus:bg-accent focus:text-accent-foreground',
+        'focus:bg-secondary focus:text-secondary-foreground',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         className,
       )}

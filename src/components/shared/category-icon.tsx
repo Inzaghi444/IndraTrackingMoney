@@ -17,6 +17,7 @@ import {
   Wallet,
   type LucideIcon,
 } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const ICONS: Record<string, LucideIcon> = {
   utensils: Utensils,
@@ -40,27 +41,33 @@ export function getCategoryIcon(name: string): LucideIcon {
   return ICONS[name] ?? Circle;
 }
 
-/** Ikon kategori dalam lingkaran berwarna lembut */
+/**
+ * Ikon kategori dalam kotak netral. Warna kategori tidak dipakai di sini —
+ * warna di aplikasi ini hanya milik pemasukan, pengeluaran, dan peringatan.
+ */
 export function CategoryIcon({
   icon,
-  color,
   size = 'md',
+  className,
 }: {
   icon: string;
-  color: string;
   size?: 'sm' | 'md' | 'lg';
+  className?: string;
 }) {
-  const box = size === 'sm' ? 'size-8' : size === 'lg' ? 'size-11' : 'size-9.5';
-  const glyph = size === 'sm' ? 'size-4' : size === 'lg' ? 'size-5' : 'size-4.5';
+  const box = size === 'sm' ? 'size-7' : size === 'lg' ? 'size-10' : 'size-8';
+  const glyph = size === 'sm' ? 'size-3.5' : size === 'lg' ? 'size-5' : 'size-4';
 
   return (
     <span
-      className={`flex ${box} shrink-0 items-center justify-center rounded-full`}
-      style={{ backgroundColor: `${color}1F`, color }}
+      className={cn(
+        'flex shrink-0 items-center justify-center rounded-md border border-border bg-card text-muted-foreground',
+        box,
+        className,
+      )}
       aria-hidden
     >
       {/* createElement: menghindari variabel komponen yang dibuat saat render */}
-      {createElement(getCategoryIcon(icon), { className: glyph })}
+      {createElement(getCategoryIcon(icon), { className: glyph, strokeWidth: 1.75 })}
     </span>
   );
 }
