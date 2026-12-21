@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useTransition } from 'react';
-import { LogOut, Moon, Sun, User, Wallet } from 'lucide-react';
+import { LogOut, Moon, Sun, User, Wallet, Search } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { toast } from 'sonner';
 
@@ -51,6 +51,23 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
 
       {/* Desktop: tanggal buku kas */}
       <p className="tabular hidden truncate text-xs text-muted-foreground lg:block">{today}</p>
+
+      {/* Pemicu command palette — membuka lewat keyboard shortcut yang sama */}
+      <button
+        onClick={() => {
+          document.dispatchEvent(
+            new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }),
+          );
+        }}
+        className="hidden items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:flex"
+        aria-label="Cari transaksi atau perintah"
+      >
+        <Search className="size-3.5" strokeWidth={1.75} />
+        <span>Cari...</span>
+        <kbd className="ml-4 rounded border border-border bg-muted px-1.5 font-mono text-[10px]">
+          ⌘K
+        </kbd>
+      </button>
 
       <div className="flex items-center gap-1">
         <Button

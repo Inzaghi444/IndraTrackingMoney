@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
 import { getPresetRange, nowInAppTz, toDateString, type DatePreset } from '@/lib/dates';
 import { toCsv } from '@/lib/csv';
+import { parseSearch } from '@/lib/search';
 import { listTransactionsForExport } from '@/server/queries/transactions';
 
 export const dynamic = 'force-dynamic';
@@ -31,8 +32,13 @@ export async function GET(request: Request) {
   const typeParam = params.get('type');
   const type = TYPES.find((t) => t === typeParam);
 
+  const rawQuery = params.get('q') ?? '';
+  const parsed = rawQuery ? parseSearch(rawQuery) : {};
+
   const rows = await listTransactionsForExport(session.user.id, {
-    search: params.get('q') ?? undefined,
+    search: parsed.text,
+    minAmount: parsed.minAmount,
+    maxAmount: parsed.maxAmount,
     type,
     categoryId: params.get('category') ?? undefined,
     walletId: params.get('wallet') ?? undefined,

@@ -3,6 +3,7 @@ import { getSession } from '@/lib/session';
 import { Sidebar } from '@/components/layout/sidebar';
 import { Topbar } from '@/components/layout/topbar';
 import { BottomNav } from '@/components/layout/bottom-nav';
+import { CommandPaletteShell } from '@/components/shared/command-palette-shell';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
@@ -21,6 +22,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </main>
       </div>
 
+      <CommandPaletteShell userId={session.user.id} />
       <BottomNav />
     </div>
   );

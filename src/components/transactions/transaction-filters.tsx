@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { useCallback, useEffect, useState, useTransition } from 'react';
-import { Search, X, SlidersHorizontal } from 'lucide-react';
+import { Search, X, SlidersHorizontal, CircleX } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -13,6 +13,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
+import { parseSearch } from '@/lib/search';
+import { formatRupiah } from '@/lib/money';
 
 const PRESETS = [
   { value: 'this-month', label: 'Bulan ini' },
@@ -34,7 +36,19 @@ export function TransactionFilters({
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
 
-  const [search, setSearch] = useState(searchParams.get('q') ?? '');
+  // Sinkron dengan URL tanpa effect: bila URL berubah dari luar (command palette,
+  // tombol reset), nilai input diturunkan ulang dari searchParams lewat key.
+  const urlQuery = searchParams.get('q') ?? '';
+  const [searchState, setSearchState] = useState<{ base: string; value: string }>({
+    base: urlQuery,
+    value: urlQuery,
+  });
+
+  // Bila URL berubah dari luar, buang state lokal dan pakai nilai URL.
+  const search = searchState.base === urlQuery ? searchState.value : urlQuery;
+  function setSearch(value: string) {
+    setSearchState({ base: urlQuery, value });
+  }
 
   const setParam = useCallback(
     (key: string, value: string | null) => {
@@ -53,19 +67,39 @@ export function TransactionFilters({
   // debounce pencarian 300ms
   useEffect(() => {
     const timer = setTimeout(() => {
-      const current = searchParams.get('q') ?? '';
-      if (search !== current) setParam('q', search || null);
+      if (search !== urlQuery) setParam('q', search || null);
     }, 300);
     return () => clearTimeout(timer);
-  }, [search, searchParams, setParam]);
+  }, [search, urlQuery, setParam]);
 
   const activeType = searchParams.get('type');
   const activeCategory = searchParams.get('category');
   const activeWallet = searchParams.get('wallet');
   const activePreset = searchParams.get('preset') ?? 'this-month';
+  const activeQuery = urlQuery;
+
+  // Chip ringkas untuk bagian nominal yang dikenali parser.
+  const parsed = parseSearch(activeQuery);
+  const amountChips: { label: string; raw: string }[] = [];
+  if (parsed.minAmount !== undefined && parsed.maxAmount === parsed.minAmount) {
+    amountChips.push({ label: `= ${formatRupiah(parsed.minAmount)}`, raw: String(parsed.minAmount) });
+  } else if (parsed.minAmount !== undefined) {
+    amountChips.push({ label: `≥ ${formatRupiah(parsed.minAmount)}`, raw: `>${parsed.minAmount}` });
+  }
+  if (parsed.maxAmount !== undefined && parsed.maxAmount !== parsed.minAmount) {
+    amountChips.push({ label: `≤ ${formatRupiah(parsed.maxAmount)}`, raw: `<${parsed.maxAmount}` });
+  }
+
+  function removeAmountChip(raw: string) {
+    const tokens = activeQuery.split(/\s+/).filter(Boolean);
+    const remaining = tokens.filter((t) => !t.includes(raw.replace(/^[<>]/, '')));
+    const next = remaining.join(' ').trim();
+    setSearch(next);
+    setParam('q', next || null);
+  }
 
   const hasFilters =
-    !!searchParams.get('q') ||
+    !!activeQuery ||
     !!activeType ||
     !!activeCategory ||
     !!activeWallet ||
@@ -85,7 +119,7 @@ export function TransactionFilters({
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari deskripsi"
+            placeholder="Cari deskripsi, kategori, dompet — atau >100rb, <50k"
             className="pl-9"
             aria-label="Cari transaksi"
           />
@@ -105,6 +139,23 @@ export function TransactionFilters({
           </Button>
         )}
       </div>
+
+      {/* Chip nominal dari query cerdas */}
+      {amountChips.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {amountChips.map((chip) => (
+            <button
+              key={chip.label}
+              onClick={() => removeAmountChip(chip.raw)}
+              className="inline-flex items-center gap-1 rounded-md border border-border bg-secondary px-2 py-1 text-xs font-medium text-foreground transition-colors hover:bg-secondary/70"
+              aria-label={`Hapus filter ${chip.label}`}
+            >
+              Nominal {chip.label}
+              <CircleX className="size-3" strokeWidth={1.75} />
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Chips periode */}
       <div className="flex gap-1.5 overflow-x-auto scrollbar-thin pb-0.5">

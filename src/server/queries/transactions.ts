@@ -26,21 +26,35 @@ export type TransactionFilters = {
   walletId?: string;
   startDate?: Date;
   endDate?: Date;
+  minAmount?: number;
+  maxAmount?: number;
   page?: number;
   pageSize?: number;
 };
 
 /**
  * Susun klausa `where` yang sama untuk daftar, total, dan ekspor.
- * Pencarian memakai ILIKE pada deskripsi & catatan (cukup untuk skala personal).
+ * Pencarian memakai ILIKE pada deskripsi & catatan (cukup untuk skala personal),
+ * ditambah batas nominal dari parser query cerdas.
  */
 function buildWhere(userId: string, filters: TransactionFilters) {
+  const amountRange =
+    filters.minAmount !== undefined || filters.maxAmount !== undefined
+      ? {
+          amount: {
+            ...(filters.minAmount !== undefined ? { gte: BigInt(filters.minAmount) } : {}),
+            ...(filters.maxAmount !== undefined ? { lte: BigInt(filters.maxAmount) } : {}),
+          },
+        }
+      : {};
+
   return {
     userId,
     deletedAt: null,
     ...(filters.type ? { type: filters.type } : {}),
     ...(filters.categoryId ? { categoryId: filters.categoryId } : {}),
     ...(filters.walletId ? { walletId: filters.walletId } : {}),
+    ...amountRange,
     ...(filters.startDate || filters.endDate
       ? {
           occurredOn: {
@@ -54,6 +68,13 @@ function buildWhere(userId: string, filters: TransactionFilters) {
           OR: [
             { description: { contains: filters.search, mode: 'insensitive' as const } },
             { note: { contains: filters.search, mode: 'insensitive' as const } },
+            { category: { name: { contains: filters.search, mode: 'insensitive' as const } } },
+            { wallet: { name: { contains: filters.search, mode: 'insensitive' as const } } },
+            {
+              transferWallet: {
+                name: { contains: filters.search, mode: 'insensitive' as const },
+              },
+            },
           ],
         }
       : {}),
@@ -205,4 +226,85 @@ export async function listTransactionsForExport(
     amount: Number(t.amount),
     note: t.note ?? '',
   }));
+}
+
+/** Bentuk ringkas untuk command palette. */
+export type PaletteTransaction = {
+  id: string;
+  type: 'income' | 'expense' | 'transfer';
+  amount: number;
+  description: string;
+  occurredOn: string;
+  categoryName: string | null;
+  walletName: string;
+};
+
+function toPaletteTransaction(t: {
+  id: string;
+  type: 'income' | 'expense' | 'transfer';
+  amount: bigint;
+  description: string;
+  occurredOn: Date;
+  category: { name: string } | null;
+  wallet: { name: string };
+}): PaletteTransaction {
+  return {
+    id: t.id,
+    type: t.type,
+    amount: Number(t.amount),
+    description: t.description,
+    occurredOn: toDateString(t.occurredOn),
+    categoryName: t.category?.name ?? null,
+    walletName: t.wallet.name,
+  };
+}
+
+/** Transaksi terbaru untuk tampilan awal command palette. */
+export async function listRecentTransactionsForPalette(
+  userId: string,
+  limit = 6,
+): Promise<PaletteTransaction[]> {
+  const rows = await db.transaction.findMany({
+    where: { userId, deletedAt: null },
+    orderBy: [{ occurredOn: 'desc' }, { createdAt: 'desc' }],
+    take: limit,
+    include: {
+      category: { select: { name: true } },
+      wallet: { select: { name: true } },
+    },
+  });
+
+  return rows.map(toPaletteTransaction);
+}
+
+/**
+ * Cari transaksi lintas waktu untuk command palette.
+ * Menerima query cerdas (teks + nominal) yang sama dengan halaman transaksi.
+ */
+export async function searchTransactionsForPalette(
+  userId: string,
+  rawQuery: string,
+  limit = 8,
+): Promise<PaletteTransaction[]> {
+  const { parseSearch } = await import('@/lib/search');
+  const parsed = parseSearch(rawQuery);
+  if (!parsed.text && parsed.minAmount === undefined && parsed.maxAmount === undefined) {
+    return [];
+  }
+
+  const rows = await db.transaction.findMany({
+    where: buildWhere(userId, {
+      search: parsed.text,
+      minAmount: parsed.minAmount,
+      maxAmount: parsed.maxAmount,
+    }),
+    orderBy: [{ occurredOn: 'desc' }, { createdAt: 'desc' }],
+    take: limit,
+    include: {
+      category: { select: { name: true } },
+      wallet: { select: { name: true } },
+    },
+  });
+
+  return rows.map(toPaletteTransaction);
 }

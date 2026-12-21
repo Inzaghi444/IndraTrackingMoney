@@ -7,6 +7,7 @@ import { listTransactions, getFilterOptions, getFilteredTotals } from '@/server/
 import { listCategoriesFlat } from '@/server/queries/categories';
 import { getDefaultWallet } from '@/server/queries/wallets';
 import { getPresetRange, type DatePreset } from '@/lib/dates';
+import { parseSearch } from '@/lib/search';
 import { formatRupiah } from '@/lib/money';
 
 import { Card } from '@/components/ui/card';
@@ -34,8 +35,13 @@ export default async function TransactionsPage({
   const preset = (typeof params.preset === 'string' ? params.preset : 'this-month') as DatePreset;
   const range = getPresetRange(preset);
 
+  const rawQuery = typeof params.q === 'string' ? params.q : undefined;
+  const parsedQuery = rawQuery ? parseSearch(rawQuery) : {};
+
   const filters = {
-    search: typeof params.q === 'string' ? params.q : undefined,
+    search: parsedQuery.text,
+    minAmount: parsedQuery.minAmount,
+    maxAmount: parsedQuery.maxAmount,
     type:
       typeof params.type === 'string'
         ? (params.type as 'income' | 'expense' | 'transfer')

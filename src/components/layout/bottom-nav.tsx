@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, ArrowLeftRight, PieChart, Target, Tags, Plus } from 'lucide-react';
+import { LayoutDashboard, ArrowLeftRight, PieChart, Target, Repeat, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PrefetchLink } from '@/components/layout/prefetch-link';
 
@@ -11,7 +11,7 @@ const ITEMS = [
   { href: '/transactions', label: 'Transaksi', icon: ArrowLeftRight },
   { href: '/reports', label: 'Laporan', icon: PieChart },
   { href: '/budgets', label: 'Anggaran', icon: Target },
-  { href: '/categories', label: 'Kategori', icon: Tags },
+  { href: '/recurring', label: 'Berulang', icon: Repeat },
 ] as const;
 
 export function BottomNav() {
