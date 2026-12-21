@@ -17,6 +17,7 @@ import {
   ArrowRightLeft,
   Calculator,
   CornerDownLeft,
+  Hash,
 } from 'lucide-react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { formatRupiah } from '@/lib/money';
@@ -33,6 +34,7 @@ const NAV_ITEMS = [
   { icon: Target, label: 'Anggaran', href: '/budgets', keys: ['anggaran', 'budget'] },
   { icon: Repeat, label: 'Berulang', href: '/recurring', keys: ['recurring', 'berulang'] },
   { icon: Tags, label: 'Kategori', href: '/categories', keys: ['kategori', 'category'] },
+  { icon: Hash, label: 'Tag', href: '/tags', keys: ['tag', 'label'] },
 ];
 
 const RECENT_KEY = 'itm:recent-searches';
@@ -277,7 +279,7 @@ export function CommandPalette({
 function TransactionRow({ txn, onSelect }: { txn: PaletteTransaction; onSelect: () => void }) {
   return (
     <Command.Item
-      value={`${txn.id} ${txn.description} ${txn.categoryName ?? ''} ${txn.walletName} ${txn.amount}`}
+      value={`${txn.id} ${txn.description} ${txn.categoryName ?? ''} ${txn.walletName} ${txn.tags.join(' ')} ${txn.amount}`}
       onSelect={onSelect}
       className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 aria-selected:bg-secondary aria-selected:text-foreground"
     >
@@ -293,6 +295,7 @@ function TransactionRow({ txn, onSelect }: { txn: PaletteTransaction; onSelect: 
         <p className="truncate text-[11px] text-muted-foreground">
           {txn.categoryName ? `${txn.categoryName} · ` : ''}
           {txn.walletName} · {formatFriendlyDate(new Date(`${txn.occurredOn}T00:00:00`))}
+          {txn.tags.length > 0 ? ` · #${txn.tags.join(' #')}` : ''}
         </p>
       </div>
       <span

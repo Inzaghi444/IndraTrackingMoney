@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { tagNameSchema } from '@/lib/validators/tags';
 
 const dateString = z
   .string()
@@ -34,6 +35,23 @@ export const createTransactionSchema = z
       .max(1000, 'Catatan maksimal 1000 karakter')
       .nullish()
       .transform((v) => (v?.trim() ? v.trim() : null)),
+    /** Tag lintas kategori. Nama baru dibuat otomatis oleh server. */
+    tags: z
+      .array(tagNameSchema)
+      .max(20, 'Maksimal 20 tag per transaksi')
+      .optional()
+      .transform((v) => {
+        if (!v) return undefined;
+        const seen = new Set<string>();
+        const out: string[] = [];
+        for (const name of v) {
+          const key = name.toLowerCase();
+          if (seen.has(key)) continue;
+          seen.add(key);
+          out.push(name);
+        }
+        return out;
+      }),
   })
   .superRefine((data, ctx) => {
     if (data.type === 'transfer') {

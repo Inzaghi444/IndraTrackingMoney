@@ -17,6 +17,7 @@ export type TransactionListItem = {
   walletId: string;
   walletName: string;
   transferWalletName: string | null;
+  tags: string[];
 };
 
 export type TransactionFilters = {
@@ -28,6 +29,8 @@ export type TransactionFilters = {
   endDate?: Date;
   minAmount?: number;
   maxAmount?: number;
+  /** Nama tag (persis, tanpa peduli huruf besar/kecil). */
+  tag?: string;
   page?: number;
   pageSize?: number;
 };
@@ -54,6 +57,13 @@ function buildWhere(userId: string, filters: TransactionFilters) {
     ...(filters.type ? { type: filters.type } : {}),
     ...(filters.categoryId ? { categoryId: filters.categoryId } : {}),
     ...(filters.walletId ? { walletId: filters.walletId } : {}),
+    ...(filters.tag
+      ? {
+          tags: {
+            some: { tag: { name: { equals: filters.tag, mode: 'insensitive' as const } } },
+          },
+        }
+      : {}),
     ...amountRange,
     ...(filters.startDate || filters.endDate
       ? {
@@ -73,6 +83,13 @@ function buildWhere(userId: string, filters: TransactionFilters) {
             {
               transferWallet: {
                 name: { contains: filters.search, mode: 'insensitive' as const },
+              },
+            },
+            {
+              tags: {
+                some: {
+                  tag: { name: { contains: filters.search, mode: 'insensitive' as const } },
+                },
               },
             },
           ],
@@ -103,6 +120,7 @@ export async function listTransactions(
         category: { select: { id: true, name: true, color: true, icon: true } },
         wallet: { select: { id: true, name: true } },
         transferWallet: { select: { name: true } },
+        tags: { select: { tag: { select: { name: true } } }, orderBy: { tag: { name: 'asc' } } },
       },
     }),
     db.transaction.count({ where }),
@@ -122,6 +140,7 @@ export async function listTransactions(
     walletId: t.wallet.id,
     walletName: t.wallet.name,
     transferWalletName: t.transferWallet?.name ?? null,
+    tags: t.tags.map((tt) => tt.tag.name),
   }));
 
   return { items, total, page, pageSize };
@@ -131,7 +150,11 @@ export async function listTransactions(
 export async function getTransaction(userId: string, id: string) {
   const t = await db.transaction.findFirst({
     where: { id, userId, deletedAt: null },
-    include: { category: true, wallet: true },
+    include: {
+      category: true,
+      wallet: true,
+      tags: { select: { tag: { select: { name: true } } }, orderBy: { tag: { name: 'asc' } } },
+    },
   });
 
   if (!t) return null;
@@ -146,6 +169,7 @@ export async function getTransaction(userId: string, id: string) {
     categoryId: t.categoryId,
     walletId: t.walletId,
     transferWalletId: t.transferWalletId,
+    tags: t.tags.map((tt) => tt.tag.name),
   };
 }
 
@@ -196,6 +220,7 @@ export type TransactionExportRow = {
   transferWalletName: string;
   amount: number;
   note: string;
+  tags: string;
 };
 
 /**
@@ -213,6 +238,7 @@ export async function listTransactionsForExport(
       category: { select: { name: true } },
       wallet: { select: { name: true } },
       transferWallet: { select: { name: true } },
+      tags: { select: { tag: { select: { name: true } } }, orderBy: { tag: { name: 'asc' } } },
     },
   });
 
@@ -225,6 +251,7 @@ export async function listTransactionsForExport(
     transferWalletName: t.transferWallet?.name ?? '',
     amount: Number(t.amount),
     note: t.note ?? '',
+    tags: t.tags.map((tt) => tt.tag.name).join(' '),
   }));
 }
 
@@ -237,6 +264,7 @@ export type PaletteTransaction = {
   occurredOn: string;
   categoryName: string | null;
   walletName: string;
+  tags: string[];
 };
 
 function toPaletteTransaction(t: {
@@ -247,6 +275,7 @@ function toPaletteTransaction(t: {
   occurredOn: Date;
   category: { name: string } | null;
   wallet: { name: string };
+  tags?: { tag: { name: string } }[];
 }): PaletteTransaction {
   return {
     id: t.id,
@@ -256,8 +285,15 @@ function toPaletteTransaction(t: {
     occurredOn: toDateString(t.occurredOn),
     categoryName: t.category?.name ?? null,
     walletName: t.wallet.name,
+    tags: (t.tags ?? []).map((tt) => tt.tag.name),
   };
 }
+
+const paletteInclude = {
+  category: { select: { name: true } },
+  wallet: { select: { name: true } },
+  tags: { select: { tag: { select: { name: true } } }, orderBy: { tag: { name: 'asc' } } },
+} as const;
 
 /** Transaksi terbaru untuk tampilan awal command palette. */
 export async function listRecentTransactionsForPalette(
@@ -268,10 +304,7 @@ export async function listRecentTransactionsForPalette(
     where: { userId, deletedAt: null },
     orderBy: [{ occurredOn: 'desc' }, { createdAt: 'desc' }],
     take: limit,
-    include: {
-      category: { select: { name: true } },
-      wallet: { select: { name: true } },
-    },
+    include: paletteInclude,
   });
 
   return rows.map(toPaletteTransaction);
@@ -300,10 +333,7 @@ export async function searchTransactionsForPalette(
     }),
     orderBy: [{ occurredOn: 'desc' }, { createdAt: 'desc' }],
     take: limit,
-    include: {
-      category: { select: { name: true } },
-      wallet: { select: { name: true } },
-    },
+    include: paletteInclude,
   });
 
   return rows.map(toPaletteTransaction);

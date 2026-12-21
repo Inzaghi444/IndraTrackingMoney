@@ -6,6 +6,7 @@ import { requireUser } from '@/lib/session';
 import { getTransaction } from '@/server/queries/transactions';
 import { listCategoriesFlat } from '@/server/queries/categories';
 import { getFilterOptions } from '@/server/queries/transactions';
+import { listTagNames } from '@/server/queries/tags';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,10 +23,11 @@ export default async function EditTransactionPage({
   const user = await requireUser();
   const { id } = await params;
 
-  const [transaction, categories, options] = await Promise.all([
+  const [transaction, categories, options, tagSuggestions] = await Promise.all([
     getTransaction(user.id, id),
     listCategoriesFlat(user.id),
     getFilterOptions(user.id),
+    listTagNames(user.id),
   ]);
 
   if (!transaction) notFound();
@@ -58,6 +60,7 @@ export default async function EditTransactionPage({
             mode="edit"
             categories={categories}
             wallets={options.wallets}
+            tagSuggestions={tagSuggestions}
             initial={{
               id: transaction.id,
               type: transaction.type,
@@ -68,6 +71,7 @@ export default async function EditTransactionPage({
               occurredOn: transaction.occurredOn,
               description: transaction.description,
               note: transaction.note ?? '',
+              tags: transaction.tags,
             }}
           />
         </CardContent>

@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { useCallback, useEffect, useState, useTransition } from 'react';
-import { Search, X, SlidersHorizontal, CircleX } from 'lucide-react';
+import { Search, X, SlidersHorizontal, CircleX, Hash } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -27,9 +27,11 @@ const PRESETS = [
 export function TransactionFilters({
   categories,
   wallets,
+  tags = [],
 }: {
   categories: { id: string; name: string; type: string; parentName?: string | null }[];
   wallets: { id: string; name: string }[];
+  tags?: string[];
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -75,6 +77,7 @@ export function TransactionFilters({
   const activeType = searchParams.get('type');
   const activeCategory = searchParams.get('category');
   const activeWallet = searchParams.get('wallet');
+  const activeTag = searchParams.get('tag');
   const activePreset = searchParams.get('preset') ?? 'this-month';
   const activeQuery = urlQuery;
 
@@ -103,6 +106,7 @@ export function TransactionFilters({
     !!activeType ||
     !!activeCategory ||
     !!activeWallet ||
+    !!activeTag ||
     activePreset !== 'this-month';
 
   function resetAll() {
@@ -223,6 +227,26 @@ export function TransactionFilters({
               {wallets.map((w) => (
                 <SelectItem key={w.id} value={w.id}>
                   {w.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+
+        {tags.length > 0 && (
+          <Select
+            value={activeTag ?? 'all'}
+            onValueChange={(v) => setParam('tag', v === 'all' ? null : v)}
+          >
+            <SelectTrigger size="sm" className="w-auto min-w-[110px]">
+              <Hash className="size-3.5 opacity-60" strokeWidth={1.75} />
+              <SelectValue placeholder="Tag" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Semua tag</SelectItem>
+              {tags.map((t) => (
+                <SelectItem key={t} value={t}>
+                  {t}
                 </SelectItem>
               ))}
             </SelectContent>

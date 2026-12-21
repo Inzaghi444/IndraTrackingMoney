@@ -26,10 +26,12 @@ export function QuickAdd({
   categories,
   wallets,
   defaultWalletId,
+  tagSuggestions = [],
 }: {
   categories: CategoryOption[];
   wallets: { id: string; name: string }[];
   defaultWalletId?: string;
+  tagSuggestions?: string[];
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -76,6 +78,7 @@ export function QuickAdd({
             wallets={wallets}
             defaultWalletId={defaultWalletId}
             initialType={initialType}
+            tagSuggestions={tagSuggestions}
             onSuccess={() => handleOpenChange(false)}
           />
         </DialogContent>

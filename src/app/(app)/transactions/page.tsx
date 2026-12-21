@@ -5,6 +5,7 @@ import { Download, Receipt } from 'lucide-react';
 import { requireUser } from '@/lib/session';
 import { listTransactions, getFilterOptions, getFilteredTotals } from '@/server/queries/transactions';
 import { listCategoriesFlat } from '@/server/queries/categories';
+import { listTagNames } from '@/server/queries/tags';
 import { getDefaultWallet } from '@/server/queries/wallets';
 import { getPresetRange, type DatePreset } from '@/lib/dates';
 import { parseSearch } from '@/lib/search';
@@ -48,18 +49,20 @@ export default async function TransactionsPage({
         : undefined,
     categoryId: typeof params.category === 'string' ? params.category : undefined,
     walletId: typeof params.wallet === 'string' ? params.wallet : undefined,
+    tag: typeof params.tag === 'string' && params.tag ? params.tag : undefined,
     startDate: range.start,
     endDate: range.end,
     page,
     pageSize: 30,
   };
 
-  const [data, totals, options, categories, defaultWallet] = await Promise.all([
+  const [data, totals, options, categories, defaultWallet, tagNames] = await Promise.all([
     listTransactions(user.id, filters),
     getFilteredTotals(user.id, filters),
     getFilterOptions(user.id),
     listCategoriesFlat(user.id),
     getDefaultWallet(user.id),
+    listTagNames(user.id),
   ]);
 
   const totalPages = Math.max(Math.ceil(data.total / data.pageSize), 1);
@@ -86,6 +89,7 @@ export default async function TransactionsPage({
             categories={categories}
             wallets={options.wallets}
             defaultWalletId={defaultWallet?.id}
+            tagSuggestions={tagNames}
           />
         </div>
       </div>
@@ -107,19 +111,23 @@ export default async function TransactionsPage({
       </Card>
 
       <Suspense fallback={<Skeleton className="h-24 w-full" />}>
-        <TransactionFilters categories={categories} wallets={options.wallets} />
+        <TransactionFilters
+          categories={categories}
+          wallets={options.wallets}
+          tags={tagNames}
+        />
       </Suspense>
 
       {data.items.length === 0 ? (
         <EmptyState
           icon={<Receipt className="size-5" />}
           title={
-            filters.search || filters.categoryId || filters.type
+            filters.search || filters.categoryId || filters.type || filters.tag
               ? 'Tidak ada transaksi yang cocok'
               : 'Belum ada transaksi di periode ini'
           }
           description={
-            filters.search || filters.categoryId || filters.type
+            filters.search || filters.categoryId || filters.type || filters.tag
               ? 'Coba ubah kata kunci atau hapus beberapa filter.'
               : 'Mulai catat pengeluaran pertamamu — hanya butuh beberapa detik.'
           }
@@ -128,6 +136,7 @@ export default async function TransactionsPage({
               categories={categories}
               wallets={options.wallets}
               defaultWalletId={defaultWallet?.id}
+              tagSuggestions={tagNames}
             />
           }
         />
@@ -188,7 +197,7 @@ function buildPageHref(
 
 /** Ekspor memakai filter yang sedang aktif, bukan hanya halaman ini. */
 function buildExportHref(params: Record<string, string | string[] | undefined>): string {
-  const allowed = ['preset', 'q', 'type', 'category', 'wallet'];
+  const allowed = ['preset', 'q', 'type', 'category', 'wallet', 'tag'];
   const qs = new URLSearchParams();
   for (const key of allowed) {
     const value = params[key];

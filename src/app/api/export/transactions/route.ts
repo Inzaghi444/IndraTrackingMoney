@@ -42,12 +42,13 @@ export async function GET(request: Request) {
     type,
     categoryId: params.get('category') ?? undefined,
     walletId: params.get('wallet') ?? undefined,
+    tag: params.get('tag') ?? undefined,
     startDate: range.start,
     endDate: range.end,
   });
 
   const csv = toCsv(
-    ['Tanggal', 'Tipe', 'Deskripsi', 'Kategori', 'Dompet', 'Dompet Tujuan', 'Jumlah', 'Catatan'],
+    ['Tanggal', 'Tipe', 'Deskripsi', 'Kategori', 'Dompet', 'Dompet Tujuan', 'Jumlah', 'Catatan', 'Tag'],
     rows.map((r) => [
       r.occurredOn,
       TYPE_LABEL[r.type] ?? r.type,
@@ -57,6 +58,7 @@ export async function GET(request: Request) {
       r.transferWalletName,
       r.amount,
       r.note,
+      r.tags,
     ]),
   );
 

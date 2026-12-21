@@ -10,6 +10,7 @@ import {
   Settings,
   Wallet,
   Repeat,
+  Hash,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PrefetchLink } from '@/components/layout/prefetch-link';
@@ -22,6 +23,7 @@ export const NAV_ITEMS = [
   { href: '/budgets', label: 'Anggaran', icon: Target },
   { href: '/recurring', label: 'Berulang', icon: Repeat },
   { href: '/categories', label: 'Kategori', icon: Tags },
+  { href: '/tags', label: 'Tag', icon: Hash },
 ] as const;
 
 export function Sidebar() {

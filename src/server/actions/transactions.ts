@@ -12,6 +12,7 @@ import {
 } from '@/lib/validators/transaction';
 import { fromDateString } from '@/lib/dates';
 import { actionError, type ActionResult } from '@/lib/action-result';
+import { syncTransactionTags } from '@/server/queries/tags';
 
 function fail(error: string, fieldErrors?: Record<string, string[]>): ActionResult<never> {
   return actionError(error, fieldErrors);
@@ -97,6 +98,10 @@ export async function createTransaction(
     select: { id: true },
   });
 
+  if (data.tags && data.tags.length > 0) {
+    await syncTransactionTags(user.id, created.id, data.tags);
+  }
+
   revalidateFinance();
   return { ok: true, data: { id: created.id } };
 }
@@ -139,6 +144,10 @@ export async function updateTransaction(input: unknown): Promise<ActionResult> {
       note: data.note,
     },
   });
+
+  if (data.tags !== undefined) {
+    await syncTransactionTags(user.id, data.id, data.tags);
+  }
 
   revalidateFinance();
   return { ok: true, data: undefined };

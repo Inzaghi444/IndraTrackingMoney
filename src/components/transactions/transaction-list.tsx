@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { Trash2, Loader2 } from 'lucide-react';
+import { Trash2, Loader2, Hash } from 'lucide-react';
 
 import { CategoryIcon } from '@/components/shared/category-icon';
 import { MoneyAmount } from '@/components/shared/money-amount';
@@ -82,7 +82,7 @@ export function TransactionList({ items }: { items: TransactionListItem[] }) {
             <ul className="overflow-hidden rounded-lg border border-border bg-card">
               {group.items.map((t, idx) => (
                 <li key={t.id} className={idx > 0 ? 'border-t border-border' : undefined}>
-                  <div className="group flex h-14 items-center gap-3 px-3.5 transition-colors hover:bg-secondary/50">
+                  <div className="group flex min-h-14 items-center gap-3 px-3.5 py-2 transition-colors hover:bg-secondary/50">
                     <Link
                       href={`/transactions/${t.id}/edit`}
                       className="flex min-w-0 flex-1 items-center gap-3"
@@ -95,6 +95,19 @@ export function TransactionList({ items }: { items: TransactionListItem[] }) {
                             ? `${t.walletName} → ${t.transferWalletName ?? '—'}`
                             : `${t.categoryName} · ${t.walletName}`}
                         </p>
+                        {t.tags.length > 0 && (
+                          <span className="mt-1 flex flex-wrap items-center gap-1">
+                            {t.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="inline-flex items-center gap-0.5 rounded bg-secondary px-1.5 py-0.5 text-[10px] text-muted-foreground"
+                              >
+                                <Hash className="size-2.5" strokeWidth={2} />
+                                {tag}
+                              </span>
+                            ))}
+                          </span>
+                        )}
                       </div>
                       <MoneyAmount
                         value={t.amount}

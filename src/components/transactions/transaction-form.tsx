@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/select';
 import { MoneyInput } from '@/components/shared/money-input';
 import { CategoryPicker, type CategoryOption } from '@/components/shared/category-picker';
+import { TagInput } from '@/components/shared/tag-input';
 import { createTransactionSchema } from '@/lib/validators/transaction';
 import { createTransaction, updateTransaction } from '@/server/actions/transactions';
 import { toDateString, nowInAppTz } from '@/lib/dates';
@@ -33,6 +34,7 @@ type FormValues = {
   occurredOn: string;
   description: string;
   note?: string;
+  tags: string[];
 };
 
 /**
@@ -50,6 +52,8 @@ export type TransactionFormProps = {
   /** Tipe awal saat form dibuka dari tautan, mis. transfer antar dompet. */
   initialType?: FormValues['type'];
   initial?: Partial<FormValues> & { id?: string };
+  /** Nama tag yang sudah pernah dipakai untuk autocomplete. */
+  tagSuggestions?: string[];
   onSuccess?: () => void;
 };
 
@@ -60,6 +64,7 @@ export function TransactionForm({
   defaultWalletId,
   initialType,
   initial,
+  tagSuggestions = [],
   onSuccess,
 }: TransactionFormProps) {
   const router = useRouter();
@@ -85,6 +90,7 @@ export function TransactionForm({
       occurredOn: initial?.occurredOn ?? toDateString(nowInAppTz()),
       description: initial?.description ?? '',
       note: initial?.note ?? '',
+      tags: initial?.tags ?? [],
     },
   });
 
@@ -138,6 +144,7 @@ export function TransactionForm({
         setValue('amount', '');
         setValue('description', '');
         setValue('note', '');
+        setValue('tags', []);
       }
 
       router.refresh();
@@ -310,6 +317,27 @@ export function TransactionForm({
         {errors.note && (
           <p className="text-xs text-destructive">{errors.note.message}</p>
         )}
+      </div>
+
+      {/* Tag */}
+      <div className="space-y-1.5">
+        <Label htmlFor="tags">
+          Tag <span className="font-normal text-muted-foreground">(opsional)</span>
+        </Label>
+        <Controller
+          control={control}
+          name="tags"
+          render={({ field }) => (
+            <TagInput
+              id="tags"
+              value={field.value ?? []}
+              onChange={field.onChange}
+              suggestions={tagSuggestions}
+              invalid={!!errors.tags}
+            />
+          )}
+        />
+        {errors.tags && <p className="text-xs text-destructive">{errors.tags.message}</p>}
       </div>
 
       <Button type="submit" size="lg" className="w-full" disabled={pending}>

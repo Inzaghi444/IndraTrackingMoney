@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useTransition } from 'react';
-import { LogOut, Moon, Sun, User, Wallet, Search } from 'lucide-react';
+import { LogOut, Moon, Sun, User, Wallet, Search, Hash } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { toast } from 'sonner';
 
@@ -110,6 +110,15 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
                 >
                   <Wallet className="size-4" strokeWidth={1.75} />
                   Dompet
+                </PrefetchLink>
+                <PrefetchLink
+                  href="/tags"
+                  eager={false}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                >
+                  <Hash className="size-4" strokeWidth={1.75} />
+                  Tag
                 </PrefetchLink>
                 <PrefetchLink
                   href="/settings"
