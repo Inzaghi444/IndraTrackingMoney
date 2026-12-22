@@ -72,7 +72,7 @@ export function ResetPasswordForm({
         <div className="mb-4 text-destructive">
           <ShieldAlert className="size-5" strokeWidth={1.75} />
         </div>
-        <h2 className="text-2xl font-medium">Tautan tidak valid</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Tautan tidak valid</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
           Tautan reset sudah kedaluwarsa atau pernah dipakai. Minta tautan baru untuk melanjutkan.
         </p>
@@ -89,7 +89,7 @@ export function ResetPasswordForm({
   return (
     <div>
       <div className="mb-7">
-        <h2 className="text-2xl font-medium">Buat password baru</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Buat password baru</h2>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Gunakan minimal 8 karakter. Setelah tersimpan, kamu bisa langsung masuk.
         </p>

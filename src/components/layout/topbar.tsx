@@ -43,10 +43,10 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
     <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-border bg-background/90 px-4 backdrop-blur-sm sm:px-6">
       {/* Mobile: brand */}
       <PrefetchLink href="/dashboard" className="flex items-center gap-2 lg:hidden">
-        <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-          <Wallet className="size-4" />
+        <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <Wallet className="size-4" strokeWidth={2} />
         </span>
-        <span className="text-sm font-medium">IndraTrackingMoney</span>
+        <span className="text-sm font-semibold">IndraTrackingMoney</span>
       </PrefetchLink>
 
       {/* Desktop: tanggal buku kas */}
@@ -59,7 +59,7 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
             new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }),
           );
         }}
-        className="hidden items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:flex"
+        className="hidden items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:flex"
         aria-label="Cari transaksi atau perintah"
       >
         <Search className="size-3.5" strokeWidth={1.75} />
@@ -76,14 +76,14 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
           onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
           aria-label="Ganti tema"
         >
-          <Sun className="size-4 dark:hidden" strokeWidth={1.75} />
-          <Moon className="hidden size-4 dark:block" strokeWidth={1.75} />
+          <Sun className="size-4 dark:block" strokeWidth={1.75} />
+          <Moon className="dark:hidden size-4" strokeWidth={1.75} />
         </Button>
 
         <div className="relative">
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex size-8 items-center justify-center rounded-full border border-border bg-card text-xs font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="flex size-8 items-center justify-center rounded-full border border-border bg-card text-xs font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label="Menu akun"
             aria-expanded={menuOpen}
           >
@@ -97,7 +97,7 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
                 onClick={() => setMenuOpen(false)}
                 aria-hidden
               />
-              <div className="absolute right-0 top-11 z-40 w-56 animate-slide-up rounded-lg border border-border bg-popover p-1.5 shadow-[0_16px_40px_-24px_rgba(20,19,15,0.5)]">
+              <div className="absolute right-0 top-11 z-40 w-56 animate-slide-up rounded-xl border border-border bg-popover p-1.5 shadow-[0_24px_64px_-32px_rgba(0,0,0,0.7)]">
                 <div className="border-b border-border px-2.5 py-2">
                   <p className="truncate text-sm font-medium">{user.name}</p>
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>

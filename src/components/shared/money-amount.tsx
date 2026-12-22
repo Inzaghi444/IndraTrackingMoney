@@ -22,8 +22,9 @@ export function MoneyAmount({
   return (
     <span
       className={cn(
-        'tabular font-medium',
+        'tabular font-semibold',
         type === 'income' && 'text-income',
+        type === 'expense' && 'text-expense',
         className,
       )}
     >

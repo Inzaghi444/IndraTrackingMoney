@@ -28,7 +28,7 @@ export function TopCategories({ slices }: { slices: CategorySlice[] }) {
               {formatPercent(s.percent)}
             </span>
           </div>
-          <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-muted">
+          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-secondary">
             <div
               className="h-full rounded-full bg-primary"
               style={{ width: `${max > 0 ? Math.max((s.total / max) * 100, 2) : 0}%` }}

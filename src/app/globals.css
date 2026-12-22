@@ -49,96 +49,95 @@
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Design token IndraTrackingMoney — buku kas
-   Ramp netral hangat (kertas), satu tinta hijau sebagai aksen.
-   - primary   → tinta hijau, aksi utama & pilihan
-   - income    → hijau tinta, HANYA pemasukan
-   - expense   → merah tinta, HANYA pengeluaran
-   - warning   → amber tinta, peringatan anggaran
-   - chart     → satu aksen + anak tangga grafit
+   Design token IndraTrackingMoney — Dark Fintech (lihat DESIGN.md)
+   Permukaan gelap teal-charcoal, satu aksen lime-chartreuse.
+   - primary   → lime, aksi utama, pill aktif, badge delta
+   - income    → emerald, HANYA pemasukan
+   - expense   → merah lembut, HANYA pengeluaran
+   - chart     → biru & emerald untuk bar multi-warna
    ───────────────────────────────────────────────────────────── */
 
 :root {
-  /* Finora: kartu 20px (rounded-xl), permukaan dalam 16px (rounded-lg) */
+  /* Dark Fintech: kartu 20px (rounded-xl), permukaan dalam 16px (rounded-lg) */
   --radius: 1rem;
 
-  /* Finora Warm Fintech — lihat DESIGN.md */
-  --background: #ece5d8;
-  --foreground: #161a17;
-  --card: #faf8f4;
-  --card-foreground: #161a17;
-  --popover: #faf8f4;
-  --popover-foreground: #161a17;
+  /* Dark Fintech — lihat DESIGN.md */
+  --background: #0b1211;
+  --foreground: #f3f6f4;
+  --card: #151e1d;
+  --card-foreground: #f3f6f4;
+  --popover: #1e2a29;
+  --popover-foreground: #f3f6f4;
 
-  --primary: #143d2b;
-  --primary-foreground: #faf8f4;
-  --secondary: #f2ece1;
-  --secondary-foreground: #161a17;
-  --muted: #f2ece1;
-  --muted-foreground: #5c635d;
-  --accent: #f6e6b8;
-  --accent-foreground: #143d2b;
+  --primary: #c8f03a;
+  --primary-foreground: #0b1211;
+  --secondary: #1e2a29;
+  --secondary-foreground: #f3f6f4;
+  --muted: #1e2a29;
+  --muted-foreground: #8b9a97;
+  --accent: #1e2a29;
+  --accent-foreground: #c8f03a;
 
-  --destructive: #b83a2d;
-  --destructive-foreground: #fbf4f1;
+  --destructive: #f87171;
+  --destructive-foreground: #0b1211;
 
-  --border: #e2dccf;
-  --input: #d9d3c5;
-  --ring: #143d2b;
+  --border: rgba(243, 246, 244, 0.1);
+  --input: rgba(243, 246, 244, 0.16);
+  --ring: #c8f03a;
 
   /* semantik finansial */
-  --income: #1e7a4b;
-  --income-soft: #e3ebe2;
-  --expense: #b83a2d;
-  --expense-soft: #f2e2dd;
-  --warning: #8a5f1c;
-  --warning-soft: #f6e6b8;
+  --income: #34d399;
+  --income-soft: #10261f;
+  --expense: #f87171;
+  --expense-soft: #2a1716;
+  --warning: #c8f03a;
+  --warning-soft: #24301a;
 
-  /* chart: amber sebagai aksen puncak, sisanya anak tangga grafit */
-  --chart-1: #e6a832;
-  --chart-2: #143d2b;
-  --chart-3: #5c635d;
-  --chart-4: #a49d8c;
-  --chart-5: #d9d3c5;
+  /* chart: biru & emerald sebagai aksen, lime untuk sorotan */
+  --chart-1: #3b82f6;
+  --chart-2: #22c55e;
+  --chart-3: #c8f03a;
+  --chart-4: #8b9a97;
+  --chart-5: #3a4a48;
 }
 
-.dark {
-  --background: #131712;
-  --foreground: #efebe1;
-  --card: #1b221d;
-  --card-foreground: #efebe1;
-  --popover: #1e2620;
-  --popover-foreground: #efebe1;
+/* Tema terang opsional — versi redup dari palet yang sama */
+.light {
+  --background: #f3f6f4;
+  --foreground: #0b1211;
+  --card: #ffffff;
+  --card-foreground: #0b1211;
+  --popover: #ffffff;
+  --popover-foreground: #0b1211;
 
-  /* di tema gelap tombol utama memakai amber Finora */
-  --primary: #e6a832;
-  --primary-foreground: #143d2b;
-  --secondary: #243029;
-  --secondary-foreground: #efebe1;
-  --muted: #202a24;
-  --muted-foreground: #a3ada5;
-  --accent: #2c3a31;
-  --accent-foreground: #f6e6b8;
+  --primary: #0b1211;
+  --primary-foreground: #c8f03a;
+  --secondary: #e6ebe9;
+  --secondary-foreground: #0b1211;
+  --muted: #e6ebe9;
+  --muted-foreground: #4d5a58;
+  --accent: #eef7cf;
+  --accent-foreground: #0b1211;
 
-  --destructive: #e08c7c;
-  --destructive-foreground: #2a0f0a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
 
-  --border: #2c3831;
-  --input: #37453c;
-  --ring: #e6a832;
+  --border: rgba(11, 18, 17, 0.12);
+  --input: rgba(11, 18, 17, 0.18);
+  --ring: #0b1211;
 
-  --income: #7fc0a3;
-  --income-soft: #1c2e25;
-  --expense: #e38f7e;
-  --expense-soft: #33201c;
-  --warning: #e6a832;
-  --warning-soft: #332a17;
+  --income: #047857;
+  --income-soft: #d6f5e7;
+  --expense: #b91c1c;
+  --expense-soft: #fbe3e3;
+  --warning: #4d7c0f;
+  --warning-soft: #eef7cf;
 
-  --chart-1: #e6a832;
-  --chart-2: #8fc4b7;
-  --chart-3: #b3ab9c;
-  --chart-4: #6f7a72;
-  --chart-5: #3c4a41;
+  --chart-1: #3b82f6;
+  --chart-2: #16a34a;
+  --chart-3: #65a30d;
+  --chart-4: #64748b;
+  --chart-5: #cbd5e1;
 }
 
 @theme inline {

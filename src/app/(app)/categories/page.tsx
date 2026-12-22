@@ -22,7 +22,7 @@ export default async function CategoriesPage() {
     <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl font-medium">Kategori</h1>
+          <h1 className="text-lg font-semibold sm:text-xl">Kategori</h1>
           <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
             Kelompok transaksi untuk laporan
           </p>

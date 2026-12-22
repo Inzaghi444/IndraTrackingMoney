@@ -60,7 +60,7 @@ export function CategoryIcon({
   return (
     <span
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-md border border-border bg-card text-muted-foreground',
+        'flex shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground',
         box,
         className,
       )}

@@ -18,7 +18,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        'fixed inset-0 z-50 bg-[#14130f]/45 dark:bg-black/60',
+        'fixed inset-0 z-50 bg-black/70',
         className,
       )}
       {...props}
@@ -38,7 +38,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'bg-card fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border p-5 shadow-[0_16px_48px_-24px_rgba(20,19,15,0.45)]',
+          'bg-card fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border p-5 shadow-[0_24px_64px_-32px_rgba(0,0,0,0.7)]',
           'max-h-[90vh] overflow-y-auto scrollbar-thin',
           className,
         )}
@@ -75,7 +75,7 @@ function DialogTitle({
 }: React.ComponentProps<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn('text-base font-medium', className)}
+      className={cn('text-base font-semibold', className)}
       {...props}
     />
   );

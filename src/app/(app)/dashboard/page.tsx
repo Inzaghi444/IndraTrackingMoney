@@ -18,6 +18,8 @@ import type { DashboardWidgetId } from '@/lib/dashboard-layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { KpiCard } from '@/components/dashboard/kpi-card';
+import { BalanceHero } from '@/components/dashboard/balance-hero';
+import { QuickActions } from '@/components/dashboard/quick-actions';
 import { DeltaBadge } from '@/components/shared/delta-badge';
 import { CashflowChart } from '@/components/dashboard/cashflow-chart';
 import { CategoryBreakdown } from '@/components/dashboard/category-breakdown';
@@ -36,7 +38,7 @@ export default async function DashboardPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-medium">Dashboard</h1>
+          <h1 className="text-lg font-semibold sm:text-xl">Dashboard</h1>
           <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
             Buku kas {formatPeriodLabel('monthly')}
           </p>
@@ -205,6 +207,14 @@ async function DashboardContent({
 
   return (
     <>
+      {/* Hero saldo + aksi cepat selalu tampil di puncak dashboard */}
+      <BalanceHero
+        balance={summary.balance}
+        delta={summary.incomeDelta}
+        periodLabel={formatPeriodLabel('monthly')}
+      />
+      <QuickActions />
+
       {rows.map((row) => {
         if (row.length === 1 && WIDE.has(row[0])) {
           return renderWidget(row[0]);

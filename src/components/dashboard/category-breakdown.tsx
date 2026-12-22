@@ -26,7 +26,7 @@ export function CategoryBreakdown({ slices }: { slices: CategorySlice[] }) {
     <div>
       <div className="flex items-baseline justify-between gap-2 border-b border-border pb-2.5">
         <span className="text-[11px] text-muted-foreground">Total</span>
-        <span className="tabular text-sm font-medium">{formatRupiah(total)}</span>
+        <span className="tabular text-sm font-semibold">{formatRupiah(total)}</span>
       </div>
 
       <ul className="mt-3 space-y-3">
@@ -39,7 +39,7 @@ export function CategoryBreakdown({ slices }: { slices: CategorySlice[] }) {
               </span>
             </div>
             <div className="mt-1.5 flex items-center gap-2">
-              <div className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
+              <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-secondary">
                 <div
                   className="h-full rounded-full bg-primary"
                   style={{ width: `${max > 0 ? Math.max((s.total / max) * 100, 2) : 0}%` }}

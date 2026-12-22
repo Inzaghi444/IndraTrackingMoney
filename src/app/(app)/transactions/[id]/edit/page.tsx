@@ -11,6 +11,7 @@ import { listTagNames } from '@/server/queries/tags';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { TransactionForm } from '@/components/transactions/transaction-form';
+import { TransactionSummary } from '@/components/transactions/transaction-summary';
 import { DeleteTransactionButton } from '@/components/transactions/delete-transaction-button';
 
 export const metadata = { title: 'Edit transaksi' };
@@ -48,11 +49,18 @@ export default async function EditTransactionPage({
       </div>
 
       <div>
-        <h1 className="text-xl font-medium">Edit transaksi</h1>
+        <h1 className="text-lg font-semibold sm:text-xl">Edit transaksi</h1>
         <p className="text-xs text-muted-foreground">
           Perubahan langsung memengaruhi saldo dan laporan
         </p>
       </div>
+
+      <TransactionSummary
+        type={transaction.type}
+        amount={transaction.amount}
+        description={transaction.description}
+        occurredOn={transaction.occurredOn}
+      />
 
       <Card>
         <CardContent className="pt-5">

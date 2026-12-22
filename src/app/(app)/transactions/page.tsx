@@ -72,7 +72,7 @@ export default async function TransactionsPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-medium">Transaksi</h1>
+          <h1 className="text-lg font-semibold sm:text-xl">Transaksi</h1>
           <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
             {data.total} transaksi
           </p>
@@ -98,13 +98,13 @@ export default async function TransactionsPage({
       <Card className="grid grid-cols-2 gap-px overflow-hidden bg-border">
         <div className="bg-card px-4 py-3 sm:px-5">
           <p className="text-[11px] text-muted-foreground">Pemasukan</p>
-          <p className="tabular mt-1 text-sm font-medium text-income">
+          <p className="tabular mt-1 text-base font-semibold text-income">
             {formatRupiah(totals.income)}
           </p>
         </div>
         <div className="bg-card px-4 py-3 sm:px-5">
           <p className="text-[11px] text-muted-foreground">Pengeluaran</p>
-          <p className="tabular mt-1 text-sm font-medium text-expense">
+          <p className="tabular mt-1 text-base font-semibold text-expense">
             {formatRupiah(totals.expense)}
           </p>
         </div>

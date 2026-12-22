@@ -32,12 +32,16 @@ export function DeltaBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-baseline gap-1 text-[11px]',
-        isFlat ? 'text-muted-foreground' : good ? 'text-income' : 'text-expense',
+        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px]',
+        isFlat
+          ? 'bg-secondary text-muted-foreground'
+          : good
+            ? 'bg-income/15 text-income'
+            : 'bg-expense/15 text-expense',
         className,
       )}
     >
-      <span className="tabular">
+      <span className="tabular font-semibold">
         {isFlat ? 'sama' : `${isUp ? '+' : '−'}${formatPercent(Math.abs(rounded), 1)}`}
       </span>
       <span className="text-muted-foreground">vs periode lalu</span>

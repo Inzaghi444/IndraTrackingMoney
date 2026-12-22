@@ -56,7 +56,7 @@ export default function RegisterPage() {
   return (
     <div>
       <div className="mb-7">
-        <h2 className="text-2xl font-medium">Buat akun</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Buat akun</h2>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Sudah punya akun?{' '}
           <Link

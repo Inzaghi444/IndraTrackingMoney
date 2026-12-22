@@ -53,7 +53,7 @@ export default function LoginPage() {
   return (
     <div>
       <div className="mb-7">
-        <h2 className="text-2xl font-medium">Masuk ke IndraTrackingMoney</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Masuk ke IndraTrackingMoney</h2>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Belum punya akun?{' '}
           <Link

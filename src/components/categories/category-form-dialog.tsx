@@ -47,16 +47,16 @@ const ICON_CHOICES = [
 
 /** Palet pigmen redup — dipakai sebagai titik kecil, bukan isian besar. */
 const COLOR_CHOICES = [
-  '#143d2b',
-  '#33556b',
-  '#4a4458',
-  '#7a3b45',
-  '#b83a2d',
-  '#a35b2a',
-  '#c08a1e',
-  '#4f6b3a',
-  '#5c635d',
-  '#a49d8c',
+  '#c8f03a',
+  '#34d399',
+  '#22c55e',
+  '#3b82f6',
+  '#8b9a97',
+  '#f87171',
+  '#f59e0b',
+  '#a78bfa',
+  '#38bdf8',
+  '#f3f6f4',
 ];
 
 type FormValues = {

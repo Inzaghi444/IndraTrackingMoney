@@ -88,39 +88,44 @@ export function WalletCard({ wallet }: { wallet: WalletCardData }) {
   }
 
   return (
-    <Card className="relative gap-0 overflow-hidden p-4 pl-5">
-      {/* Tab warna dompet: satu-satunya tempat warna pilihan pengguna muncul */}
+    <Card className="relative gap-0 overflow-hidden p-4">
+      {/* Pita warna dompet: satu-satunya tempat warna pilihan pengguna muncul */}
       <span
-        className="absolute inset-y-0 left-0 w-1"
+        className="absolute inset-x-0 top-0 h-1"
         style={{ backgroundColor: wallet.color }}
         aria-hidden
       />
 
       <div className="flex min-w-0 items-start gap-3">
-        <WalletIcon icon={wallet.icon} />
+        <WalletIcon icon={wallet.icon} className="text-foreground" />
         <div className="min-w-0 flex-1">
-          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span className="truncate text-sm font-medium">{wallet.name}</span>
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="truncate text-sm font-semibold">{wallet.name}</span>
             {wallet.isDefault && !wallet.isArchived && (
-              <span className="text-[11px] text-muted-foreground">utama</span>
+              <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold text-primary-foreground">
+                Utama
+              </span>
             )}
             {wallet.isArchived && (
-              <span className="text-[11px] text-muted-foreground">diarsipkan</span>
+              <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                Diarsipkan
+              </span>
             )}
           </div>
           <p className="mt-0.5 text-[11px] text-muted-foreground">
             {TYPE_LABELS[wallet.type] ?? wallet.type}
           </p>
         </div>
-        <p
-          className={cn(
-            'tabular shrink-0 text-right text-sm font-medium',
-            wallet.balance < 0 && 'text-expense',
-          )}
-        >
-          {formatRupiah(wallet.balance)}
-        </p>
       </div>
+
+      <p
+        className={cn(
+          'tabular mt-3 text-[clamp(1.25rem,5vw,1.5rem)] leading-tight font-semibold tracking-[-0.01em]',
+          wallet.balance < 0 && 'text-expense',
+        )}
+      >
+        {formatRupiah(wallet.balance)}
+      </p>
 
       <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-2">
         <span className="tabular text-[11px] text-muted-foreground">

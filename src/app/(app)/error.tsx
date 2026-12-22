@@ -21,7 +21,7 @@ export default function AppError({
       <div className="mb-3 text-destructive">
         <AlertTriangle className="size-5" strokeWidth={1.75} />
       </div>
-      <h1 className="text-lg font-medium">Ada yang tidak berjalan lancar</h1>
+      <h1 className="text-lg font-semibold">Ada yang tidak berjalan lancar</h1>
       <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
         Halaman gagal dimuat. Coba lagi — kalau masih gagal, periksa koneksi database atau
         kembali beberapa saat lagi.

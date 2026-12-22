@@ -7,31 +7,35 @@ import { cn } from '@/lib/utils';
 import { PrefetchLink } from '@/components/layout/prefetch-link';
 
 const ITEMS = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/transactions', label: 'Transaksi', icon: ArrowLeftRight },
-  { href: '/reports', label: 'Laporan', icon: PieChart },
-  { href: '/budgets', label: 'Anggaran', icon: Target },
+  { href: '/dashboard', label: 'Beranda', icon: LayoutDashboard },
+  { href: '/transactions', label: 'Riwayat', icon: ArrowLeftRight },
+  { href: '/wallets', label: 'Dompet', icon: Target },
+  { href: '/reports', label: 'Insight', icon: PieChart },
   { href: '/recurring', label: 'Berulang', icon: Repeat },
 ] as const;
 
+/**
+ * Bottom nav kapsul (DESIGN.md): satu kapsul mengambang di atas canvas,
+ * item aktif menjadi pill lime dengan tinta gelap.
+ */
 export function BottomNav() {
   const pathname = usePathname();
 
   return (
     <>
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden">
-        <div className="flex items-stretch justify-around">
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+        <nav className="pointer-events-auto mx-auto flex max-w-md items-center justify-between gap-1 rounded-full border border-border bg-card/95 p-1.5 backdrop-blur-sm">
           {ITEMS.map((item) => (
             <NavLink key={item.href} {...item} active={pathname.startsWith(item.href)} />
           ))}
-        </div>
-      </nav>
+        </nav>
+      </div>
 
       {/* FAB — aksi utama tetap dalam jangkauan jempol tanpa menutupi tab */}
       <Link
         href="/transactions?new=1"
         aria-label="Catat transaksi baru"
-        className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-40 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_20px_-8px_rgba(20,19,15,0.5)] transition-[transform,background-color] duration-150 active:scale-95 lg:hidden"
+        className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] right-4 z-40 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_20px_-8px_rgba(0,0,0,0.6)] transition-[transform,background-color] duration-150 active:scale-95 lg:hidden"
       >
         <Plus className="size-5" strokeWidth={2} />
       </Link>
@@ -54,15 +58,14 @@ function NavLink({
     <PrefetchLink
       href={href}
       className={cn(
-        'relative flex min-w-0 flex-1 flex-col items-center gap-1 px-0.5 py-2 text-[10px] leading-none whitespace-nowrap',
+        'flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-full px-1 py-1.5 text-[10px] leading-none whitespace-nowrap',
         'transition-colors duration-150',
-        active ? 'font-medium text-foreground' : 'text-muted-foreground',
+        active
+          ? 'bg-primary font-semibold text-primary-foreground'
+          : 'text-muted-foreground hover:text-foreground',
       )}
     >
-      {active && (
-        <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-primary" aria-hidden />
-      )}
-      <Icon className="size-5" strokeWidth={1.75} />
+      <Icon className="size-[18px]" strokeWidth={active ? 2 : 1.75} />
       {label}
     </PrefetchLink>
   );

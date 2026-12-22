@@ -27,38 +27,38 @@ export default function GlobalError({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#ece5d8',
-          color: '#161a17',
+          background: '#0b1211',
+          color: '#f3f6f4',
           fontFamily:
             "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
           padding: '24px',
         }}
       >
         <main style={{ maxWidth: '420px', textAlign: 'center' }}>
-          <h1 style={{ fontSize: 18, fontWeight: 500, margin: '0 0 8px' }}>
+          <h1 style={{ fontSize: 18, fontWeight: 600, margin: '0 0 8px' }}>
             Aplikasi gagal dimuat
           </h1>
-          <p style={{ fontSize: 14, lineHeight: 1.6, color: '#5c635d', margin: '0 0 20px' }}>
+          <p style={{ fontSize: 14, lineHeight: 1.6, color: '#8b9a97', margin: '0 0 20px' }}>
             Terjadi kesalahan tak terduga. Coba muat ulang halaman. Kalau masalah berlanjut,
             periksa konfigurasi database dan environment.
           </p>
           <button
             onClick={reset}
             style={{
-              background: '#143d2b',
-              color: '#faf8f4',
+              background: '#c8f03a',
+              color: '#0b1211',
               border: 0,
-              borderRadius: 12,
+              borderRadius: 9999,
               padding: '12px 18px',
               fontSize: 14,
-              fontWeight: 500,
+              fontWeight: 600,
               cursor: 'pointer',
             }}
           >
             Coba lagi
           </button>
           {error.digest && (
-            <p style={{ marginTop: 16, fontSize: 11, color: '#5c635d' }}>
+            <p style={{ marginTop: 16, fontSize: 11, color: '#8b9a97' }}>
               Kode kesalahan: {error.digest}
             </p>
           )}

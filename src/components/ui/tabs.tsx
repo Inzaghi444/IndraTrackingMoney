@@ -10,7 +10,7 @@ function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimi
   return (
     <TabsPrimitive.List
       className={cn(
-        'inline-flex items-center gap-0.5 rounded-lg bg-muted p-0.5 text-muted-foreground',
+        'inline-flex items-center gap-0.5 rounded-full bg-muted p-1 text-muted-foreground',
         className,
       )}
       {...props}
@@ -25,11 +25,11 @@ function TabsTrigger({
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium whitespace-nowrap',
+        'inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium whitespace-nowrap',
         'transition-colors duration-150',
         'text-muted-foreground hover:text-foreground',
-        // keadaan aktif: satu langkah permukaan + hairline, tanpa bayangan tebal
-        'data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_0_0_1px_var(--border)]',
+        // keadaan aktif: pill lime, tinta gelap — seperti segmented toggle di DESIGN.md
+        'data-[state=active]:bg-primary data-[state=active]:text-primary-foreground',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
         'disabled:pointer-events-none disabled:opacity-45',
         className,

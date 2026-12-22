@@ -25,11 +25,11 @@ export function ComparisonChart({ data }: { data: ComparisonPoint[] }) {
       {/* Keterangan manual: dua titik, urutan sesuai batang */}
       <div className="mb-3 flex items-center gap-4 text-[11px] text-muted-foreground">
         <span className="flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-chart-1" aria-hidden />
+          <span className="size-1.5 rounded-full bg-chart-2" aria-hidden />
           Pemasukan
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-expense" aria-hidden />
+          <span className="size-1.5 rounded-full bg-chart-1" aria-hidden />
           Pengeluaran
         </span>
       </div>
@@ -63,14 +63,14 @@ export function ComparisonChart({ data }: { data: ComparisonPoint[] }) {
               content={({ active, payload, label }) => {
                 if (!active || !payload?.length) return null;
                 return (
-                  <div className="rounded-md border border-border bg-popover px-3 py-2">
-                    <p className="mb-1 text-xs font-medium">{label}</p>
+                  <div className="rounded-lg border border-border bg-popover px-3 py-2">
+                    <p className="mb-1 text-xs font-semibold">{label}</p>
                     {payload.map((p) => (
                       <p key={p.dataKey as string} className="flex items-baseline gap-2 text-xs">
                         <span className="text-muted-foreground">
                           {p.dataKey === 'income' ? 'Masuk' : 'Keluar'}
                         </span>
-                        <span className="tabular ml-auto font-medium">
+                        <span className="tabular ml-auto font-semibold">
                           {formatRupiah(Number(p.value))}
                         </span>
                       </p>
@@ -80,8 +80,8 @@ export function ComparisonChart({ data }: { data: ComparisonPoint[] }) {
               }}
             />
 
-            <Bar dataKey="income" fill="var(--chart-1)" radius={[2, 2, 0, 0]} maxBarSize={26} />
-            <Bar dataKey="expense" fill="var(--expense)" radius={[2, 2, 0, 0]} maxBarSize={26} />
+            <Bar dataKey="income" fill="var(--chart-2)" radius={[4, 4, 0, 0]} maxBarSize={26} />
+            <Bar dataKey="expense" fill="var(--chart-1)" radius={[4, 4, 0, 0]} maxBarSize={26} />
           </BarChart>
         </ResponsiveContainer>
       </div>

@@ -26,9 +26,9 @@ export function KpiCard({
 
       <p
         className={cn(
-          'tabular mt-2 break-words font-medium [overflow-wrap:anywhere]',
+          'tabular mt-2 break-words font-semibold [overflow-wrap:anywhere]',
           emphasis
-            ? 'text-[clamp(1rem,4.4vw,1.75rem)]'
+            ? 'text-[clamp(1.05rem,5vw,2rem)] tracking-[-0.01em]'
             : 'text-[clamp(0.95rem,3.6vw,1.25rem)]',
           tone === 'income' && 'text-income',
           tone === 'expense' && 'text-expense',

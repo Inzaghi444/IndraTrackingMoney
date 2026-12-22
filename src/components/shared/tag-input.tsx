@@ -121,7 +121,7 @@ export function TagInput({
       </div>
 
       {open && filteredSuggestions.length > 0 && (
-        <ul className="absolute z-50 mt-1 max-h-44 w-full overflow-y-auto rounded-md border border-border bg-popover p-1 shadow-[0_16px_40px_-24px_rgba(20,19,15,0.5)]">
+        <ul className="absolute z-50 mt-1 max-h-44 w-full overflow-y-auto rounded-lg border border-border bg-popover p-1 shadow-[0_16px_48px_-28px_rgba(0,0,0,0.7)]">
           {filteredSuggestions.map((s) => (
             <li key={s}>
               <button

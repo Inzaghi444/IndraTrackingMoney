@@ -50,16 +50,16 @@ type FormValues = {
 
 /** Palet pigmen redup — tetap terbedakan, tidak menyaingi tinta utama. */
 const COLORS = [
-  '#143d2b',
-  '#33556b',
-  '#4a4458',
-  '#7a3b45',
-  '#b83a2d',
-  '#a35b2a',
-  '#c08a1e',
-  '#4f6b3a',
-  '#5c635d',
-  '#a49d8c',
+  '#c8f03a',
+  '#34d399',
+  '#22c55e',
+  '#3b82f6',
+  '#8b9a97',
+  '#f87171',
+  '#f59e0b',
+  '#a78bfa',
+  '#38bdf8',
+  '#f3f6f4',
 ];
 
 const TYPES = [
@@ -93,7 +93,7 @@ export function WalletFormDialog({
       name: initial?.name ?? '',
       type: (initial?.type as FormValues['type']) ?? 'cash',
       initialBalance: initial ? String(initial.initialBalance) : '',
-      color: initial?.color ?? '#143d2b',
+      color: initial?.color ?? '#c8f03a',
       icon: initial?.icon ?? 'wallet',
     },
   });

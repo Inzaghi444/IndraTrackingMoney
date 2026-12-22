@@ -23,7 +23,7 @@ export default async function BudgetsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-medium">Anggaran</h1>
+          <h1 className="text-lg font-semibold sm:text-xl">Anggaran</h1>
           <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
             Batas pengeluaran per periode
           </p>

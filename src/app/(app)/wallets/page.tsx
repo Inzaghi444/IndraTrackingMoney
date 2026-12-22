@@ -24,7 +24,7 @@ export default async function WalletsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl font-medium">Dompet</h1>
+          <h1 className="text-lg font-semibold sm:text-xl">Dompet</h1>
           <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
             Sumber dana dan transfer antar dompet
           </p>
@@ -47,7 +47,9 @@ export default async function WalletsPage() {
           Total saldo
           <span className="tabular">({active.length} dompet)</span>
         </p>
-        <p className="tabular mt-1 text-2xl font-medium">{formatRupiah(total)}</p>
+        <p className="tabular mt-1 text-[clamp(1.5rem,6vw,2rem)] leading-tight font-semibold tracking-[-0.02em]">
+          {formatRupiah(total)}
+        </p>
       </Card>
 
       {active.length === 0 ? (

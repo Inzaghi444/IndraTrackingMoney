@@ -48,7 +48,7 @@ function SelectContent({
       <SelectPrimitive.Content
         position={position}
         className={cn(
-          'bg-popover text-popover-foreground relative z-50 max-h-72 min-w-[8rem] overflow-y-auto scrollbar-thin rounded-lg border border-border shadow-[0_12px_32px_-20px_rgba(20,19,15,0.5)]',
+          'bg-popover text-popover-foreground relative z-50 max-h-72 min-w-[8rem] overflow-y-auto scrollbar-thin rounded-lg border border-border shadow-[0_16px_48px_-28px_rgba(0,0,0,0.7)]',
           position === 'popper' &&
             'data-[side=bottom]:translate-y-1 data-[side=top]:-translate-y-1',
           className,

@@ -8,7 +8,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="system"
+      defaultTheme="dark"
       enableSystem
       disableTransitionOnChange
     >
@@ -17,7 +17,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         position="top-center"
         toastOptions={{
           classNames: {
-            toast: 'rounded-lg border border-border shadow-[0_16px_40px_-24px_rgba(20,19,15,0.4)] !max-w-[calc(100vw-2rem)]',
+            toast: 'rounded-lg border border-border shadow-[0_16px_40px_-24px_rgba(0,0,0,0.5)] !max-w-[calc(100vw-2rem)]',
           },
         }}
         mobileOffset={{ top: 16, left: 12, right: 12 }}

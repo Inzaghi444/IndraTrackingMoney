@@ -19,10 +19,10 @@ export default async function LandingPage() {
     <div className="min-h-dvh">
       <header className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <Wallet className="size-4" strokeWidth={1.75} />
+          <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <Wallet className="size-4" strokeWidth={2} />
           </span>
-          <span className="text-sm font-medium">IndraTrackingMoney</span>
+          <span className="text-sm font-semibold">IndraTrackingMoney</span>
         </div>
         <div className="flex items-center gap-3">
           <Link
@@ -40,7 +40,7 @@ export default async function LandingPage() {
       <main className="mx-auto max-w-5xl px-5 pb-20 pt-10 sm:pt-16">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
-            <h1 className="text-3xl font-medium leading-tight sm:text-4xl">
+            <h1 className="text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl">
               Tahu ke mana uangmu pergi, tanpa ribet mencatat
             </h1>
 
@@ -62,9 +62,9 @@ export default async function LandingPage() {
           </div>
 
           {/* Pratinjau buku kas: angka nyata, bukan tangkapan layar palsu */}
-          <div className="rounded-xl border border-border bg-card p-5 shadow-[0_16px_40px_-32px_rgba(29,27,22,0.5)]">
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_24px_64px_-40px_rgba(0,0,0,0.8)]">
             <div className="flex items-baseline justify-between border-b border-border pb-2.5">
-              <span className="text-sm font-medium">Buku kas</span>
+              <span className="text-sm font-semibold">Buku kas</span>
               <span className="tabular text-[11px] text-muted-foreground">Desember 2026</span>
             </div>
 
@@ -88,7 +88,7 @@ export default async function LandingPage() {
 
             <div className="mt-2 flex items-baseline justify-between border-t border-border pt-2.5">
               <span className="text-sm">Sisa bulan ini</span>
-              <span className="tabular text-sm font-medium">Rp 10.847.000</span>
+              <span className="tabular text-sm font-semibold">Rp 10.847.000</span>
             </div>
           </div>
         </div>
@@ -112,7 +112,7 @@ export default async function LandingPage() {
               <span className="tabular text-[11px] text-muted-foreground">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <p className="mt-1.5 text-sm font-medium">{title}</p>
+              <p className="mt-1.5 text-sm font-semibold">{title}</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{body}</p>
             </div>
           ))}

@@ -42,7 +42,7 @@ export function WalletIcon({
   return (
     <span
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-md border border-border bg-card text-muted-foreground',
+        'flex shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground',
         size === 'sm' ? 'size-7' : 'size-9',
         className,
       )}

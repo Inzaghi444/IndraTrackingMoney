@@ -40,7 +40,7 @@ export function RecentTransactions({ items }: { items: RecentItem[] }) {
             >
               <CategoryIcon icon={t.categoryIcon} />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm">{t.description}</p>
+                <p className="truncate text-sm font-medium">{t.description}</p>
                 <p className="truncate text-[11px] text-muted-foreground">
                   {t.categoryName} · {t.walletName} ·{' '}
                   <span className="tabular">

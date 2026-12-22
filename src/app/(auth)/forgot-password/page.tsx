@@ -56,7 +56,7 @@ export default function ForgotPasswordPage() {
         <div className="mb-4 text-muted-foreground">
           <MailCheck className="size-5" strokeWidth={1.75} />
         </div>
-        <h2 className="text-2xl font-medium">Cek emailmu</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Cek emailmu</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
           Kalau <span className="text-foreground">{sentTo}</span> terdaftar, kami sudah mengirim
           tautan untuk membuat password baru. Tautan berlaku 30 menit.
@@ -88,7 +88,7 @@ export default function ForgotPasswordPage() {
   return (
     <div>
       <div className="mb-7">
-        <h2 className="text-2xl font-medium">Lupa password?</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Lupa password?</h2>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Masukkan email akunmu. Kami akan mengirim tautan untuk membuat password baru.
         </p>
