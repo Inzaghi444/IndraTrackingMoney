@@ -27,8 +27,8 @@ export default function GlobalError({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#f4f1ea',
-          color: '#1d1b16',
+          background: '#ece5d8',
+          color: '#161a17',
           fontFamily:
             "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
           padding: '24px',
@@ -38,17 +38,17 @@ export default function GlobalError({
           <h1 style={{ fontSize: 18, fontWeight: 500, margin: '0 0 8px' }}>
             Aplikasi gagal dimuat
           </h1>
-          <p style={{ fontSize: 14, lineHeight: 1.6, color: '#6d675a', margin: '0 0 20px' }}>
+          <p style={{ fontSize: 14, lineHeight: 1.6, color: '#5c635d', margin: '0 0 20px' }}>
             Terjadi kesalahan tak terduga. Coba muat ulang halaman. Kalau masalah berlanjut,
             periksa konfigurasi database dan environment.
           </p>
           <button
             onClick={reset}
             style={{
-              background: '#145c54',
-              color: '#f7f4ed',
+              background: '#143d2b',
+              color: '#faf8f4',
               border: 0,
-              borderRadius: 8,
+              borderRadius: 12,
               padding: '12px 18px',
               fontSize: 14,
               fontWeight: 500,
@@ -58,7 +58,7 @@ export default function GlobalError({
             Coba lagi
           </button>
           {error.digest && (
-            <p style={{ marginTop: 16, fontSize: 11, color: '#6d675a' }}>
+            <p style={{ marginTop: 16, fontSize: 11, color: '#5c635d' }}>
               Kode kesalahan: {error.digest}
             </p>
           )}

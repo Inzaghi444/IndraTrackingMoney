@@ -59,84 +59,86 @@
    ───────────────────────────────────────────────────────────── */
 
 :root {
-  --radius: 0.75rem;
+  /* Finora: kartu 20px (rounded-xl), permukaan dalam 16px (rounded-lg) */
+  --radius: 1rem;
 
-  --background: #f4f1ea;
-  --foreground: #1d1b16;
-  --card: #fbf9f4;
-  --card-foreground: #1d1b16;
-  --popover: #fbf9f4;
-  --popover-foreground: #1d1b16;
+  /* Finora Warm Fintech — lihat DESIGN.md */
+  --background: #ece5d8;
+  --foreground: #161a17;
+  --card: #faf8f4;
+  --card-foreground: #161a17;
+  --popover: #faf8f4;
+  --popover-foreground: #161a17;
 
-  --primary: #145c54;
-  --primary-foreground: #f7f4ed;
-  --secondary: #ece7dc;
-  --secondary-foreground: #26241e;
-  --muted: #efeae0;
-  --muted-foreground: #6d675a;
-  --accent: #e7e2d6;
-  --accent-foreground: #1d1b16;
+  --primary: #143d2b;
+  --primary-foreground: #faf8f4;
+  --secondary: #f2ece1;
+  --secondary-foreground: #161a17;
+  --muted: #f2ece1;
+  --muted-foreground: #5c635d;
+  --accent: #f6e6b8;
+  --accent-foreground: #143d2b;
 
-  --destructive: #9d3b2c;
+  --destructive: #b83a2d;
   --destructive-foreground: #fbf4f1;
 
-  --border: #e0dacd;
-  --input: #d7d1c3;
-  --ring: #145c54;
+  --border: #e2dccf;
+  --input: #d9d3c5;
+  --ring: #143d2b;
 
   /* semantik finansial */
-  --income: #1f6a4c;
+  --income: #1e7a4b;
   --income-soft: #e3ebe2;
-  --expense: #9d3b2c;
+  --expense: #b83a2d;
   --expense-soft: #f2e2dd;
   --warning: #8a5f1c;
-  --warning-soft: #f1e7d3;
+  --warning-soft: #f6e6b8;
 
-  /* chart: satu aksen, sisanya anak tangga grafit */
-  --chart-1: #145c54;
-  --chart-2: #6d675a;
-  --chart-3: #a49d8c;
-  --chart-4: #c3bcab;
+  /* chart: amber sebagai aksen puncak, sisanya anak tangga grafit */
+  --chart-1: #e6a832;
+  --chart-2: #143d2b;
+  --chart-3: #5c635d;
+  --chart-4: #a49d8c;
   --chart-5: #d9d3c5;
 }
 
 .dark {
-  --background: #16150f;
-  --foreground: #eae5da;
-  --card: #1d1b15;
-  --card-foreground: #eae5da;
-  --popover: #201e18;
-  --popover-foreground: #eae5da;
+  --background: #131712;
+  --foreground: #efebe1;
+  --card: #1b221d;
+  --card-foreground: #efebe1;
+  --popover: #1e2620;
+  --popover-foreground: #efebe1;
 
-  /* di tema gelap tombol utama memakai off-white dari ramp */
-  --primary: #e8e2d5;
-  --primary-foreground: #1a1914;
-  --secondary: #26241d;
-  --secondary-foreground: #eae5da;
-  --muted: #24221b;
-  --muted-foreground: #9c9586;
-  --accent: #2a2820;
-  --accent-foreground: #eae5da;
+  /* di tema gelap tombol utama memakai amber Finora */
+  --primary: #e6a832;
+  --primary-foreground: #143d2b;
+  --secondary: #243029;
+  --secondary-foreground: #efebe1;
+  --muted: #202a24;
+  --muted-foreground: #a3ada5;
+  --accent: #2c3a31;
+  --accent-foreground: #f6e6b8;
 
-  --destructive: #d98b78;
+  --destructive: #e08c7c;
   --destructive-foreground: #2a0f0a;
 
-  --border: #302d25;
-  --input: #3a362c;
-  --ring: #a9a294;
+  --border: #2c3831;
+  --input: #37453c;
+  --ring: #e6a832;
 
   --income: #7fc0a3;
-  --income-soft: #1c2a23;
-  --expense: #d98b78;
-  --expense-soft: #2f1c18;
-  --warning: #cfae72;
-  --warning-soft: #2b2419;
+  --income-soft: #1c2e25;
+  --expense: #e38f7e;
+  --expense-soft: #33201c;
+  --warning: #e6a832;
+  --warning-soft: #332a17;
 
-  --chart-1: #8fc4b7;
-  --chart-2: #b3ab9c;
-  --chart-3: #8a8375;
-  --chart-4: #5f594d;
-  --chart-5: #3c382e;
+  --chart-1: #e6a832;
+  --chart-2: #8fc4b7;
+  --chart-3: #b3ab9c;
+  --chart-4: #6f7a72;
+  --chart-5: #3c4a41;
 }
 
 @theme inline {
