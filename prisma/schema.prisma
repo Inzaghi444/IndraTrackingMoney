@@ -35,6 +35,9 @@ model User {
   theme       String    @default("system") @db.VarChar(10)
   onboardedAt DateTime? @map("onboarded_at")
 
+  /// Urutan & visibilitas kartu dashboard (JSON). Null = pakai susunan bawaan.
+  dashboardLayout Json? @map("dashboard_layout")
+
   sessions     Session[]
   accounts     Account[]
   wallets      Wallet[]
