@@ -14,7 +14,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <Sidebar />
 
       <div className="lg:pl-60">
-        <Topbar user={{ name: session.user.name, email: session.user.email }} />
+        <Topbar
+          user={{
+            name: session.user.name,
+            email: session.user.email,
+            image: session.user.image ?? null,
+          }}
+        />
 
         {/* pb-32 memberi ruang untuk bottom nav + FAB di mobile */}
         <main className="mx-auto w-full max-w-[1400px] px-4 pb-32 pt-6 sm:px-6 lg:pb-12">

@@ -8,16 +8,19 @@ import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
 import { PrefetchLink } from '@/components/layout/prefetch-link';
+import { UserAvatar } from '@/components/shared/user-avatar';
 import { signOut } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
 
-export function Topbar({ user }: { user: { name: string; email: string } }) {
+export function Topbar({
+  user,
+}: {
+  user: { name: string; email: string; image: string | null };
+}) {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
   const [isPending, startTransition] = useTransition();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const firstName = user.name.split(' ')[0];
 
   // Header buku kas: tanggal hari ini, bukan sapaan.
   const today = useMemo(
@@ -97,11 +100,11 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
         <div className="relative">
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex size-8 items-center justify-center rounded-full border border-border bg-card text-xs font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label="Menu akun"
             aria-expanded={menuOpen}
           >
-            {firstName.slice(0, 1).toUpperCase() || <User className="size-4" />}
+            <UserAvatar image={user.image} name={user.name} size="sm" />
           </button>
 
           {menuOpen && (
@@ -112,9 +115,12 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
                 aria-hidden
               />
               <div className="absolute right-0 top-11 z-40 w-56 animate-slide-up rounded-xl border border-border bg-popover p-1.5 shadow-[0_24px_64px_-32px_rgba(0,0,0,0.7)]">
-                <div className="border-b border-border px-2.5 py-2">
-                  <p className="truncate text-sm font-medium">{user.name}</p>
-                  <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+                <div className="flex items-center gap-2.5 border-b border-border px-2.5 py-2">
+                  <UserAvatar image={user.image} name={user.name} size="sm" />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium">{user.name}</p>
+                    <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+                  </div>
                 </div>
                 <PrefetchLink
                   href="/wallets"

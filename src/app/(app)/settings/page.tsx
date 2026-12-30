@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { WalletIcon } from '@/components/wallets/wallet-icon';
 import { ProfileForm } from '@/components/settings/profile-form';
+import { AvatarUploader } from '@/components/settings/avatar-uploader';
 import { ChangePasswordDialog } from '@/components/settings/change-password-dialog';
 import { PushReminderToggle } from '@/components/settings/push-reminder-toggle';
 import { InstallAppCard } from '@/components/settings/install-app-card';
@@ -40,6 +41,7 @@ export default async function SettingsPage() {
           <CardTitle>Profil</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
+          <AvatarUploader currentImage={user.image ?? null} name={user.name} />
           <ProfileForm initialName={user.name} />
 
           <div className="space-y-2 border-t border-border pt-3">
