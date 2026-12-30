@@ -11,7 +11,6 @@ import { ProfileForm } from '@/components/settings/profile-form';
 import { ChangePasswordDialog } from '@/components/settings/change-password-dialog';
 import { PushReminderToggle } from '@/components/settings/push-reminder-toggle';
 import { InstallAppCard } from '@/components/settings/install-app-card';
-import { getVapidPublicKey } from '@/lib/push';
 
 export const metadata = { title: 'Pengaturan' };
 
@@ -120,7 +119,7 @@ export default async function SettingsPage() {
           <CardTitle>Notifikasi</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <PushReminderToggle vapidPublicKey={getVapidPublicKey()} />
+          <PushReminderToggle vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null} />
           <p className="border-t border-border pt-3 text-[11px] leading-relaxed text-muted-foreground">
             Pengingat hanya dikirim ke perangkat ini setelah kamu mengizinkan notifikasi.
             Bisa dimatikan kapan saja.

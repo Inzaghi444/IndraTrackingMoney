@@ -7,7 +7,7 @@ import { BellRing, BellOff, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 
-type Support = 'checking' | 'unsupported' | 'denied' | 'granted' | 'default';
+type Support = 'checking' | 'unsupported' | 'unconfigured' | 'denied' | 'granted' | 'default';
 
 function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
@@ -38,7 +38,7 @@ export function PushReminderToggle({ vapidPublicKey }: { vapidPublicKey: string 
       }
 
       if (!vapidPublicKey) {
-        if (!cancelled) setSupport('unsupported');
+        if (!cancelled) setSupport('unconfigured');
         return;
       }
 
@@ -158,6 +158,21 @@ export function PushReminderToggle({ vapidPublicKey }: { vapidPublicKey: string 
     } finally {
       setPending(false);
     }
+  }
+
+  if (support === 'unconfigured') {
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm">Pengingat harian</p>
+          <p className="text-xs text-muted-foreground">
+            Pengingat belum dikonfigurasi di server — lengkapi environment variable VAPID lalu
+            deploy ulang.
+          </p>
+        </div>
+        <BellOff className="size-5 text-muted-foreground" strokeWidth={1.75} />
+      </div>
+    );
   }
 
   if (support === 'unsupported') {
