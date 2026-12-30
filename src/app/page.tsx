@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation';
 import { ArrowRight, Wallet } from 'lucide-react';
 import { getSession } from '@/lib/session';
 import { Button } from '@/components/ui/button';
+import { HeroIllustration } from '@/components/marketing/hero-illustration';
+import { RevealOnScroll } from '@/components/marketing/reveal-on-scroll';
 
 const PREVIEW_ROWS = [
   { date: '1 Des', label: 'Gaji', amount: '+Rp 12.000.000', tone: 'income' },
@@ -40,6 +42,10 @@ export default async function LandingPage() {
       <main className="mx-auto max-w-5xl px-5 pb-20 pt-10 sm:pt-16">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
+            <div className="mb-6 max-w-xs text-primary sm:max-w-sm">
+              <HeroIllustration />
+            </div>
+
             <h1 className="text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl">
               Tahu ke mana uangmu pergi, tanpa ribet mencatat
             </h1>
@@ -62,35 +68,41 @@ export default async function LandingPage() {
           </div>
 
           {/* Pratinjau buku kas: angka nyata, bukan tangkapan layar palsu */}
-          <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_24px_64px_-40px_rgba(0,0,0,0.8)]">
-            <div className="flex items-baseline justify-between border-b border-border pb-2.5">
-              <span className="text-sm font-semibold">Buku kas</span>
-              <span className="tabular text-[11px] text-muted-foreground">Desember 2026</span>
-            </div>
+          <RevealOnScroll delay={120}>
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_24px_64px_-40px_rgba(0,0,0,0.8)]">
+              <div className="flex items-baseline justify-between border-b border-border pb-2.5">
+                <span className="text-sm font-semibold">Buku kas</span>
+                <span className="tabular text-[11px] text-muted-foreground">Desember 2026</span>
+              </div>
 
-            <ul className="divide-y divide-border">
-              {PREVIEW_ROWS.map((row) => (
-                <li key={row.label} className="flex items-baseline gap-3 py-2.5 text-sm">
-                  <span className="tabular w-11 shrink-0 text-[11px] text-muted-foreground">
-                    {row.date}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate">{row.label}</span>
-                  <span
-                    className={`tabular shrink-0 text-xs ${
-                      row.tone === 'income' ? 'text-income' : 'text-expense'
-                    }`}
+              <ul className="stagger-children divide-y divide-border">
+                {PREVIEW_ROWS.map((row, idx) => (
+                  <li
+                    key={row.label}
+                    className="flex items-baseline gap-3 py-2.5 text-sm"
+                    style={{ '--stagger-index': idx } as React.CSSProperties}
                   >
-                    {row.amount}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                    <span className="tabular w-11 shrink-0 text-[11px] text-muted-foreground">
+                      {row.date}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate">{row.label}</span>
+                    <span
+                      className={`tabular shrink-0 text-xs ${
+                        row.tone === 'income' ? 'text-income' : 'text-expense'
+                      }`}
+                    >
+                      {row.amount}
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
-            <div className="mt-2 flex items-baseline justify-between border-t border-border pt-2.5">
-              <span className="text-sm">Sisa bulan ini</span>
-              <span className="tabular text-sm font-semibold">Rp 10.847.000</span>
+              <div className="mt-2 flex items-baseline justify-between border-t border-border pt-2.5">
+                <span className="text-sm">Sisa bulan ini</span>
+                <span className="tabular text-sm font-semibold">Rp 10.847.000</span>
+              </div>
             </div>
-          </div>
+          </RevealOnScroll>
         </div>
 
         <section className="mt-16 grid gap-6 border-t border-border pt-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
@@ -108,13 +120,15 @@ export default async function LandingPage() {
               body: 'Tetapkan batas pengeluaran dan dapat peringatan sebelum anggaran jebol.',
             },
           ].map(({ title, body }, i) => (
-            <div key={title} className="sm:px-6 sm:first:pl-0 sm:last:pr-0">
-              <span className="tabular text-[11px] text-muted-foreground">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <p className="mt-1.5 text-sm font-semibold">{title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{body}</p>
-            </div>
+            <RevealOnScroll key={title} delay={i * 90} className="sm:px-6 sm:first:pl-0 sm:last:pr-0">
+              <div>
+                <span className="tabular text-[11px] text-muted-foreground">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p className="mt-1.5 text-sm font-semibold">{title}</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{body}</p>
+              </div>
+            </RevealOnScroll>
           ))}
         </section>
       </main>

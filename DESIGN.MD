@@ -39,6 +39,13 @@
   - Empty state: ilustrasi SVG digambar bertahap 700ms + float 3.2s, motif per konteks (receipt/chart/budget/search).
   - Undo delete: baris meluncur keluar ke kiri 200ms sebelum dihapus, toast "Urungkan" 6 detik.
   - Chart Recharts: durasi disamakan 420ms ease-out.
+- Landing & onboarding (Fase 3):
+  - Hero illustration: buku kas + koin Rp + grafik naik, garis digambar bertahap (1.1s) lalu float gentle 5s infinite.
+  - Auth panel illustration: buku kas bergaris + koin + garis naik, digambar bertahap di atas panel lime.
+  - Preview card: stagger 30ms per baris transaksi saat mount.
+  - Feature cards: RevealOnScroll dengan IntersectionObserver, fade-up 500ms + stagger 90ms.
+  - Auth form: fade-in 120ms saat mount.
+  - Zero dependency animasi: hanya SVG + CSS keyframes, tanpa Lottie/Rive (bundle tetap <3.8s compiled).
 - Reduced motion: semua animasi 0.01ms (wajib hormati `prefers-reduced-motion`).
 - Prinsip: motion = umpan balik, bukan dekorasi; jangan ganggu angka uang.
 
