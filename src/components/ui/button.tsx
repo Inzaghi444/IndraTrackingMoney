@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 const buttonVariants = cva(
   [
     'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold',
-    'transition-colors duration-150',
+    'transition-[color,background-color,border-color,transform,opacity] duration-150',
     'disabled:pointer-events-none disabled:opacity-45',
     "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0",
     'outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
@@ -14,15 +14,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
+        default: 'bg-primary text-primary-foreground hover:bg-primary/90 active:scale-[0.97]',
+        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90 active:scale-[0.97]',
         outline:
-          'border border-border bg-card hover:bg-secondary hover:text-secondary-foreground',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/70',
-        ghost: 'hover:bg-secondary hover:text-secondary-foreground',
+          'border border-border bg-card hover:bg-secondary hover:text-secondary-foreground active:scale-[0.97]',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/70 active:scale-[0.97]',
+        ghost: 'hover:bg-secondary hover:text-secondary-foreground active:scale-[0.97]',
         link: 'text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground',
-        income: 'bg-income text-white hover:bg-income/90',
-        expense: 'bg-expense text-white hover:bg-expense/90',
+        income: 'bg-income text-white hover:bg-income/90 active:scale-[0.97]',
+        expense: 'bg-expense text-white hover:bg-expense/90 active:scale-[0.97]',
       },
       size: {
         default: 'h-10 px-4 py-2 has-[>svg]:px-3',

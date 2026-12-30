@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { PrefetchLink } from '@/components/layout/prefetch-link';
 import { signOut } from '@/lib/auth-client';
+import { cn } from '@/lib/utils';
 
 export function Topbar({ user }: { user: { name: string; email: string } }) {
   const router = useRouter();
@@ -75,9 +76,22 @@ export function Topbar({ user }: { user: { name: string; email: string } }) {
           size="icon-sm"
           onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
           aria-label="Ganti tema"
+          className="relative"
         >
-          <Sun className="size-4 dark:block" strokeWidth={1.75} />
-          <Moon className="dark:hidden size-4" strokeWidth={1.75} />
+          <Sun
+            className={cn(
+              'size-4 transition-[transform,opacity] duration-200',
+              resolvedTheme === 'dark' ? 'rotate-0 opacity-100' : 'rotate-90 opacity-0',
+            )}
+            strokeWidth={1.75}
+          />
+          <Moon
+            className={cn(
+              'absolute size-4 transition-[transform,opacity] duration-200',
+              resolvedTheme === 'dark' ? '-rotate-90 opacity-0' : 'rotate-0 opacity-100',
+            )}
+            strokeWidth={1.75}
+          />
         </Button>
 
         <div className="relative">

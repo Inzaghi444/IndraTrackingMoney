@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import { Receipt } from 'lucide-react';
 import { CategoryIcon } from '@/components/shared/category-icon';
 import { MoneyAmount } from '@/components/shared/money-amount';
@@ -31,9 +32,9 @@ export function RecentTransactions({ items }: { items: RecentItem[] }) {
 
   return (
     <div>
-      <ul className="divide-y divide-border">
-        {items.map((t) => (
-          <li key={t.id}>
+      <ul className="stagger-children divide-y divide-border">
+        {items.map((t, idx) => (
+          <li key={t.id} style={{ '--stagger-index': Math.min(idx, 10) } as CSSProperties}>
             <Link
               href={`/transactions/${t.id}/edit`}
               className="-mx-2 flex h-14 items-center gap-3 rounded-md px-2 transition-colors hover:bg-secondary/60"

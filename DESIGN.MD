@@ -22,6 +22,20 @@
 - Financial figures (KPI, balance, amounts, dates): always use tabular-nums.
 - Scale: Hero balance 32-36px bold, section title 16-18px semibold, meta/caption 11-12px.
 
+## Motion & Animation
+- Easing: `cubic-bezier(0.2, 0, 0, 1)` untuk semua transisi (konsisten, tidak bouncy).
+- Durasi: 120ms (feedback tombol, hover), 160–240ms (masuk/keluar), 420ms (count-up balance).
+- Micro-interactions:
+  - Bottom nav: pill lime meluncur antar tab (translateX 200ms).
+  - Balance hero: count-up easeOutCubic dari nilai sebelumnya (~420ms).
+  - Badge delta: pop-in 220ms setelah balance selesai.
+  - Transaction list: stagger 30ms per item, maksimal 10 item (hindari delay panjang).
+  - Button press: `active:scale-[0.97]` 150ms.
+  - Theme toggle: ikon matahari/bulan rotasi-crossfade 200ms.
+  - Skeleton: shimmer horizontal 1.6s infinite.
+- Reduced motion: semua animasi 0.01ms (wajib hormati `prefers-reduced-motion`).
+- Prinsip: motion = umpan balik, bukan dekorasi; jangan ganggu angka uang.
+
 ## Layout, Radius & Spacing
 - Screen padding: 16px (mobile), 24px (desktop).
 - Card radius: 20-24px (balance & card widgets), 16px (chart & list cards), 9999px (capsule action pills & bottom-nav).

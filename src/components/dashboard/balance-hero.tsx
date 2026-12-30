@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { formatRupiah } from '@/lib/money';
 
@@ -5,6 +8,8 @@ import { formatRupiah } from '@/lib/money';
  * Hero saldo di dashboard (DESIGN.md): kartu permukaan dengan
  * angka terbesar di layar, badge delta lime di bawahnya.
  * Angka memakai tabular-nums supaya kolom rupiah tetap rata.
+ * Count-up singkat (~420ms) saat angka berubah; langsung jadi kalau
+ * pengguna memilih prefers-reduced-motion.
  */
 export function BalanceHero({
   balance,
@@ -17,6 +22,34 @@ export function BalanceHero({
   periodLabel: string;
   className?: string;
 }) {
+  const [displayBalance, setDisplayBalance] = useState(balance);
+  const fromRef = useRef(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      fromRef.current = balance;
+      const id = requestAnimationFrame(() => setDisplayBalance(balance));
+      return () => cancelAnimationFrame(id);
+    }
+
+    const from = fromRef.current;
+    const duration = 420;
+    const startTime = performance.now();
+    let raf = 0;
+
+    function step(now: number) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+      const next = Math.round(from + (balance - from) * eased);
+      fromRef.current = next;
+      setDisplayBalance(next);
+      if (progress < 1) raf = requestAnimationFrame(step);
+    }
+
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [balance]);
+
   return (
     <section
       className={cn(
@@ -32,11 +65,11 @@ export function BalanceHero({
       </div>
 
       <p className="tabular text-[clamp(1.75rem,8vw,2.25rem)] leading-none font-semibold tracking-[-0.02em] break-words [overflow-wrap:anywhere]">
-        {formatRupiah(balance)}
+        {formatRupiah(displayBalance)}
       </p>
 
       {delta !== null && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex animate-pop-in flex-wrap items-center gap-2">
           <span
             className={cn(
               'tabular inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold',

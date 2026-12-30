@@ -10,6 +10,7 @@
    ───────────────────────────────────────────────────────────── */
 
 @layer utilities {
+  /* Motion token */
   @keyframes dt-fade-in {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -34,18 +35,56 @@
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
+  @keyframes dt-shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
 
+  /* Animasi komponen */
   .animate-fade-in { animation: dt-fade-in 0.12s cubic-bezier(0.2, 0, 0, 1); }
   .animate-fade-out { animation: dt-fade-out 0.12s cubic-bezier(0.2, 0, 0, 1); }
+  .animate-slide-up { animation: dt-slide-up 0.16s cubic-bezier(0.2, 0, 0, 1); }
+  .animate-pop-in { animation: dt-pop-in 0.22s cubic-bezier(0.2, 0, 0, 1); }
 
+  /* Radix state transitions */
   [data-slot='dialog-overlay'][data-state='open'] { animation: dt-fade-in 0.12s cubic-bezier(0.2, 0, 0, 1); }
   [data-slot='dialog-overlay'][data-state='closed'] { animation: dt-fade-out 0.12s cubic-bezier(0.2, 0, 0, 1); }
   [data-slot='dialog-content'][data-state='open'] { animation: dt-zoom-in 0.16s cubic-bezier(0.2, 0, 0, 1); }
   [data-slot='dialog-content'][data-state='closed'] { animation: dt-zoom-out 0.12s cubic-bezier(0.2, 0, 0, 1); }
-
   [data-radix-popper-content-wrapper] [data-state='open'] { animation: dt-pop-in 0.12s cubic-bezier(0.2, 0, 0, 1); }
 
-  .animate-slide-up { animation: dt-slide-up 0.16s cubic-bezier(0.2, 0, 0, 1); }
+  /* Skeleton shimmer */
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--muted) 0%,
+      color-mix(in srgb, var(--muted) 82%, var(--foreground)) 50%,
+      var(--muted) 100%
+    );
+    background-size: 200% 100%;
+    animation: dt-shimmer 1.6s ease-in-out infinite;
+  }
+
+  /* Stagger children (pakai dengan delay CSS var) */
+  .stagger-children > * {
+    animation: dt-slide-up 0.24s cubic-bezier(0.2, 0, 0, 1) both;
+    animation-delay: calc(var(--stagger-index, 0) * 30ms);
+  }
+
+  /* Reduced motion override */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .skeleton-shimmer {
+      animation: none;
+      background: var(--muted);
+    }
+  }
 }
 
 /* ─────────────────────────────────────────────────────────────

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -79,9 +80,13 @@ export function TransactionList({ items }: { items: TransactionListItem[] }) {
               </span>
             </div>
 
-            <ul className="overflow-hidden rounded-xl border border-border bg-card">
+            <ul className="stagger-children overflow-hidden rounded-xl border border-border bg-card">
               {group.items.map((t, idx) => (
-                <li key={t.id} className={idx > 0 ? 'border-t border-border' : undefined}>
+                <li
+                  key={t.id}
+                  className={idx > 0 ? 'border-t border-border' : undefined}
+                  style={{ '--stagger-index': Math.min(idx, 10) } as CSSProperties}
+                >
                   <div className="group flex min-h-14 items-center gap-3 px-3.5 py-2 transition-colors hover:bg-secondary/50">
                     <Link
                       href={`/transactions/${t.id}/edit`}
