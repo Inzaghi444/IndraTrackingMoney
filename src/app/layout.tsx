@@ -53,6 +53,125 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" suppressHydrationWarning>
       <body className={`${jakarta.variable} ${plexMono.variable} font-sans`}>
+        {/* Splash screen — tampil saat initial load, fade out saat app siap */}
+        <div
+          id="splash"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: '#0B1211',
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <svg
+              viewBox="0 0 120 120"
+              style={{
+                width: '80px',
+                height: '80px',
+                animation: 'splash-logo-in 800ms cubic-bezier(0.2,0,0,1) both',
+              }}
+            >
+              <rect
+                x="20"
+                y="80"
+                width="16"
+                height="20"
+                rx="8"
+                fill="#1E2A29"
+                style={{
+                  animation: 'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 200ms both',
+                  transformOrigin: 'center bottom',
+                }}
+              />
+              <rect
+                x="52"
+                y="60"
+                width="16"
+                height="40"
+                rx="8"
+                fill="#1E2A29"
+                style={{
+                  animation: 'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 300ms both',
+                  transformOrigin: 'center bottom',
+                }}
+              />
+              <rect
+                x="84"
+                y="40"
+                width="16"
+                height="60"
+                rx="8"
+                fill="#C8F03A"
+                style={{
+                  animation:
+                    'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 400ms both, splash-shimmer 1600ms ease-in-out 1000ms infinite',
+                  transformOrigin: 'center bottom',
+                }}
+              />
+              <polyline
+                points="28,88 60,68 92,48 108,32"
+                fill="none"
+                stroke="#34D399"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray="100"
+                strokeDashoffset="100"
+                style={{
+                  animation: 'splash-line 800ms ease-out 600ms both',
+                }}
+              />
+              <circle
+                cx="108"
+                cy="32"
+                r="4"
+                fill="#34D399"
+                opacity="0"
+                style={{
+                  animation: 'splash-dot 400ms ease-out 1200ms both',
+                }}
+              />
+            </svg>
+            <p
+              style={{
+                marginTop: '16px',
+                fontSize: '14px',
+                fontWeight: 600,
+                letterSpacing: '-0.01em',
+                color: '#F3F6F4',
+                animation: 'splash-fade-in 600ms ease-out 800ms both',
+              }}
+            >
+              IndraTrackingMoney
+            </p>
+          </div>
+        </div>
+
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+(function() {
+  var splash = document.getElementById('splash');
+  function hide() {
+    if (splash) {
+      splash.style.animation = 'splash-fade-out 400ms ease-out forwards';
+      setTimeout(function() { splash.remove(); }, 400);
+    }
+  }
+  if (document.readyState === 'complete') {
+    setTimeout(hide, 800);
+  } else {
+    window.addEventListener('load', function() { setTimeout(hide, 800); });
+  }
+})();
+`,
+          }}
+        />
+
         <Providers>{children}</Providers>
       </body>
     </html>

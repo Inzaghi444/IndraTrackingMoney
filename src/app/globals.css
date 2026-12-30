@@ -117,6 +117,63 @@
     animation: dt-ring-grow 0.6s cubic-bezier(0.2, 0, 0, 1) forwards;
   }
 
+  /* Splash screen (initial load) */
+  @keyframes splash-fade-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  @keyframes splash-logo-in {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes splash-bar {
+    from {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+    to {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+  @keyframes splash-line {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes splash-dot {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes splash-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes splash-shimmer {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.65;
+    }
+  }
+
   /* Fase 3: ilustrasi landing & auth */
   .animate-coin-spin {
     animation: dt-coin-spin 6s linear infinite;
