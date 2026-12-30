@@ -10,6 +10,7 @@ import { WalletIcon } from '@/components/wallets/wallet-icon';
 import { ProfileForm } from '@/components/settings/profile-form';
 import { ChangePasswordDialog } from '@/components/settings/change-password-dialog';
 import { PushReminderToggle } from '@/components/settings/push-reminder-toggle';
+import { InstallAppCard } from '@/components/settings/install-app-card';
 import { getVapidPublicKey } from '@/lib/push';
 
 export const metadata = { title: 'Pengaturan' };
@@ -102,6 +103,15 @@ export default async function SettingsPage() {
           <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
             Tambah dompet, atur saldo awal, atau transfer antar dompet di halaman Dompet
           </p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Aplikasi</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <InstallAppCard />
         </CardContent>
       </Card>
 

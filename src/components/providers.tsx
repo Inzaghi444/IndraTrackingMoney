@@ -4,6 +4,8 @@ import * as React from 'react';
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
 import { Toaster } from 'sonner';
 
+import { ServiceWorkerRegister } from '@/components/pwa/service-worker-register';
+
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <NextThemesProvider
@@ -13,6 +15,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       disableTransitionOnChange
     >
       {children}
+      <ServiceWorkerRegister />
       <Toaster
         position="top-center"
         toastOptions={{

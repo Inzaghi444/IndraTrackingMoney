@@ -1,4 +1,4 @@
-/* Service Worker untuk Web Push pengingat harian IndraTrackingMoney. */
+/* Service Worker untuk PWA + Web Push pengingat harian IndraTrackingMoney. */
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -7,6 +7,10 @@ self.addEventListener('install', () => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(self.clients.claim());
 });
+
+// Handler fetch no-op: memenuhi syarat installability PWA di browser lama.
+// Sengaja tanpa cache agar data keuangan selalu segar dari server.
+self.addEventListener('fetch', () => {});
 
 self.addEventListener('push', (event) => {
   let data = {
@@ -28,6 +32,8 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(data.title, {
       body: data.body,
       tag: data.tag,
+      icon: '/icons/icon-192.png',
+      badge: '/icons/icon-192.png',
       data: { url: data.url || '/dashboard' },
       vibrate: [80, 40, 80],
     }),
