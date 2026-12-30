@@ -122,6 +122,14 @@
     to {
       opacity: 0;
       visibility: hidden;
+      pointer-events: none;
+    }
+  }
+  @keyframes splash-auto-hide {
+    to {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
   }
   @keyframes splash-logo-in {

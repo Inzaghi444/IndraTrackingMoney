@@ -64,6 +64,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             alignItems: 'center',
             justifyContent: 'center',
             backgroundColor: '#0B1211',
+            // Pengaman CSS murni: splash selalu memudar sendiri setelah 2.2s
+            // walau JS gagal jalan / hydration mismatch mengganti node.
+            animation: 'splash-auto-hide 400ms ease-out 2200ms forwards',
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -155,17 +158,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{
             __html: `
 (function() {
-  var splash = document.getElementById('splash');
-  function hide() {
-    if (splash) {
+  function run() {
+    var splash = document.getElementById('splash');
+    if (!splash) return;
+    var hidden = false;
+    function hide() {
+      if (hidden) return;
+      hidden = true;
       splash.style.animation = 'splash-fade-out 400ms ease-out forwards';
-      setTimeout(function() { splash.remove(); }, 400);
+      setTimeout(function() {
+        if (splash && splash.parentNode) splash.remove();
+      }, 400);
     }
+    if (document.readyState === 'complete') {
+      setTimeout(hide, 800);
+    } else {
+      window.addEventListener('load', function() { setTimeout(hide, 800); });
+    }
+    // Fallback: paksa hide maksimal 3 detik walau load event gagal
+    setTimeout(hide, 3000);
   }
-  if (document.readyState === 'complete') {
-    setTimeout(hide, 800);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
   } else {
-    window.addEventListener('load', function() { setTimeout(hide, 800); });
+    run();
   }
 })();
 `,
