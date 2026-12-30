@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { EmptyIllustration } from '@/components/shared/empty-illustration';
 
 export function EmptyState({
   icon,
@@ -6,12 +7,15 @@ export function EmptyState({
   description,
   action,
   className,
+  illustrationKind,
 }: {
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   title: string;
   description?: string;
   action?: React.ReactNode;
   className?: string;
+  /** Ilustrasi SVG animasi (Fase 2). Jika ada, icon diabaikan. */
+  illustrationKind?: 'receipt' | 'chart' | 'budget' | 'search';
 }) {
   return (
     <div
@@ -20,7 +24,13 @@ export function EmptyState({
         className,
       )}
     >
-      <div className="mb-2.5 text-muted-foreground">{icon}</div>
+      {illustrationKind ? (
+        <div className="mb-3">
+          <EmptyIllustration kind={illustrationKind} />
+        </div>
+      ) : (
+        icon && <div className="mb-2.5 text-muted-foreground">{icon}</div>
+      )}
       <p className="text-sm font-medium">{title}</p>
       {description && (
         <p className="mt-1 max-w-xs text-xs leading-relaxed text-muted-foreground">

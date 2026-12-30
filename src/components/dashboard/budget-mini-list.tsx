@@ -1,8 +1,7 @@
 import Link from 'next/link';
-import { Target } from 'lucide-react';
 import type { BudgetStatus } from '@/server/queries/budgets';
 import { formatRupiah, formatPercent } from '@/lib/money';
-import { Progress } from '@/components/ui/progress';
+import { GrowProgress } from '@/components/ui/grow-progress';
 import { EmptyState } from '@/components/shared/empty-state';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -17,7 +16,7 @@ export function BudgetMiniList({ budgets }: { budgets: BudgetStatus[] }) {
   if (budgets.length === 0) {
     return (
       <EmptyState
-        icon={<Target className="size-5" strokeWidth={1.75} />}
+        illustrationKind="budget"
         title="Belum ada anggaran"
         description="Tetapkan batas pengeluaran bulanan agar kamu dapat peringatan sebelum jebol."
         action={
@@ -32,7 +31,7 @@ export function BudgetMiniList({ budgets }: { budgets: BudgetStatus[] }) {
 
   return (
     <div className="space-y-4">
-      {budgets.map((b) => {
+      {budgets.map((b, idx) => {
         const style = stateStyles[b.state];
         return (
           <div key={b.id}>
@@ -43,7 +42,11 @@ export function BudgetMiniList({ budgets }: { budgets: BudgetStatus[] }) {
               </span>
             </div>
 
-            <Progress value={Math.min(b.percent, 100)} indicatorClassName={style.bar} />
+            <GrowProgress
+              value={b.percent}
+              indicatorClassName={style.bar}
+              delay={idx * 60}
+            />
 
             <div className="mt-1.5 flex items-baseline justify-between gap-2">
               <span className="tabular text-[11px] text-muted-foreground">

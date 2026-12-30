@@ -80,8 +80,22 @@ export function ComparisonChart({ data }: { data: ComparisonPoint[] }) {
               }}
             />
 
-            <Bar dataKey="income" fill="var(--chart-2)" radius={[4, 4, 0, 0]} maxBarSize={26} />
-            <Bar dataKey="expense" fill="var(--chart-1)" radius={[4, 4, 0, 0]} maxBarSize={26} />
+            <Bar
+              dataKey="income"
+              fill="var(--chart-2)"
+              radius={[4, 4, 0, 0]}
+              maxBarSize={26}
+              animationDuration={420}
+              animationEasing="ease-out"
+            />
+            <Bar
+              dataKey="expense"
+              fill="var(--chart-1)"
+              radius={[4, 4, 0, 0]}
+              maxBarSize={26}
+              animationDuration={420}
+              animationEasing="ease-out"
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>

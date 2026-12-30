@@ -70,7 +70,7 @@ export function CashflowChart({ data }: { data: CashflowPoint[] }) {
 
       {!hasData ? (
         <EmptyState
-          icon={<BarChart3 className="size-5" strokeWidth={1.75} />}
+          illustrationKind="chart"
           title="Belum ada data"
           description="Grafik muncul setelah kamu mencatat transaksi pertama."
           className="border-0 py-10"
@@ -142,12 +142,16 @@ export function CashflowChart({ data }: { data: CashflowPoint[] }) {
                     fill="var(--chart-2)"
                     radius={[4, 4, 0, 0]}
                     maxBarSize={18}
+                    animationDuration={420}
+                    animationEasing="ease-out"
                   />
                   <Bar
                     dataKey="expense"
                     fill="var(--chart-1)"
                     radius={[4, 4, 0, 0]}
                     maxBarSize={18}
+                    animationDuration={420}
+                    animationEasing="ease-out"
                   />
                 </BarChart>
               ) : (
@@ -199,6 +203,8 @@ export function CashflowChart({ data }: { data: CashflowPoint[] }) {
                     fillOpacity={0.08}
                     dot={false}
                     activeDot={{ r: 3, strokeWidth: 0 }}
+                    animationDuration={420}
+                    animationEasing="ease-out"
                   />
                 </AreaChart>
               )}

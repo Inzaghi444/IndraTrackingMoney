@@ -8,8 +8,12 @@ function Progress({
   className,
   value,
   indicatorClassName,
+  animated = true,
   ...props
-}: React.ComponentProps<typeof ProgressPrimitive.Root> & { indicatorClassName?: string }) {
+}: React.ComponentProps<typeof ProgressPrimitive.Root> & {
+  indicatorClassName?: string;
+  animated?: boolean;
+}) {
   return (
     <ProgressPrimitive.Root
       className={cn('relative h-1.5 w-full overflow-hidden rounded-full bg-secondary', className)}
@@ -17,7 +21,8 @@ function Progress({
     >
       <ProgressPrimitive.Indicator
         className={cn(
-          'h-full w-full flex-1 rounded-full bg-primary transition-transform duration-300 ease-out',
+          'h-full w-full flex-1 rounded-full bg-primary',
+          animated && 'transition-transform duration-300 ease-out',
           indicatorClassName,
         )}
         style={{ transform: `translateX(-${100 - (value ?? 0)}%)` }}

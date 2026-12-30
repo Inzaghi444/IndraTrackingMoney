@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import { Receipt } from 'lucide-react';
 import { CategoryIcon } from '@/components/shared/category-icon';
 import { MoneyAmount } from '@/components/shared/money-amount';
 import { EmptyState } from '@/components/shared/empty-state';
@@ -22,7 +21,7 @@ export function RecentTransactions({ items }: { items: RecentItem[] }) {
   if (items.length === 0) {
     return (
       <EmptyState
-        icon={<Receipt className="size-5" strokeWidth={1.75} />}
+        illustrationKind="receipt"
         title="Belum ada transaksi"
         description="Catat pengeluaran pertamamu supaya ringkasan di halaman ini mulai terisi."
         className="border-0 py-8"

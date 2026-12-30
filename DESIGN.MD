@@ -33,6 +33,12 @@
   - Button press: `active:scale-[0.97]` 150ms.
   - Theme toggle: ikon matahari/bulan rotasi-crossfade 200ms.
   - Skeleton: shimmer horizontal 1.6s infinite.
+- State & moments (Fase 2):
+  - Success check: centang digambar bertahap 320ms (delay 140ms setelah lingkaran pop 260ms) saat transaksi tersimpan.
+  - Budget progress: bar mengisi dari 0 ke nilai target (easeOutCubic 480ms, stagger 60ms).
+  - Empty state: ilustrasi SVG digambar bertahap 700ms + float 3.2s, motif per konteks (receipt/chart/budget/search).
+  - Undo delete: baris meluncur keluar ke kiri 200ms sebelum dihapus, toast "Urungkan" 6 detik.
+  - Chart Recharts: durasi disamakan 420ms ease-out.
 - Reduced motion: semua animasi 0.01ms (wajib hormati `prefers-reduced-motion`).
 - Prinsip: motion = umpan balik, bukan dekorasi; jangan ganggu angka uang.
 

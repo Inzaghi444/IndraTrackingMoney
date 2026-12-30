@@ -1,4 +1,3 @@
-import { ChartPie } from 'lucide-react';
 import type { CategorySlice } from '@/server/queries/dashboard';
 import { formatRupiah, formatPercent } from '@/lib/money';
 import { EmptyState } from '@/components/shared/empty-state';
@@ -14,7 +13,7 @@ export function CategoryBreakdown({ slices }: { slices: CategorySlice[] }) {
   if (total === 0) {
     return (
       <EmptyState
-        icon={<ChartPie className="size-5" strokeWidth={1.75} />}
+        illustrationKind="chart"
         title="Belum ada pengeluaran"
         description="Komposisi kategori muncul setelah kamu mencatat pengeluaran."
         className="border-0 py-8"

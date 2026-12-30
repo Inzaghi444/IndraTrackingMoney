@@ -39,12 +39,65 @@
     0% { background-position: -200% 0; }
     100% { background-position: 200% 0; }
   }
+  @keyframes dt-draw {
+    from { stroke-dashoffset: var(--draw-length, 100); }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes dt-check-draw {
+    from { stroke-dashoffset: 32; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes dt-check-pop {
+    0% { opacity: 0; transform: scale(0.82); }
+    60% { opacity: 1; transform: scale(1.04); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes dt-slide-out-left {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(-14px); }
+  }
+  @keyframes dt-empty-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  @keyframes dt-ring-grow {
+    from { stroke-dashoffset: var(--ring-length, 100); }
+    to { stroke-dashoffset: 0; }
+  }
 
   /* Animasi komponen */
   .animate-fade-in { animation: dt-fade-in 0.12s cubic-bezier(0.2, 0, 0, 1); }
   .animate-fade-out { animation: dt-fade-out 0.12s cubic-bezier(0.2, 0, 0, 1); }
   .animate-slide-up { animation: dt-slide-up 0.16s cubic-bezier(0.2, 0, 0, 1); }
   .animate-pop-in { animation: dt-pop-in 0.22s cubic-bezier(0.2, 0, 0, 1); }
+
+  /* Checkmark sukses: lingkaran pop lalu garis digambar (fase 2) */
+  .animate-check-pop { animation: dt-check-pop 0.26s cubic-bezier(0.2, 0, 0, 1) both; }
+  .animate-check-draw {
+    stroke-dasharray: 32;
+    stroke-dashoffset: 32;
+    animation: dt-check-draw 0.32s cubic-bezier(0.2, 0, 0, 1) 0.14s forwards;
+  }
+
+  /* Baris keluar saat dihapus (undo) */
+  .animate-slide-out-left {
+    animation: dt-slide-out-left 0.2s cubic-bezier(0.2, 0, 0, 1) forwards;
+  }
+
+  /* Ilustrasi empty state: garis digambar bertahap */
+  .empty-draw {
+    stroke-dasharray: var(--draw-length, 100);
+    stroke-dashoffset: var(--draw-length, 100);
+    animation: dt-draw 0.7s cubic-bezier(0.2, 0, 0, 1) 0.1s forwards;
+  }
+  .empty-float { animation: dt-empty-float 3.2s ease-in-out infinite; }
+
+  /* Progress bar: lingkaran/bar tumbuh dari 0 */
+  .animate-ring-grow {
+    stroke-dasharray: var(--ring-length, 100);
+    stroke-dashoffset: var(--ring-length, 100);
+    animation: dt-ring-grow 0.6s cubic-bezier(0.2, 0, 0, 1) forwards;
+  }
 
   /* Radix state transitions */
   [data-slot='dialog-overlay'][data-state='open'] { animation: dt-fade-in 0.12s cubic-bezier(0.2, 0, 0, 1); }

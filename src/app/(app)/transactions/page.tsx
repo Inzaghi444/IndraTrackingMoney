@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { Download, Receipt } from 'lucide-react';
+import { Download } from 'lucide-react';
 
 import { requireUser } from '@/lib/session';
 import { listTransactions, getFilterOptions, getFilteredTotals } from '@/server/queries/transactions';
@@ -120,7 +120,11 @@ export default async function TransactionsPage({
 
       {data.items.length === 0 ? (
         <EmptyState
-          icon={<Receipt className="size-5" />}
+          illustrationKind={
+            filters.search || filters.categoryId || filters.type || filters.tag
+              ? 'search'
+              : 'receipt'
+          }
           title={
             filters.search || filters.categoryId || filters.type || filters.tag
               ? 'Tidak ada transaksi yang cocok'

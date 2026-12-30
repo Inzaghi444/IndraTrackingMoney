@@ -1,6 +1,6 @@
 import type { BudgetStatus } from '@/server/queries/budgets';
 import { formatRupiah, formatPercent } from '@/lib/money';
-import { Progress } from '@/components/ui/progress';
+import { GrowProgress } from '@/components/ui/grow-progress';
 import { Card } from '@/components/ui/card';
 import { DeleteBudgetButton } from '@/components/budgets/budget-form-dialog';
 import { cn } from '@/lib/utils';
@@ -65,7 +65,7 @@ export function BudgetCard({ budget }: { budget: BudgetStatus }) {
           </span>
         </div>
 
-        <Progress value={Math.min(budget.percent, 100)} indicatorClassName={state.bar} />
+        <GrowProgress value={budget.percent} indicatorClassName={state.bar} />
 
         <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <span

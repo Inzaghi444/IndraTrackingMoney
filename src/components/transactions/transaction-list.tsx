@@ -11,6 +11,7 @@ import { CategoryIcon } from '@/components/shared/category-icon';
 import { MoneyAmount } from '@/components/shared/money-amount';
 import { formatFriendlyDate } from '@/lib/dates';
 import { formatRupiah } from '@/lib/money';
+import { cn } from '@/lib/utils';
 import { deleteTransaction, restoreTransaction } from '@/server/actions/transactions';
 import type { TransactionListItem } from '@/server/queries/transactions';
 
@@ -23,40 +24,45 @@ export function TransactionList({ items }: { items: TransactionListItem[] }) {
   const router = useRouter();
   const [, startTransition] = useTransition();
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [removingId, setRemovingId] = useState<string | null>(null);
 
   const groups = groupByDate(items);
 
   function handleDelete(item: TransactionListItem) {
-    setDeletingId(item.id);
+    setRemovingId(item.id);
 
-    startTransition(async () => {
-      const result = await deleteTransaction({ id: item.id });
-      setDeletingId(null);
+    window.setTimeout(() => {
+      setDeletingId(item.id);
+      startTransition(async () => {
+        const result = await deleteTransaction({ id: item.id });
+        setDeletingId(null);
 
-      if (!result.ok) {
-        toast.error(result.error);
-        return;
-      }
+        if (!result.ok) {
+          setRemovingId(null);
+          toast.error(result.error);
+          return;
+        }
 
-      toast.success('Transaksi dihapus', {
-        description: item.description,
-        action: {
-          label: 'Urungkan',
-          onClick: async () => {
-            const restore = await restoreTransaction({ id: item.id });
-            if (restore.ok) {
-              toast.success('Transaksi dikembalikan');
-              router.refresh();
-            } else {
-              toast.error('Gagal mengembalikan transaksi');
-            }
+        toast.success('Transaksi dihapus', {
+          description: item.description,
+          action: {
+            label: 'Urungkan',
+            onClick: async () => {
+              const restore = await restoreTransaction({ id: item.id });
+              if (restore.ok) {
+                toast.success('Transaksi dikembalikan');
+                router.refresh();
+              } else {
+                toast.error('Gagal mengembalikan transaksi');
+              }
+            },
           },
-        },
-        duration: 6000,
-      });
+          duration: 6000,
+        });
 
-      router.refresh();
-    });
+        router.refresh();
+      });
+    }, 190);
   }
 
   return (
@@ -84,7 +90,10 @@ export function TransactionList({ items }: { items: TransactionListItem[] }) {
               {group.items.map((t, idx) => (
                 <li
                   key={t.id}
-                  className={idx > 0 ? 'border-t border-border' : undefined}
+                  className={cn(
+                    idx > 0 && 'border-t border-border',
+                    removingId === t.id && 'animate-slide-out-left',
+                  )}
                   style={{ '--stagger-index': Math.min(idx, 10) } as CSSProperties}
                 >
                   <div className="group flex min-h-14 items-center gap-3 px-3.5 py-2 transition-colors hover:bg-secondary/50">

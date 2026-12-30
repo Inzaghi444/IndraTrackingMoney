@@ -20,6 +20,7 @@ import {
 import { MoneyInput } from '@/components/shared/money-input';
 import { CategoryPicker, type CategoryOption } from '@/components/shared/category-picker';
 import { TagInput } from '@/components/shared/tag-input';
+import { SuccessCheck } from '@/components/shared/success-check';
 import { createTransactionSchema } from '@/lib/validators/transaction';
 import { createTransaction, updateTransaction } from '@/server/actions/transactions';
 import { toDateString, nowInAppTz } from '@/lib/dates';
@@ -69,6 +70,7 @@ export function TransactionForm({
 }: TransactionFormProps) {
   const router = useRouter();
   const [pending, setPending] = React.useState(false);
+  const [showSuccess, setShowSuccess] = React.useState(false);
 
   const {
     control,
@@ -148,12 +150,20 @@ export function TransactionForm({
       }
 
       router.refresh();
-      onSuccess?.();
+      // Beri momen singkat "berhasil" sebelum dialog ditutup / halaman pindah.
+      if (onSuccess) {
+        setShowSuccess(true);
+        window.setTimeout(onSuccess, 420);
+      }
     } catch {
       toast.error('Gagal menyimpan. Cek koneksi lalu coba lagi.');
     } finally {
       setPending(false);
     }
+  }
+
+  if (showSuccess) {
+    return <SuccessCheck label="Transaksi tersimpan" />;
   }
 
   return (
