@@ -46,8 +46,26 @@ model User {
   budgets      Budget[]
   recurringTransactions RecurringTransaction[]
   tags         Tag[]
+  pushSubscriptions PushSubscription[]
 
   @@map("user")
+}
+
+// Push notification subscriptions untuk pengingat harian
+model PushSubscription {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  endpoint   String   @unique
+  p256dh     String   // public key untuk enkripsi
+  auth       String   // auth secret
+  userAgent  String?  @map("user_agent") @db.VarChar(255)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_subscriptions")
 }
 
 model Session {

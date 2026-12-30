@@ -143,11 +143,10 @@ Sudah: auth, CRUD transaksi (+soft delete/undo), kategori sistem & kustom
 dengan sub-kategori, dashboard (KPI, arus kas, donut, budget, transaksi terbaru),
 riwayat + pencarian + filter + pagination, laporan harian/mingguan/bulanan,
 anggaran total & per kategori dengan indikator 80%/100% dan proyeksi,
-dark mode, responsive mobile-first.
+multi-dompet + transfer, transaksi berulang, tag, ekspor CSV, pengingat harian
+lewat Web Push, dark mode, responsive mobile-first.
 
-Belum (fase berikutnya): multi-dompet penuh & transfer (tabel sudah ada,
-UI belum), transaksi berulang, PWA/offline, target tabungan, ekspor CSV,
-impor mutasi bank, notifikasi push.
+Belum (fase berikutnya): PWA/offline penuh, target tabungan, impor mutasi bank.
 
 ## Deploy
 
@@ -159,3 +158,36 @@ npm run build
 ```
 
 Tidak ada yang terikat ke Postgres lokal — skema sepenuhnya portabel.
+
+## Environment variables
+
+Lihat `.env.example`. Yang wajib di produksi:
+
+| Variable | Dipakai untuk |
+|---|---|
+| `DATABASE_URL` | Koneksi Postgres (Neon) |
+| `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Sesi login (Better Auth) |
+| `NEXT_PUBLIC_APP_URL` | Origin aplikasi untuk tautan email |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Email reset password (Resend) |
+| `CRON_SECRET` | Autentikasi endpoint `/api/cron/*` (header `Authorization: Bearer …`) |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Kunci publik Web Push (dibaca browser) |
+| `VAPID_PRIVATE_KEY` | Kunci privat Web Push (hanya server) |
+| `VAPID_SUBJECT` | `mailto:` pengirim push, opsional |
+
+Generate pasangan kunci VAPID sekali, lalu simpan di dashboard hosting:
+
+```bash
+node -e "console.log(require('web-push').generateVAPIDKeys())"
+```
+
+## Pengingat harian (Web Push)
+
+Kalau user mengaktifkan **Pengaturan → Notifikasi → Pengingat harian**, browser
+berlangganan Web Push (`public/sw.js`). Setiap hari jam 20:00 WIB, Vercel Cron
+memanggil `/api/cron/daily-reminder`; endpoint itu mencari user yang punya
+subscription tapi belum mencatat transaksi hari itu (dihitung per timezone
+user) lalu mengirim satu notifikasi. Subscription yang sudah mati (HTTP 404/410)
+dibersihkan otomatis.
+
+Cron dijadwalkan di `vercel.json` (`0 13 * * *` UTC = 20:00 WIB), di samping
+cron transaksi berulang (`0 17 * * *` UTC = 00:00 WIB).

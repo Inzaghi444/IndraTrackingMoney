@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { WalletIcon } from '@/components/wallets/wallet-icon';
 import { ProfileForm } from '@/components/settings/profile-form';
 import { ChangePasswordDialog } from '@/components/settings/change-password-dialog';
+import { PushReminderToggle } from '@/components/settings/push-reminder-toggle';
+import { getVapidPublicKey } from '@/lib/push';
 
 export const metadata = { title: 'Pengaturan' };
 
@@ -99,6 +101,19 @@ export default async function SettingsPage() {
 
           <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
             Tambah dompet, atur saldo awal, atau transfer antar dompet di halaman Dompet
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Notifikasi</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <PushReminderToggle vapidPublicKey={getVapidPublicKey()} />
+          <p className="border-t border-border pt-3 text-[11px] leading-relaxed text-muted-foreground">
+            Pengingat hanya dikirim ke perangkat ini setelah kamu mengizinkan notifikasi.
+            Bisa dimatikan kapan saja.
           </p>
         </CardContent>
       </Card>
