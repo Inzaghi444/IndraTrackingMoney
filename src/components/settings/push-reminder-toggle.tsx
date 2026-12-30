@@ -119,6 +119,25 @@ export function PushReminderToggle({ vapidPublicKey }: { vapidPublicKey: string 
     }
   }
 
+  async function sendTest() {
+    setPending(true);
+    try {
+      const response = await fetch('/api/notifications/test');
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        toast.error(data?.error ?? 'Gagal mengirim test notifikasi.');
+        return;
+      }
+
+      toast.success(data?.message ?? 'Test notifikasi terkirim.');
+    } catch {
+      toast.error('Gagal mengirim test notifikasi. Cek koneksi lalu coba lagi.');
+    } finally {
+      setPending(false);
+    }
+  }
+
   async function disable() {
     setPending(true);
     try {
@@ -180,6 +199,17 @@ export function PushReminderToggle({ vapidPublicKey }: { vapidPublicKey: string 
             onCheckedChange={(checked) => (checked ? enable() : disable())}
             aria-label="Aktifkan pengingat harian"
           />
+          {enabled && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={sendTest}
+              disabled={pending}
+              className="text-xs"
+            >
+              Test
+            </Button>
+          )}
         </div>
       )}
     </div>
