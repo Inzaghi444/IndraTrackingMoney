@@ -10,11 +10,11 @@ const globalForPrisma = globalThis as unknown as {
 function createClient() {
   const adapter = new PrismaPg({
     connectionString: process.env.DATABASE_URL!,
-    // Neon memutus koneksi idle; keepAlive + batas pool kecil membuat
-    // koneksi lebih stabil dan tidak membuka terlalu banyak socket.
-    max: 5,
-    idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 10_000,
+    // Neon serverless: cold start bisa lambat. Timeout diperbesar agar
+    // tidak langsung gagal saat koneksi pertama dibuka.
+    max: 3,
+    idleTimeoutMillis: 60_000,
+    connectionTimeoutMillis: 20_000,
     keepAlive: true,
   });
 

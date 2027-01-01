@@ -4,12 +4,15 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { auth } from '@/lib/auth';
+import { withRetry } from '@/lib/db-retry';
 
 /**
  * Session di-cache per request supaya layout + page tidak query dua kali.
+ * Pakai retry untuk tahan Neon cold start yang bisa 15-30 detik.
  */
 export const getSession = cache(async () => {
-  return auth.api.getSession({ headers: await headers() });
+  const h = await headers();
+  return withRetry(() => auth.api.getSession({ headers: h }), 'getSession', 1);
 });
 
 /**

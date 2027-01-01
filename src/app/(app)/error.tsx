@@ -7,10 +7,10 @@ import { Button } from '@/components/ui/button';
 
 export default function AppError({
   error,
-  reset,
+  retry,
 }: {
-  error: Error & { digest?: string };
-  reset: () => void;
+  error: unknown;
+  retry: () => void;
 }) {
   useEffect(() => {
     console.error(error);
@@ -23,16 +23,13 @@ export default function AppError({
       </div>
       <h1 className="text-lg font-semibold">Ada yang tidak berjalan lancar</h1>
       <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-        Halaman gagal dimuat. Coba lagi — kalau masih gagal, periksa koneksi database atau
-        kembali beberapa saat lagi.
+        Halaman gagal dimuat. Coba lagi — kalau masih gagal, koneksi database mungkin
+        sedang lambat. Data kamu tetap aman.
       </p>
-      <Button className="mt-5" onClick={reset}>
+      <Button className="mt-5" onClick={retry}>
         <RefreshCw className="size-4" strokeWidth={1.75} />
         Coba lagi
       </Button>
-      {error.digest && (
-        <p className="mt-4 text-[11px] text-muted-foreground">Kode kesalahan: {error.digest}</p>
-      )}
     </div>
   );
 }

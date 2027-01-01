@@ -9,14 +9,22 @@ import { useEffect } from 'react';
  */
 export default function GlobalError({
   error,
-  reset,
+  retry,
 }: {
-  error: Error & { digest?: string };
-  reset: () => void;
+  error: unknown;
+  retry: () => void;
 }) {
   useEffect(() => {
     console.error(error);
   }, [error]);
+
+  const message = error instanceof Error ? error.message : '';
+  const msg = message.toLowerCase();
+  const isDatabaseError =
+    msg.includes('timeout') ||
+    msg.includes('connection') ||
+    msg.includes('prisma') ||
+    msg.includes('database');
 
   return (
     <html lang="id">
@@ -39,10 +47,11 @@ export default function GlobalError({
             Aplikasi gagal dimuat
           </h1>
           <p style={{ fontSize: 14, lineHeight: 1.6, color: '#8b9a97', margin: '0 0 20px' }}>
-            Terjadi kesalahan tak terduga. Coba muat ulang halaman. Kalau masalah berlanjut,
-            periksa konfigurasi database dan environment.
+            {isDatabaseError
+              ? 'Koneksi ke database gagal atau terlalu lambat. Ini biasa terjadi saat cold start (pertama dibuka setelah lama tidak aktif). Coba lagi — data kamu tetap aman.'
+              : 'Terjadi kesalahan tak terduga. Coba muat ulang halaman. Kalau masalah berlanjut, periksa konfigurasi database dan environment.'}
           </p>
-          {error.message && (
+          {message && (
             <p
               style={{
                 fontSize: 11,
@@ -57,11 +66,11 @@ export default function GlobalError({
                 wordBreak: 'break-word',
               }}
             >
-              {error.message}
+              {message}
             </p>
           )}
           <button
-            onClick={reset}
+            onClick={retry}
             style={{
               background: '#c8f03a',
               color: '#0b1211',
@@ -75,11 +84,6 @@ export default function GlobalError({
           >
             Coba lagi
           </button>
-          {error.digest && (
-            <p style={{ marginTop: 16, fontSize: 11, color: '#8b9a97' }}>
-              Kode kesalahan: {error.digest}
-            </p>
-          )}
         </main>
       </body>
     </html>

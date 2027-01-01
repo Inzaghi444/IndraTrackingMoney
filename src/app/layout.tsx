@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             justifyContent: 'center',
             backgroundColor: '#0B1211',
             overflow: 'hidden',
-            animation: 'splash-auto-hide 400ms ease-out 1400ms forwards',
+            animation: 'splash-auto-hide 350ms ease-out 1000ms forwards',
           }}
           suppressHydrationWarning
         >
@@ -274,12 +274,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       }, 400);
     }
     if (document.readyState === 'complete') {
-      setTimeout(hide, 600);
+      setTimeout(hide, 300);
     } else {
-      window.addEventListener('load', function() { setTimeout(hide, 600); });
+      window.addEventListener('load', function() { setTimeout(hide, 300); });
     }
-    // Fallback: paksa hide maksimal 2 detik walau load event gagal
-    setTimeout(hide, 2000);
+    // Fallback: paksa hide maksimal 1.4 detik walau load event gagal
+    setTimeout(hide, 1400);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', run);
