@@ -167,7 +167,7 @@ export function TransactionForm({
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 animate-fade-in" noValidate>
       {/* Tipe transaksi */}
       <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-muted p-0.5">
         {(
@@ -205,7 +205,6 @@ export function TransactionForm({
               value={field.value}
               onChange={field.onChange}
               invalid={!!errors.amount}
-              autoFocus
             />
           )}
         />

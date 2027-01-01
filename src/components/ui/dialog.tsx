@@ -18,7 +18,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        'fixed inset-0 z-50 bg-black/70',
+        'fixed inset-0 z-50 bg-black/60',
         className,
       )}
       {...props}
