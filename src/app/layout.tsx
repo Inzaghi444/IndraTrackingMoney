@@ -64,81 +64,161 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             alignItems: 'center',
             justifyContent: 'center',
             backgroundColor: '#0B1211',
+            overflow: 'hidden',
             // Pengaman CSS murni: splash selalu memudar sendiri setelah 2.2s
             // walau JS gagal jalan / hydration mismatch mengganti node.
             animation: 'splash-auto-hide 400ms ease-out 2200ms forwards',
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <svg
-              viewBox="0 0 120 120"
+          {/* Glow radial lime di belakang logo */}
+          <div
+            aria-hidden
+            style={{
+              position: 'absolute',
+              width: '280px',
+              height: '280px',
+              borderRadius: '50%',
+              background:
+                'radial-gradient(circle, rgba(200,240,58,0.22) 0%, rgba(200,240,58,0.06) 40%, transparent 70%)',
+              animation: 'splash-glow-pulse 2800ms ease-in-out infinite',
+              pointerEvents: 'none',
+            }}
+          />
+
+          {/* Partikel lime/emerald melayang naik */}
+          {[
+            { x: '28%', y: '58%', size: '5px', color: '#C8F03A', delay: '0ms', dur: '2400ms', drift: '8px' },
+            { x: '68%', y: '54%', size: '4px', color: '#34D399', delay: '400ms', dur: '2800ms', drift: '-10px' },
+            { x: '38%', y: '46%', size: '3px', color: '#C8F03A', delay: '900ms', dur: '2600ms', drift: '6px' },
+            { x: '74%', y: '64%', size: '3px', color: '#34D399', delay: '1400ms', dur: '3000ms', drift: '-6px' },
+            { x: '22%', y: '40%', size: '4px', color: '#C8F03A', delay: '600ms', dur: '3200ms', drift: '12px' },
+          ].map((p, i) => (
+            <span
+              key={i}
+              aria-hidden
               style={{
-                width: '80px',
-                height: '80px',
-                animation: 'splash-logo-in 800ms cubic-bezier(0.2,0,0,1) both',
+                position: 'absolute',
+                left: p.x,
+                top: p.y,
+                width: p.size,
+                height: p.size,
+                borderRadius: '50%',
+                backgroundColor: p.color,
+                opacity: 0,
+                '--drift-x': p.drift,
+                animation: `splash-particle-float ${p.dur} ease-out ${p.delay} infinite`,
+                pointerEvents: 'none',
+              } as React.CSSProperties}
+            />
+          ))}
+
+          <div
+            style={{
+              position: 'relative',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+            }}
+          >
+            {/* Logo dengan 3D tilt masuk */}
+            <div
+              style={{
+                perspective: '600px',
+                animation: 'splash-3d-tilt 900ms cubic-bezier(0.2,0,0,1) both',
               }}
             >
-              <rect
-                x="20"
-                y="80"
-                width="16"
-                height="20"
-                rx="8"
-                fill="#1E2A29"
+              <svg
+                viewBox="0 0 120 120"
                 style={{
-                  animation: 'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 200ms both',
-                  transformOrigin: 'center bottom',
+                  width: '88px',
+                  height: '88px',
+                  animation: 'splash-logo-in 800ms cubic-bezier(0.2,0,0,1) both',
                 }}
-              />
-              <rect
-                x="52"
-                y="60"
-                width="16"
-                height="40"
-                rx="8"
-                fill="#1E2A29"
-                style={{
-                  animation: 'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 300ms both',
-                  transformOrigin: 'center bottom',
-                }}
-              />
-              <rect
-                x="84"
-                y="40"
-                width="16"
-                height="60"
-                rx="8"
-                fill="#C8F03A"
-                style={{
-                  animation:
-                    'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 400ms both, splash-shimmer 1600ms ease-in-out 1000ms infinite',
-                  transformOrigin: 'center bottom',
-                }}
-              />
-              <polyline
-                points="28,88 60,68 92,48 108,32"
-                fill="none"
-                stroke="#34D399"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeDasharray="100"
-                strokeDashoffset="100"
-                style={{
-                  animation: 'splash-line 800ms ease-out 600ms both',
-                }}
-              />
-              <circle
-                cx="108"
-                cy="32"
-                r="4"
-                fill="#34D399"
-                opacity="0"
-                style={{
-                  animation: 'splash-dot 400ms ease-out 1200ms both',
-                }}
-              />
-            </svg>
+              >
+                <rect
+                  x="20"
+                  y="80"
+                  width="16"
+                  height="20"
+                  rx="8"
+                  fill="#1E2A29"
+                  style={{
+                    animation: 'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 200ms both',
+                    transformOrigin: 'center bottom',
+                  }}
+                />
+                <rect
+                  x="52"
+                  y="60"
+                  width="16"
+                  height="40"
+                  rx="8"
+                  fill="#1E2A29"
+                  style={{
+                    animation: 'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 300ms both',
+                    transformOrigin: 'center bottom',
+                  }}
+                />
+                <rect
+                  x="84"
+                  y="40"
+                  width="16"
+                  height="60"
+                  rx="8"
+                  fill="#C8F03A"
+                  style={{
+                    animation:
+                      'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 400ms both, splash-shimmer 1600ms ease-in-out 1000ms infinite',
+                    transformOrigin: 'center bottom',
+                  }}
+                />
+                {/* Shimmer sweep di atas bar lime */}
+                <rect
+                  x="84"
+                  y="40"
+                  width="16"
+                  height="60"
+                  rx="8"
+                  fill="url(#splash-sweep)"
+                  opacity="0.5"
+                  style={{
+                    animation: 'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 400ms both',
+                    transformOrigin: 'center bottom',
+                  }}
+                />
+                <defs>
+                  <linearGradient id="splash-sweep" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#fff" stopOpacity="0" />
+                    <stop offset="50%" stopColor="#fff" stopOpacity="0.8" />
+                    <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <polyline
+                  points="28,88 60,68 92,48 108,32"
+                  fill="none"
+                  stroke="#34D399"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeDasharray="100"
+                  strokeDashoffset="100"
+                  style={{
+                    animation: 'splash-line 800ms ease-out 600ms both',
+                  }}
+                />
+                <circle
+                  cx="108"
+                  cy="32"
+                  r="4"
+                  fill="#34D399"
+                  opacity="0"
+                  style={{
+                    animation: 'splash-dot 400ms ease-out 1200ms both',
+                  }}
+                />
+              </svg>
+            </div>
+
             <p
               style={{
                 marginTop: '16px',
@@ -151,6 +231,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             >
               IndraTrackingMoney
             </p>
+
+            {/* Loading dots */}
+            <div
+              aria-hidden
+              style={{
+                display: 'flex',
+                gap: '6px',
+                marginTop: '14px',
+              }}
+            >
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  style={{
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '50%',
+                    backgroundColor: '#C8F03A',
+                    opacity: 0.3,
+                    animation: `splash-dot-pulse 1400ms ease-in-out ${i * 200}ms infinite`,
+                  }}
+                />
+              ))}
+            </div>
           </div>
         </div>
 

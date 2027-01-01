@@ -181,6 +181,58 @@
       opacity: 0.65;
     }
   }
+  @keyframes splash-3d-tilt {
+    from {
+      transform: perspective(600px) rotateY(-18deg) rotateX(6deg);
+    }
+    to {
+      transform: perspective(600px) rotateY(0deg) rotateX(0deg);
+    }
+  }
+  @keyframes splash-glow-pulse {
+    0%,
+    100% {
+      opacity: 0.4;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.15);
+    }
+  }
+  @keyframes splash-particle-float {
+    0% {
+      opacity: 0;
+      transform: translateY(0) translateX(0);
+    }
+    20% {
+      opacity: 0.7;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-60px) translateX(var(--drift-x, 0));
+    }
+  }
+  @keyframes splash-shimmer-sweep {
+    0% {
+      background-position: -100% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes splash-dot-pulse {
+    0%,
+    80%,
+    100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    40% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
 
   /* Fase 3: ilustrasi landing & auth */
   .animate-coin-spin {
