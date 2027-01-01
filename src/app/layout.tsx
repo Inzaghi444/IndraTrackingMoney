@@ -65,9 +65,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             justifyContent: 'center',
             backgroundColor: '#0B1211',
             overflow: 'hidden',
-            // Pengaman CSS murni: splash selalu memudar sendiri setelah 2.2s
+            // Pengaman CSS murni: splash selalu memudar sendiri setelah 1.4s
             // walau JS gagal jalan / hydration mismatch mengganti node.
-            animation: 'splash-auto-hide 400ms ease-out 2200ms forwards',
+            animation: 'splash-auto-hide 400ms ease-out 1400ms forwards',
           }}
         >
           {/* Glow radial lime di belakang logo */}
@@ -275,12 +275,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       }, 400);
     }
     if (document.readyState === 'complete') {
-      setTimeout(hide, 800);
+      setTimeout(hide, 600);
     } else {
-      window.addEventListener('load', function() { setTimeout(hide, 800); });
+      window.addEventListener('load', function() { setTimeout(hide, 600); });
     }
-    // Fallback: paksa hide maksimal 3 detik walau load event gagal
-    setTimeout(hide, 3000);
+    // Fallback: paksa hide maksimal 2 detik walau load event gagal
+    setTimeout(hide, 2000);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', run);
