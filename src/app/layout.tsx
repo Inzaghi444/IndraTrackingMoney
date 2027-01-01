@@ -65,10 +65,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             justifyContent: 'center',
             backgroundColor: '#0B1211',
             overflow: 'hidden',
-            // Pengaman CSS murni: splash selalu memudar sendiri setelah 1.4s
-            // walau JS gagal jalan / hydration mismatch mengganti node.
             animation: 'splash-auto-hide 400ms ease-out 1400ms forwards',
           }}
+          suppressHydrationWarning
         >
           {/* Glow radial lime di belakang logo */}
           <div

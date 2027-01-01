@@ -42,6 +42,24 @@ export default function GlobalError({
             Terjadi kesalahan tak terduga. Coba muat ulang halaman. Kalau masalah berlanjut,
             periksa konfigurasi database dan environment.
           </p>
+          {error.message && (
+            <p
+              style={{
+                fontSize: 11,
+                lineHeight: 1.5,
+                color: '#b07e7e',
+                background: '#1a1515',
+                padding: '8px 10px',
+                borderRadius: 6,
+                fontFamily: 'ui-monospace, monospace',
+                margin: '0 0 20px',
+                textAlign: 'left',
+                wordBreak: 'break-word',
+              }}
+            >
+              {error.message}
+            </p>
+          )}
           <button
             onClick={reset}
             style={{
