@@ -114,7 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   function draw() {
     if (!running) return;
-    var now = Date.now(), elapsed = now - start, t = Math.min(elapsed / 1000, 1.2);
+    var now = Date.now(), elapsed = now - start, t = Math.min(elapsed / 1000, 2.0);
 
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, w, h);
@@ -128,15 +128,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ctx.fillStyle = glow;
     ctx.fillRect(cx - 140, cy - 140, 280, 280);
 
-    // 3 bars
+    // 3 bars (lebih lambat naik)
     var bars = [
-      { x: cx - 40, h: 20, color: MUTED, delay: 0 },
-      { x: cx - 8, h: 40, color: MUTED, delay: 0.1 },
-      { x: cx + 24, h: 60, color: LIME, delay: 0.2 }
+      { x: cx - 40, h: 20, color: MUTED, delay: 0.2 },
+      { x: cx - 8, h: 40, color: MUTED, delay: 0.35 },
+      { x: cx + 24, h: 60, color: LIME, delay: 0.5 }
     ];
     for (var i = 0; i < bars.length; i++) {
       var b = bars[i];
-      var bt = Math.max(0, Math.min((t - b.delay) / 0.5, 1));
+      var bt = Math.max(0, Math.min((t - b.delay) / 0.7, 1));
       var bh = b.h * ease(bt);
       var op = reduced ? 1 : Math.min(bt * 3, 1);
       ctx.fillStyle = b.color;
@@ -147,9 +147,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       ctx.globalAlpha = 1;
     }
 
-    // Shimmer bar lime
-    if (t > 0.6) {
-      var shimT = ((elapsed - 600) % 1600) / 1600;
+    // Shimmer bar lime (mulai lebih telat)
+    if (t > 0.9) {
+      var shimT = ((elapsed - 900) % 1600) / 1600;
       var shimX = bars[2].x + 16 * shimT;
       var shim = ctx.createLinearGradient(shimX - 10, 0, shimX + 10, 0);
       shim.addColorStop(0, 'rgba(255,255,255,0)');
@@ -161,8 +161,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       ctx.globalAlpha = 1;
     }
 
-    // Trend line
-    var lineT = Math.max(0, Math.min((t - 0.3) / 0.4, 1));
+    // Trend line (lebih lambat digambar)
+    var lineT = Math.max(0, Math.min((t - 0.6) / 0.6, 1));
     if (lineT > 0) {
       var pts = [[cx-36,cy+18],[cx-4,cy-2],[cx+28,cy-22],[cx+44,cy-38]];
       var seg = lineT * 3;
@@ -199,8 +199,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       }
     }
 
-    // Brand text
-    var textT = Math.max(0, Math.min((t - 0.5) / 0.4, 1));
+    // Brand text (delay lebih lama)
+    var textT = Math.max(0, Math.min((t - 0.8) / 0.5, 1));
     if (textT > 0) {
       ctx.fillStyle = '#F3F6F4';
       ctx.font = '600 14px ui-sans-serif, system-ui, sans-serif';
@@ -255,13 +255,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         if (splash) splash.style.display = 'none';
       }, 380);
     }
-    if (document.readyState === 'complete') {
-      setTimeout(hide, 300);
-    } else {
-      window.addEventListener('load', function() { setTimeout(hide, 300); });
+    var started = Date.now();
+    function scheduleHide() {
+      // Minimal tampil ~2 detik supaya animasi selesai penuh sebelum fade
+      var wait = Math.max(0, 1900 - (Date.now() - started));
+      setTimeout(hide, wait + 150);
     }
-    // Fallback: paksa hide maksimal 1.4 detik walau load event gagal
-    setTimeout(hide, 1400);
+    if (document.readyState === 'complete') {
+      scheduleHide();
+    } else {
+      window.addEventListener('load', scheduleHide);
+    }
+    // Fallback: paksa hide maksimal 2.6 detik walau load event gagal
+    setTimeout(hide, 2600);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', run);
