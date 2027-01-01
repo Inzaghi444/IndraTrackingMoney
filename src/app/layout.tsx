@@ -53,6 +53,31 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" suppressHydrationWarning>
       <body className={`${jakarta.variable} ${plexMono.variable} font-sans`}>
+        {/* Keyframes splash di-inline agar animasi langsung jalan saat HTML
+            pertama kali diparse — tanpa menunggu file CSS eksternal selesai
+            diunduh (di HP dengan koneksi lambat, logo sempat tampil statis). */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+@keyframes splash-fade-out{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes splash-auto-hide{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes splash-logo-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes splash-bar{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+@keyframes splash-line{to{stroke-dashoffset:0}}
+@keyframes splash-dot{to{opacity:1}}
+@keyframes splash-fade-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes splash-shimmer{0%,100%{opacity:1}50%{opacity:.65}}
+@keyframes splash-3d-tilt{from{transform:perspective(600px) rotateY(-18deg) rotateX(6deg)}to{transform:perspective(600px) rotateY(0) rotateX(0)}}
+@keyframes splash-glow-pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.7;transform:scale(1.15)}}
+@keyframes splash-particle-float{0%{opacity:0;transform:translateY(0) translateX(0)}20%{opacity:.7}100%{opacity:0;transform:translateY(-60px) translateX(var(--drift-x,0))}}
+@keyframes splash-dot-pulse{0%,80%,100%{opacity:.3;transform:scale(1)}40%{opacity:1;transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){
+  #splash,#splash *{animation-duration:.01ms !important;animation-iteration-count:1 !important}
+}
+`,
+          }}
+        />
+
         {/* Splash screen — tampil saat initial load, fade out saat app siap */}
         <div
           id="splash"
