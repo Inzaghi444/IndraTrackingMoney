@@ -269,9 +269,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       if (hidden) return;
       hidden = true;
       splash.style.animation = 'splash-fade-out 400ms ease-out forwards';
+      // JANGAN remove() node — React masih memilikinya di tree (splash
+      // dirender oleh RootLayout). Hapus manual = removeChild crash saat
+      // hydration. Cukup sembunyikan setelah fade selesai.
       setTimeout(function() {
-        if (splash && splash.parentNode) splash.remove();
-      }, 400);
+        if (splash) splash.style.display = 'none';
+      }, 450);
     }
     if (document.readyState === 'complete') {
       setTimeout(hide, 300);
