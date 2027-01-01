@@ -53,234 +53,187 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" suppressHydrationWarning>
       <body className={`${jakarta.variable} ${plexMono.variable} font-sans`}>
-        {/* Keyframes splash di-inline agar animasi langsung jalan saat HTML
-            pertama kali diparse — tanpa menunggu file CSS eksternal selesai
-            diunduh (di HP dengan koneksi lambat, logo sempat tampil statis). */}
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-@keyframes splash-fade-out{to{opacity:0;visibility:hidden;pointer-events:none}}
-@keyframes splash-auto-hide{to{opacity:0;visibility:hidden;pointer-events:none}}
-@keyframes splash-logo-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-@keyframes splash-bar{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
-@keyframes splash-line{to{stroke-dashoffset:0}}
-@keyframes splash-dot{to{opacity:1}}
-@keyframes splash-fade-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-@keyframes splash-shimmer{0%,100%{opacity:1}50%{opacity:.65}}
-@keyframes splash-3d-tilt{from{transform:perspective(600px) rotateY(-18deg) rotateX(6deg)}to{transform:perspective(600px) rotateY(0) rotateX(0)}}
-@keyframes splash-glow-pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.7;transform:scale(1.15)}}
-@keyframes splash-particle-float{0%{opacity:0;transform:translateY(0) translateX(0)}20%{opacity:.7}100%{opacity:0;transform:translateY(-60px) translateX(var(--drift-x,0))}}
-@keyframes splash-dot-pulse{0%,80%,100%{opacity:.3;transform:scale(1)}40%{opacity:1;transform:scale(1.2)}}
-@media (prefers-reduced-motion:reduce){
-  #splash,#splash *{animation-duration:.01ms !important;animation-iteration-count:1 !important}
-}
-`,
-          }}
-        />
-
-        {/* Splash screen — tampil saat initial load, fade out saat app siap */}
+        {/* Splash screen Canvas 2D — inline script jalan langsung saat HTML
+            diparse, tidak tunggu React hydrate atau CSS eksternal. */}
         <div
           id="splash"
           style={{
             position: 'fixed',
             inset: 0,
             zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
             backgroundColor: '#0B1211',
-            overflow: 'hidden',
-            animation: 'splash-auto-hide 350ms ease-out 1000ms forwards',
           }}
           suppressHydrationWarning
         >
-          {/* Glow radial lime di belakang logo */}
-          <div
-            aria-hidden
+          <canvas
+            id="splash-canvas"
             style={{
               position: 'absolute',
-              width: '280px',
-              height: '280px',
-              borderRadius: '50%',
-              background:
-                'radial-gradient(circle, rgba(200,240,58,0.22) 0%, rgba(200,240,58,0.06) 40%, transparent 70%)',
-              animation: 'splash-glow-pulse 2800ms ease-in-out infinite',
-              pointerEvents: 'none',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              display: 'block',
             }}
           />
-
-          {/* Partikel lime/emerald melayang naik */}
-          {[
-            { x: '28%', y: '58%', size: '5px', color: '#C8F03A', delay: '0ms', dur: '2400ms', drift: '8px' },
-            { x: '68%', y: '54%', size: '4px', color: '#34D399', delay: '400ms', dur: '2800ms', drift: '-10px' },
-            { x: '38%', y: '46%', size: '3px', color: '#C8F03A', delay: '900ms', dur: '2600ms', drift: '6px' },
-            { x: '74%', y: '64%', size: '3px', color: '#34D399', delay: '1400ms', dur: '3000ms', drift: '-6px' },
-            { x: '22%', y: '40%', size: '4px', color: '#C8F03A', delay: '600ms', dur: '3200ms', drift: '12px' },
-          ].map((p, i) => (
-            <span
-              key={i}
-              aria-hidden
-              style={{
-                position: 'absolute',
-                left: p.x,
-                top: p.y,
-                width: p.size,
-                height: p.size,
-                borderRadius: '50%',
-                backgroundColor: p.color,
-                opacity: 0,
-                '--drift-x': p.drift,
-                animation: `splash-particle-float ${p.dur} ease-out ${p.delay} infinite`,
-                pointerEvents: 'none',
-              } as React.CSSProperties}
-            />
-          ))}
-
-          <div
-            style={{
-              position: 'relative',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-            }}
-          >
-            {/* Logo dengan 3D tilt masuk */}
-            <div
-              style={{
-                perspective: '600px',
-                animation: 'splash-3d-tilt 900ms cubic-bezier(0.2,0,0,1) both',
-              }}
-            >
-              <svg
-                viewBox="0 0 120 120"
-                style={{
-                  width: '88px',
-                  height: '88px',
-                  animation: 'splash-logo-in 800ms cubic-bezier(0.2,0,0,1) both',
-                }}
-              >
-                <rect
-                  x="20"
-                  y="80"
-                  width="16"
-                  height="20"
-                  rx="8"
-                  fill="#1E2A29"
-                  style={{
-                    animation: 'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 200ms both',
-                    transformOrigin: 'center bottom',
-                  }}
-                />
-                <rect
-                  x="52"
-                  y="60"
-                  width="16"
-                  height="40"
-                  rx="8"
-                  fill="#1E2A29"
-                  style={{
-                    animation: 'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 300ms both',
-                    transformOrigin: 'center bottom',
-                  }}
-                />
-                <rect
-                  x="84"
-                  y="40"
-                  width="16"
-                  height="60"
-                  rx="8"
-                  fill="#C8F03A"
-                  style={{
-                    animation:
-                      'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 400ms both, splash-shimmer 1600ms ease-in-out 1000ms infinite',
-                    transformOrigin: 'center bottom',
-                  }}
-                />
-                {/* Shimmer sweep di atas bar lime */}
-                <rect
-                  x="84"
-                  y="40"
-                  width="16"
-                  height="60"
-                  rx="8"
-                  fill="url(#splash-sweep)"
-                  opacity="0.5"
-                  style={{
-                    animation: 'splash-bar 1000ms cubic-bezier(0.2,0,0,1) 400ms both',
-                    transformOrigin: 'center bottom',
-                  }}
-                />
-                <defs>
-                  <linearGradient id="splash-sweep" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#fff" stopOpacity="0" />
-                    <stop offset="50%" stopColor="#fff" stopOpacity="0.8" />
-                    <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <polyline
-                  points="28,88 60,68 92,48 108,32"
-                  fill="none"
-                  stroke="#34D399"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeDasharray="100"
-                  strokeDashoffset="100"
-                  style={{
-                    animation: 'splash-line 800ms ease-out 600ms both',
-                  }}
-                />
-                <circle
-                  cx="108"
-                  cy="32"
-                  r="4"
-                  fill="#34D399"
-                  opacity="0"
-                  style={{
-                    animation: 'splash-dot 400ms ease-out 1200ms both',
-                  }}
-                />
-              </svg>
-            </div>
-
-            <p
-              style={{
-                marginTop: '16px',
-                fontSize: '14px',
-                fontWeight: 600,
-                letterSpacing: '-0.01em',
-                color: '#F3F6F4',
-                animation: 'splash-fade-in 600ms ease-out 800ms both',
-              }}
-            >
-              IndraTrackingMoney
-            </p>
-
-            {/* Loading dots */}
-            <div
-              aria-hidden
-              style={{
-                display: 'flex',
-                gap: '6px',
-                marginTop: '14px',
-              }}
-            >
-              {[0, 1, 2].map((i) => (
-                <span
-                  key={i}
-                  style={{
-                    width: '6px',
-                    height: '6px',
-                    borderRadius: '50%',
-                    backgroundColor: '#C8F03A',
-                    opacity: 0.3,
-                    animation: `splash-dot-pulse 1400ms ease-in-out ${i * 200}ms infinite`,
-                  }}
-                />
-              ))}
-            </div>
-          </div>
         </div>
+
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+(function() {
+  var c = document.getElementById('splash-canvas');
+  if (!c) return;
+  var ctx = c.getContext('2d', { alpha: false });
+  if (!ctx) return;
+
+  var w = window.innerWidth, h = window.innerHeight;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  c.width = w * dpr; c.height = h * dpr;
+  ctx.scale(dpr, dpr);
+
+  var cx = w / 2, cy = h / 2;
+  var BG = '#0B1211', LIME = '#C8F03A', EMERALD = '#34D399', MUTED = '#1E2A29';
+  var start = Date.now();
+  var particles = [];
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var running = true;
+
+  for (var i = 0; i < 5; i++) {
+    particles.push({
+      x: cx + (Math.random() - 0.5) * 160,
+      y: cy + 80 + Math.random() * 40,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: -0.8 - Math.random() * 0.6,
+      size: 3 + Math.random() * 2,
+      color: Math.random() > 0.5 ? LIME : EMERALD,
+      life: 0.4 + Math.random() * 0.6
+    });
+  }
+
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function draw() {
+    if (!running) return;
+    var now = Date.now(), elapsed = now - start, t = Math.min(elapsed / 1000, 1.2);
+
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, w, h);
+
+    // Glow
+    var glowOp = Math.min(t * 2, 1) * (0.3 + 0.15 * Math.sin(elapsed / 1400));
+    var glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 140);
+    glow.addColorStop(0, 'rgba(200,240,58,' + (glowOp * 0.22) + ')');
+    glow.addColorStop(0.4, 'rgba(200,240,58,' + (glowOp * 0.06) + ')');
+    glow.addColorStop(0.7, 'transparent');
+    ctx.fillStyle = glow;
+    ctx.fillRect(cx - 140, cy - 140, 280, 280);
+
+    // 3 bars
+    var bars = [
+      { x: cx - 40, h: 20, color: MUTED, delay: 0 },
+      { x: cx - 8, h: 40, color: MUTED, delay: 0.1 },
+      { x: cx + 24, h: 60, color: LIME, delay: 0.2 }
+    ];
+    for (var i = 0; i < bars.length; i++) {
+      var b = bars[i];
+      var bt = Math.max(0, Math.min((t - b.delay) / 0.5, 1));
+      var bh = b.h * ease(bt);
+      var op = reduced ? 1 : Math.min(bt * 3, 1);
+      ctx.fillStyle = b.color;
+      ctx.globalAlpha = op;
+      ctx.beginPath();
+      ctx.roundRect(b.x, cy + 30 - bh, 16, bh, 8);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    // Shimmer bar lime
+    if (t > 0.6) {
+      var shimT = ((elapsed - 600) % 1600) / 1600;
+      var shimX = bars[2].x + 16 * shimT;
+      var shim = ctx.createLinearGradient(shimX - 10, 0, shimX + 10, 0);
+      shim.addColorStop(0, 'rgba(255,255,255,0)');
+      shim.addColorStop(0.5, 'rgba(255,255,255,0.4)');
+      shim.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = shim;
+      ctx.globalAlpha = 0.6;
+      ctx.fillRect(bars[2].x, cy + 30 - bars[2].h, 16, bars[2].h);
+      ctx.globalAlpha = 1;
+    }
+
+    // Trend line
+    var lineT = Math.max(0, Math.min((t - 0.3) / 0.4, 1));
+    if (lineT > 0) {
+      var pts = [[cx-36,cy+18],[cx-4,cy-2],[cx+28,cy-22],[cx+44,cy-38]];
+      var seg = lineT * 3;
+      ctx.strokeStyle = EMERALD;
+      ctx.lineWidth = 3;
+      ctx.globalAlpha = Math.min(lineT * 2, 1);
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length && i <= seg; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      if (lineT >= 0.99) {
+        ctx.fillStyle = EMERALD;
+        ctx.beginPath();
+        ctx.arc(pts[3][0], pts[3][1], 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Particles
+    if (!reduced) {
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        var pt = Math.max(0, Math.min((t - p.life * 0.4) / 2.4, 1));
+        if (pt <= 0) continue;
+        p.x += p.vx; p.y += p.vy;
+        var pOp = pt < 0.2 ? pt * 3.5 : pt > 0.8 ? (1 - pt) * 5 : 0.7;
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = pOp;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    // Brand text
+    var textT = Math.max(0, Math.min((t - 0.5) / 0.4, 1));
+    if (textT > 0) {
+      ctx.fillStyle = '#F3F6F4';
+      ctx.font = '600 14px ui-sans-serif, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.globalAlpha = textT;
+      ctx.fillText('IndraTrackingMoney', cx, cy + 66);
+      ctx.globalAlpha = 1;
+    }
+
+    // Loading dots
+    var dotY = cy + 86;
+    for (var i = 0; i < 3; i++) {
+      var dotPh = ((elapsed + i * 400) % 1200) / 1200;
+      var dotSc = dotPh < 0.4 ? 1 + 0.2 * Math.sin(dotPh * Math.PI * 2.5) : 1;
+      var dotOp = dotPh < 0.4 ? 0.5 + 0.5 * Math.sin(dotPh * Math.PI * 2.5) : 0.3;
+      ctx.fillStyle = LIME;
+      ctx.globalAlpha = dotOp;
+      ctx.beginPath();
+      ctx.arc(cx - 12 + i * 12, dotY, 3 * dotSc, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    rafId = requestAnimationFrame(draw);
+  }
+  var rafId = requestAnimationFrame(draw);
+  
+  // Stop loop saat splash di-hide (dipanggil dari script berikutnya)
+  window.__stopSplash = function() { running = false; cancelAnimationFrame(rafId); };
+})();
+`,
+          }}
+        />
 
         <script
           dangerouslySetInnerHTML={{
@@ -293,13 +246,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     function hide() {
       if (hidden) return;
       hidden = true;
-      splash.style.animation = 'splash-fade-out 400ms ease-out forwards';
-      // JANGAN remove() node — React masih memilikinya di tree (splash
-      // dirender oleh RootLayout). Hapus manual = removeChild crash saat
-      // hydration. Cukup sembunyikan setelah fade selesai.
+      if (window.__stopSplash) window.__stopSplash();
+      splash.style.transition = 'opacity 350ms ease-out';
+      splash.style.opacity = '0';
+      // JANGAN remove() node — React masih memilikinya di tree.
+      // Cukup display:none setelah fade selesai.
       setTimeout(function() {
         if (splash) splash.style.display = 'none';
-      }, 450);
+      }, 380);
     }
     if (document.readyState === 'complete') {
       setTimeout(hide, 300);
